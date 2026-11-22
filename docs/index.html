@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@auipage/react · 智能体页面的无头组件库</title>
 <link rel="icon" href="./assets/img/logo.png">
-<meta name="description" content="auipage/react 提供 ChatContent、ThreadList 与三套适配器，状态与交互归库、样式归你。">
-<link rel="stylesheet" href="./assets/css/docs.css?v=30044ef6">
+<meta name="description" content="auipage/react 提供 ChatContent、ThreadList 与三套适配器：状态机归库、界面归你，消息流与会话切换不用从零搭。">
+<link rel="stylesheet" href="./assets/css/docs.css?v=916b5089">
 </head>
 <body class="home">
 <a class="skip" href="#main">跳到正文</a>
@@ -19,12 +19,9 @@
       <a href="./index.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="./guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
       <a href="./guide/adapter.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
+      <a href="./guide/app.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
       <a href="./guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
-    <div class="rail-foot">
-      <a class="rail-gh" href="https://github.com/handless-ui/auipage-react" target="_blank" rel="noopener" title="GitHub 仓库"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 10l4 6M13 4l4 6-4 6"/></svg></a>
-      <span class="rail-ver">v0.1.0</span>
-    </div>
   </aside>
 
 <div class="mobiletop">
@@ -42,6 +39,7 @@
       <a href="./index.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="./guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
       <a href="./guide/adapter.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
+      <a href="./guide/app.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
       <a href="./guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
     </div>
@@ -50,7 +48,8 @@
       <aside class="tree">
     <div class="group">开始</div><a href="./index.html" class="on"><span class="n">00</span>概览</a><a href="./guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
     <div class="group">概念</div><a href="./guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="./guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="./guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="./guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">参考</div><a href="./guide/changelog.html" class=""><span class="n">06</span>更新日志</a>
+    <div class="group">实战</div><a href="./guide/app.html" class=""><span class="n">06</span>做一个应用</a>
+    <div class="group">参考</div><a href="./guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
     </div>
   </div>
@@ -60,7 +59,8 @@
 <aside class="tree">
     <div class="group">开始</div><a href="./index.html" class="on"><span class="n">00</span>概览</a><a href="./guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
     <div class="group">概念</div><a href="./guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="./guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="./guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="./guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">参考</div><a href="./guide/changelog.html" class=""><span class="n">06</span>更新日志</a>
+    <div class="group">实战</div><a href="./guide/app.html" class=""><span class="n">06</span>做一个应用</a>
+    <div class="group">参考</div><a href="./guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
 
 <div class="article">
@@ -69,10 +69,10 @@
   <div class="hero-inner">
     <div>
       <div class="kicker">headless · agent UI runtime</div>
-      <h1>把对话界面<br>拆成<span>状态</span>和<span>你的样式</span>。</h1>
+      <h1><span class="h1-lead">状态机归库，</span><span class="h1-accent">界面归你。</span></h1>
       <p class="lede">
-        @auipage/react 是智能体页面的 <b>Headless 组件库</b>：它只给你消息流、会话列表、输入框的状态机与交互，
-        一个像素的样式都不带。适配器接你的后端，render-prop 接你的设计系统。
+        @auipage/react 只接管智能体页面里最容易写错的一层：消息流、会话切换、工具生命周期的状态机，
+        一个像素的 CSS 都不带。适配器接你的后端，render-prop 接你的设计系统。
       </p>
       <div class="install">
         <span class="dollar">$</span>
@@ -80,49 +80,93 @@
         <button data-copy="npm install @auipage/react">复制</button>
       </div>
       <div class="hero-actions">
-        <a class="btn" href="./guide/installation.html">开始接入</a>
-        <a class="btn btn-ghost" href="./guide/adapter.html">看适配器</a>
+        <a class="btn" href="./guide/app.html">5 分钟做一个应用</a>
+        <a class="btn btn-ghost" href="./guide/installation.html">先看安装</a>
       </div>
     </div>
-    <div class="toc">
-      <h2>目录</h2>
-      <a href="./guide/installation.html"><span class="no">01</span>安装与接入<span class="kind">guide</span></a>
-      <a href="./guide/adapter.html"><span class="no">02</span>适配器<span class="kind">concept</span></a>
-      <a href="./guide/components.html"><span class="no">03</span>组件 API<span class="kind">concept</span></a>
-      <a href="./guide/tools.html"><span class="no">04</span>前端工具<span class="kind">concept</span></a>
-      <a href="./guide/runtime.html"><span class="no">05</span>数据流与状态<span class="kind">concept</span></a>
-      <a href="./guide/changelog.html"><span class="no">06</span>更新日志<span class="kind">log</span></a>
-    </div>
+    <aside class="hero-flow" aria-label="一条消息的六步归属：库接管 03–04，其余四步归你">
+      <div class="hf-bar"><span>ONE MESSAGE / 6 STEPS</span><span class="hf-live"><i></i>FLOW MAP</span></div>
+      <div class="hf-stage">
+        <div class="hf-row">
+          <div class="hf-node is-you"><span class="hf-no">01</span><b>输入框</b><em>Composer</em></div>
+          <span class="hf-arrow">→</span>
+          <div class="hf-node is-you"><span class="hf-no">02</span><b>适配器</b><em>run()</em></div>
+          <span class="hf-arrow">→</span>
+          <div class="hf-node is-lib"><span class="hf-no">03</span><b>拼装</b><em>append</em></div>
+        </div>
+        <div class="hf-turn"><span>状态在库内向下走</span><b>↓</b></div>
+        <div class="hf-row hf-row-rev">
+          <div class="hf-node is-you"><span class="hf-no">06</span><b>上屏</b><em>your CSS</em></div>
+          <span class="hf-arrow">←</span>
+          <div class="hf-node is-you"><span class="hf-no">05</span><b>渲染</b><em>render-prop</em></div>
+          <span class="hf-arrow">←</span>
+          <div class="hf-node is-lib"><span class="hf-no">04</span><b>通知</b><em>store</em></div>
+        </div>
+      </div>
+      <div class="hf-foot">
+        <span><i class="hf-dot is-lib"></i>03–04 库接管</span>
+        <span><i class="hf-dot is-you"></i>其余 4 步归你</span>
+        <a href="./guide/runtime.html">完整链路 →</a>
+      </div>
+    </aside>
   </div>
 </section>
 
 <div class="wrap">
   <section class="section">
     <div class="section-head"><span class="no">01</span><h2>设计取向</h2></div>
-    <div class="cards">
-      <div class="card">
-        <div class="label">Headless</div>
-        <h3>状态归库，样式归你</h3>
-        <p>组件只挂稳定的 <code>aui-*</code> class 与 <code>data-*</code> 属性，不带任何 CSS。
-           气泡、侧栏、输入区长什么样，由你的设计系统决定。</p>
-      </div>
-      <div class="card">
-        <div class="label">Adapter</div>
-        <h3>后端无关</h3>
-        <p>三套适配器 <code>ChatTransport</code> / <code>MessageHistory</code> / <code>ThreadList</code>
-           把 HTTP、SSE、WebSocket 全部挡在外面，换模型、换服务端只改适配器。</p>
-      </div>
-      <div class="card">
-        <div class="label">Composition</div>
-        <h3>组合而非配置</h3>
-        <p>没有几十个 props 的"智能组件"。消息用 render-prop 逐条渲染，
-           片段按 <code>part.type</code> 收窄，工具卡片就是你自己写的一个组件。</p>
+    <div class="principle-board">
+      <div class="pb-head"><span>DESIGN / 3 RULES</span><span>库只做难的部分，两端留给你</span></div>
+      <div class="pb-grid">
+        <article class="pb-card is-lib">
+          <div class="pb-top"><span class="pb-no">01 / STATE</span><span class="pb-tag">库</span></div>
+          <h3>状态机</h3>
+          <p>流式拼接、会话切换、工具生命周期 —— 写一次，不用在每个项目里重写。</p>
+          <div class="pb-chain"><span>stream</span><i>→</i><span>merge</span><i>→</i><span>tool</span><i>→</i><span>done</span></div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-top"><span class="pb-no">02 / SEAMS</span><span class="pb-tag is-you">你</span></div>
+          <h3>三套接缝</h3>
+          <p>HTTP、SSE、WebSocket、数据库、权限都挡在组件树外，换后端只改适配器。</p>
+          <div class="pb-seams"><span>ChatTransport</span><span>MessageHistory</span><span>ThreadList</span></div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-top"><span class="pb-no">03 / SKIN</span><span class="pb-tag is-you">你</span></div>
+          <h3>外观</h3>
+          <p>组件不带 CSS，只留稳定的 <code>aui-*</code> 钩子；消息通过 render-prop 交回你的组件，气泡和品牌都由你决定。</p>
+          <div class="pb-browser">
+            <div class="pb-browser-bar"><i></i><i></i><i></i></div>
+            <div class="pb-browser-body"><span>render-prop</span><span>your CSS</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="no">02</span><h2>导出了什么</h2></div>
+    <div class="section-head"><span class="no">02</span><h2>一条消息走完的路</h2></div>
+    <div class="route-figure">
+      <div class="route-head"><span>ONE MESSAGE / END-TO-END</span><span>带底色 = 库接管</span></div>
+      <div class="route-track">
+        <div class="route-step is-you"><span class="rs-no">01 / SUBMIT</span><b>输入框</b><code>Composer</code><em>你控制</em></div>
+        <span class="route-arrow">→</span>
+        <div class="route-step is-you"><span class="rs-no">02 / ADAPTER</span><b>适配器</b><code>run()</code><em>你控制</em></div>
+        <span class="route-arrow">→</span>
+        <div class="route-step is-lib"><span class="rs-no">03 / APPEND</span><b>拼装</b><code>append</code><em>库接管</em></div>
+        <span class="route-arrow">→</span>
+        <div class="route-step is-lib"><span class="rs-no">04 / NOTIFY</span><b>通知</b><code>store</code><em>库接管</em></div>
+        <span class="route-arrow">→</span>
+        <div class="route-step is-you"><span class="rs-no">05 / RENDER</span><b>渲染</b><code>render-prop</code><em>你控制</em></div>
+        <span class="route-arrow">→</span>
+        <div class="route-step is-you"><span class="rs-no">06 / PAINT</span><b>上屏</b><code>your CSS</code><em>你控制</em></div>
+      </div>
+      <div class="route-foot">库只接管 03–04 的拼装与通知；01、02、05、06 都是你的可替换面。状态归库，接缝与外观归你。</div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="section-head"><span class="no">03</span><h2>导出了什么</h2></div>
     <div class="table-wrap"><table class="spec">
   <thead><tr><th>导出</th><th>类型</th><th>说明</th></tr></thead>
   <tbody><tr><td><code>AuiRuntimeProvider</code></td><td>组件</td><td>装配 <code>AuiPage</code> + zustand store，向下提供 context。</td></tr><tr><td><code>ChatContent</code></td><td>组件树</td><td><code>Root</code> / <code>Viewport</code> / <code>Messages</code> / <code>Parts</code> + <code>Composer</code> 三件。</td></tr><tr><td><code>ThreadList</code></td><td>组件树</td><td><code>Root</code> / <code>New</code> / <code>Items</code> / <code>Item.*</code>。</td></tr><tr><td><code>ChatTransportAdapter</code> 等</td><td>类</td><td>三套适配器，从 <code>@auipage/core</code> 透出。</td></tr><tr><td><code>defineTool</code></td><td>函数</td><td>定义前端工具，<code>render</code> 是一个 React 组件。</td></tr><tr><td><code>generator</code></td><td>工具函数</td><td>把回调式流读取包成 <code>AsyncGenerator</code>。</td></tr></tbody>
@@ -130,7 +174,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="no">03</span><h2>真实组件跑在这里</h2></div>
+    <div class="section-head"><span class="no">04</span><h2>真实组件跑在这里</h2></div>
     <div class="demo">
       <div class="demo-head"><span class="dot"></span>LIVE WORKBENCH<span class="right">dist 产物 + 内存适配器 · 消息是逐字流式输出</span></div>
       <div class="demo-body" data-demo="workbench"></div>
@@ -142,7 +186,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="no">04</span><h2>最小骨架</h2></div>
+    <div class="section-head"><span class="no">05</span><h2>最小骨架</h2></div>
     <div class="code">
   <div class="code-head"><span class="file">App.tsx</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>import { AuiRuntimeProvider, ChatContent, ThreadList } from "@auipage/react";
@@ -190,6 +234,7 @@ function App() {
         <h4>开始</h4>
         <a href="./index.html">概览</a>
         <a href="./guide/installation.html">安装与接入</a>
+        <a href="./guide/app.html">做一个应用</a>
         <a href="./guide/changelog.html">更新日志</a>
       </div>
       <div class="col">
@@ -208,12 +253,13 @@ function App() {
       </div>
       <div class="sign">
         <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
-        MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+        v0.1.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="./assets/js/docs.js?v=30044ef6"></script>
+<script src="./assets/vendor/shader.min.js?v=916b5089"></script>
+<script src="./assets/js/docs.js?v=916b5089"></script>
 <script src="./assets/js/runtime.js" data-base="./" data-demo="assets/js/demos.js"></script>
 
 </body>

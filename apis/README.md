@@ -17,6 +17,7 @@ apis/
 │   └── scripts.html       页面底部脚本
 └── pages/               每个页面只有自己的正文
     guide/adapter.html                      → docs/guide/adapter.html
+    guide/app.html                          → docs/guide/app.html
     guide/changelog.html                    → docs/guide/changelog.html
     guide/components.html                   → docs/guide/components.html
     guide/installation.html                 → docs/guide/installation.html
@@ -35,6 +36,7 @@ apis/
 | 站点标题、描述、主题色、favicon | `layouts/page.html` 的 head 部分 |
 | 版本号、协议、GitHub 仓库、npm 地址、站点名、高亮 class 名 | `site.json` |
 | 页面样式 | `docs/assets/css/docs.css`（`assets/` 是手写的，不参与生成） |
+| 代码着色语言映射、调色板 | `docs/assets/js/docs.js` |
 
 新增页面：在 `pages/` 下按输出路径建文件，再把链接加进 `partials/sidebar.html`。
 
@@ -63,6 +65,15 @@ node apis/build.mjs --check       # 只检查站内死链，不动文件
 - 目录自动生成：从每个 `<section id="…">` 里的 `<h2>` 取标题；
   目录文案想比标题短，就在 section 上加 `data-toc-label="短名"`。
 - 代码示例里出现 `{{ }}` 这种像模板的写法，用 `{{#raw}}…{{/raw}}` 包住，会原样输出。
+
+## 代码着色
+
+代码块由 [`@oipage/shader`](https://gitee.com/oi-contrib/oipage-shader) 在浏览器端着色，不预先编译 HTML。
+
+- `npm run docs` 会把 `node_modules/@oipage/shader/dist/shader.min.js` 拷到 `docs/assets/vendor/shader.min.js`，所以 `docs/` 单独发布也能用。
+- `docs/assets/js/docs.js` 读取每个代码块 `.code-head .file` 的标签，按扩展名映射语言：`.ts/.tsx/.js/.jsx` → `javascript`，`.vue/.html` → `html`，`.css` → `css`，`terminal` → `shell`，`part` → `json`。
+- 代码块原始文本会写进 `pre[data-code]`；复制按钮拿的是未着色源码，不会被高亮 span 干扰。
+- 配色在 `docs.js` 的 `LIGHT` 对象里，想换主题只改这一处；代码块内部行内颜色不要再用全局 `span { color: … !important }` 覆盖。
 
 ## 导航高亮
 

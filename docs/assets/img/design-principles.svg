@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="三条设计原则：状态机归库、接缝归你、外观归你">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e6eef8" stroke-width="1" opacity=".55"/></pattern></defs>
+<rect width="1200" height="380" fill="url(#bg)"/><rect width="1200" height="380" fill="url(#grid)"/>
+<ellipse cx="600" cy="118" rx="470" ry="92" fill="#0284c7" opacity=".045"/>
+<text x="40" y="40" font-size="10" fill="#0369a1" font-family="monospace" letter-spacing="2.3">DESIGN PRINCIPLES / 3 RULES</text>
+<text x="40" y="82" font-size="32" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">三个原则，决定这套库怎么用</text>
+<text x="40" y="110" font-size="13.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">难的部分归库，两端归你；换后端、换设计系统都不改组件树。</text>
+<text x="1160" y="40" text-anchor="end" font-size="10" fill="#64748b" font-family="monospace">React · HEADLESS</text>
+
+<rect x="40" y="146" width="360" height="170" rx="13" fill="#f2f9ff" stroke="#dce7f2"/>
+<rect x="40" y="146" width="4" height="170" rx="2" fill="#0284c7"/>
+<text x="60" y="172" font-size="9.5" fill="#0369a1" font-family="monospace" letter-spacing="1">01 / STATE</text>
+<rect x="326" y="158" width="58" height="20" rx="10" fill="#ffffff" stroke="#0284c7" stroke-opacity=".35"/>
+<text x="355" y="172" text-anchor="middle" font-size="9" fill="#0369a1" font-family="monospace">LIB</text>
+<text x="60" y="204" font-size="18" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">状态机归库</text>
+<rect x="58" y="220" width="72" height="22" rx="5" fill="#ffffff" stroke="#cfe6f8"/><text x="94" y="235" text-anchor="middle" font-size="8" fill="#28415b" font-family="monospace">stream</text>
+<text x="136" y="235" font-size="9" fill="#0284c7" font-family="monospace">→</text>
+<rect x="150" y="220" width="58" height="22" rx="5" fill="#ffffff" stroke="#cfe6f8"/><text x="179" y="235" text-anchor="middle" font-size="8" fill="#28415b" font-family="monospace">merge</text>
+<text x="214" y="235" font-size="9" fill="#0284c7" font-family="monospace">→</text>
+<rect x="228" y="220" width="50" height="22" rx="5" fill="#ffffff" stroke="#cfe6f8"/><text x="253" y="235" text-anchor="middle" font-size="8" fill="#28415b" font-family="monospace">tool</text>
+<text x="284" y="235" font-size="9" fill="#0284c7" font-family="monospace">→</text>
+<rect x="298" y="220" width="62" height="22" rx="5" fill="#ffffff" stroke="#cfe6f8"/><text x="329" y="235" text-anchor="middle" font-size="8" fill="#28415b" font-family="monospace">done</text>
+<text x="60" y="270" font-size="11" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">流式拼接、会话切换、工具生命周期</text>
+<text x="60" y="290" font-size="11" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">这些容易写错的部分，不需要重写。</text>
+
+<rect x="420" y="146" width="360" height="170" rx="13" fill="#ffffff" stroke="#dce7f2"/>
+<rect x="420" y="146" width="4" height="170" rx="2" fill="#0284c7"/>
+<text x="440" y="172" font-size="9.5" fill="#0369a1" font-family="monospace" letter-spacing="1">02 / SEAMS</text>
+<rect x="706" y="158" width="58" height="20" rx="10" fill="#f2f9ff" stroke="#0284c7" stroke-opacity=".35"/>
+<text x="735" y="172" text-anchor="middle" font-size="9" fill="#0369a1" font-family="monospace">YOU</text>
+<text x="440" y="204" font-size="18" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">三套接缝归你</text>
+<rect x="438" y="218" width="128" height="20" rx="5" fill="#f4f8fd" stroke="#cfe6f8"/><text x="446" y="232" font-size="7.4" fill="#28415b" font-family="monospace">ChatTransport</text>
+<rect x="438" y="242" width="138" height="20" rx="5" fill="#f4f8fd" stroke="#cfe6f8"/><text x="446" y="256" font-size="7.2" fill="#28415b" font-family="monospace">MessageHistory</text>
+<rect x="438" y="266" width="112" height="20" rx="5" fill="#f4f8fd" stroke="#cfe6f8"/><text x="446" y="280" font-size="7.4" fill="#28415b" font-family="monospace">ThreadList</text>
+<path d="M580 233 H612" stroke="#0284c7" stroke-width="1.2" opacity=".8"/><path d="M612 228.5 V237.5 L618 233 Z" fill="#0284c7" opacity=".8"/>
+<path d="M580 257 H612" stroke="#0284c7" stroke-width="1.2" opacity=".8"/><path d="M612 252.5 V261.5 L618 257 Z" fill="#0284c7" opacity=".8"/>
+<path d="M580 281 H612" stroke="#0284c7" stroke-width="1.2" opacity=".8"/><path d="M612 276.5 V285.5 L618 281 Z" fill="#0284c7" opacity=".8"/>
+<rect x="622" y="218" width="142" height="66" rx="9" fill="#f2f9ff" stroke="#cfe6f8"/>
+<text x="693" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你的后端</text>
+<text x="693" y="261" text-anchor="middle" font-size="7.4" fill="#64748b" font-family="monospace">HTTP / SSE / WS</text>
+<text x="693" y="274" text-anchor="middle" font-size="7.4" fill="#64748b" font-family="monospace">换掉只改这里</text>
+<text x="440" y="302" font-size="10.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">协议、模型、数据库都在接缝后面。</text>
+
+<rect x="800" y="146" width="360" height="170" rx="13" fill="#ffffff" stroke="#dce7f2"/>
+<rect x="800" y="146" width="4" height="170" rx="2" fill="#0284c7"/>
+<text x="820" y="172" font-size="9.5" fill="#0369a1" font-family="monospace" letter-spacing="1">03 / SKIN</text>
+<rect x="1086" y="158" width="58" height="20" rx="10" fill="#f2f9ff" stroke="#0284c7" stroke-opacity=".35"/>
+<text x="1115" y="172" text-anchor="middle" font-size="9" fill="#0369a1" font-family="monospace">YOU</text>
+<text x="820" y="204" font-size="18" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">外观归你</text>
+<rect x="818" y="218" width="282" height="66" rx="8" fill="#f4f8fd" stroke="#cfe6f8"/>
+<rect x="818" y="218" width="282" height="18" rx="8" fill="#f2f9ff"/>
+<circle cx="830" cy="227" r="2.2" fill="#0284c7"/><circle cx="838" cy="227" r="2.2" fill="#cfe6f8"/><circle cx="846" cy="227" r="2.2" fill="#cfe6f8"/>
+<rect x="830" y="242" width="246" height="15" rx="4" fill="#ffffff" stroke="#cfe6f8" stroke-dasharray="4 3"/><text x="838" y="253" font-size="7.4" fill="#0369a1" font-family="monospace">render-prop → your component</text>
+<rect x="830" y="261" width="118" height="15" rx="4" fill="#ffffff" stroke="#cfe6f8" stroke-dasharray="4 3"/><text x="838" y="272" font-size="7.4" fill="#28415b" font-family="monospace">aui-* class</text>
+<rect x="952" y="261" width="124" height="15" rx="4" fill="#ffffff" stroke="#cfe6f8" stroke-dasharray="4 3"/><text x="960" y="272" font-size="7.4" fill="#28415b" font-family="monospace">your CSS</text>
+<text x="820" y="302" font-size="10.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">组件不带 CSS，只留稳定钩子。</text>
+
+<line x1="40" y1="338" x2="1160" y2="338" stroke="#dce7f2" stroke-width="1"/>
+<circle cx="46" cy="360" r="3" fill="#4d7c0f"/>
+<text x="58" y="364" font-size="11.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">库只做难的部分；你的品牌、后端、设计系统都不被绑架。</text>
+<text x="1160" y="364" text-anchor="end" font-size="9.5" fill="#64748b" font-family="monospace">ADAPTER-FIRST · 0 CSS · COMPOSABLE</text>
+</svg>

@@ -39,7 +39,7 @@ import { fetch } from "@auipage/fetch";
 
 new ChatTransportAdapter({
     async *run({ messages, context }) {
-<span class="c">        // 思考态占位</span>
+        // 思考态占位
         yield { type: "loading", text: "思考中..." };
 
         yield* generator((callYield, callEnd, callError) =&gt; {

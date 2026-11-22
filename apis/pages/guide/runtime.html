@@ -7,19 +7,34 @@
 <section class="block">
   <div class="block-head"><span class="idx">01</span><h2>四层结构</h2></div>
   <div class="prose">
-  <div class="code">
-  <div class="code-head"><span class="file">layers</span><button data-copy="">复制</button></div>
-  <div class="code-body"><pre>React 组件层        ChatContent.* / ThreadList.*
-      ▲ 订阅 store            │ 调 aui.* 触发动作
-      │                       ▼
-状态层              zustand store（messages / threads / isExecuting ...）
-      ▲ setState              │
-      │                       ▼
-运行时层            makeChatContentRuntime / makeThreadListRuntime
-      ▲ 命令式回调            │
-      │                       ▼
-编排器层            AuiPage（@auipage/core），串联 adapter 与 runtime</pre></div>
-</div>
+  <figure class="viz-figure" role="img" aria-label="四层结构：React 组件层、状态层、运行时层、编排器层">
+  <div class="viz-head"><span>RUNTIME / LAYERS</span><span>React · zustand store</span></div>
+  <div class="viz-layers">
+    <div class="viz-layer">
+      <span class="viz-no">01</span>
+      <div class="viz-layer-main"><b>组件层</b><span class="viz-names"><code>ChatContent.*</code><code>ThreadList.*</code></span></div>
+      <span class="viz-role">你的页面 · 订阅 store</span>
+    </div>
+    <div class="viz-bridge"><span>↓ 调 <code>aui.*</code> 触发动作</span><span>↑ store 通知</span></div>
+    <div class="viz-layer">
+      <span class="viz-no">02</span>
+      <div class="viz-layer-main"><b>状态层</b><span class="viz-names"><code>zustand store</code><code>messages</code><code>threads</code><code>isExecuting</code></span></div>
+      <span class="viz-role">唯一状态源</span>
+    </div>
+    <div class="viz-bridge"><span>↑ setState</span><span>↓ 读取 store</span></div>
+    <div class="viz-layer">
+      <span class="viz-no">03</span>
+      <div class="viz-layer-main"><b>运行时层</b><span class="viz-names"><code>makeChatContentRuntime</code><code>makeThreadListRuntime</code></span></div>
+      <span class="viz-role">命令式回调 → 状态更新</span>
+    </div>
+    <div class="viz-bridge"><span>↑ 命令式回调</span><span>↓ 状态回写</span></div>
+    <div class="viz-layer">
+      <span class="viz-no">04</span>
+      <div class="viz-layer-main"><b>编排器层</b><span class="viz-names"><code>AuiPage</code><code>@auipage/core</code></span></div>
+      <span class="viz-role">串联 adapter 与 runtime</span>
+    </div>
+  </div>
+</figure>
   <ul>
     <li><b>AuiPage</b>：不感知 React，只认 adapter 与 runtime 两套接口。</li>
     <li><b>runtime</b>：把 core 的 <code>init / append / active ...</code> 翻译成 store 更新。</li>
@@ -94,5 +109,5 @@
 
 <nav class="pager">
 <a href="{{base}}guide/tools.html"><span class="dir">← 上一页</span><span class="name">前端工具</span></a>
-<a class="next" href="{{base}}guide/changelog.html"><span class="dir">下一页 →</span><span class="name">更新日志</span></a>
+<a class="next" href="{{base}}guide/app.html"><span class="dir">下一页 →</span><span class="name">做一个应用</span></a>
   </nav>

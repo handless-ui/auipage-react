@@ -34,6 +34,7 @@
     "@auipage/agent": "^0.1.0",
     "@auipage/fetch": "^0.1.0",
     "@oipage/cli": "^0.2.1",
+    "@oipage/shader": "^0.1.0",
     "@types/node": "^26.6.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

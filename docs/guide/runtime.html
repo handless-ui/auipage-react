@@ -7,7 +7,7 @@
 <title>数据流与状态 · @auipage/react 文档</title>
 <link rel="icon" href="../assets/img/logo.png">
 <meta name="description" content="AuiPage、zustand store 与 runtime 的分层，以及一次消息发送的完整数据流。">
-<link rel="stylesheet" href="../assets/css/docs.css?v=30044ef6">
+<link rel="stylesheet" href="../assets/css/docs.css?v=916b5089">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -19,12 +19,9 @@
       <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
       <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
+      <a href="../guide/app.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
       <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
-    <div class="rail-foot">
-      <a class="rail-gh" href="https://github.com/handless-ui/auipage-react" target="_blank" rel="noopener" title="GitHub 仓库"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 10l4 6M13 4l4 6-4 6"/></svg></a>
-      <span class="rail-ver">v0.1.0</span>
-    </div>
   </aside>
 
 <div class="mobiletop">
@@ -42,6 +39,7 @@
       <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
       <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
+      <a href="../guide/app.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
       <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
     </div>
@@ -50,7 +48,8 @@
       <aside class="tree">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
     <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class="on"><span class="n">05</span>数据流与状态</a>
-    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">06</span>更新日志</a>
+    <div class="group">实战</div><a href="../guide/app.html" class=""><span class="n">06</span>做一个应用</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
     </div>
   </div>
@@ -60,7 +59,8 @@
 <aside class="tree">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
     <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class="on"><span class="n">05</span>数据流与状态</a>
-    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">06</span>更新日志</a>
+    <div class="group">实战</div><a href="../guide/app.html" class=""><span class="n">06</span>做一个应用</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
 
 
@@ -73,19 +73,34 @@
 <section class="block">
   <div class="block-head"><span class="idx">01</span><h2>四层结构</h2></div>
   <div class="prose">
-  <div class="code">
-  <div class="code-head"><span class="file">layers</span><button data-copy="">复制</button></div>
-  <div class="code-body"><pre>React 组件层        ChatContent.* / ThreadList.*
-      ▲ 订阅 store            │ 调 aui.* 触发动作
-      │                       ▼
-状态层              zustand store（messages / threads / isExecuting ...）
-      ▲ setState              │
-      │                       ▼
-运行时层            makeChatContentRuntime / makeThreadListRuntime
-      ▲ 命令式回调            │
-      │                       ▼
-编排器层            AuiPage（@auipage/core），串联 adapter 与 runtime</pre></div>
-</div>
+  <figure class="viz-figure" role="img" aria-label="四层结构：React 组件层、状态层、运行时层、编排器层">
+  <div class="viz-head"><span>RUNTIME / LAYERS</span><span>React · zustand store</span></div>
+  <div class="viz-layers">
+    <div class="viz-layer">
+      <span class="viz-no">01</span>
+      <div class="viz-layer-main"><b>组件层</b><span class="viz-names"><code>ChatContent.*</code><code>ThreadList.*</code></span></div>
+      <span class="viz-role">你的页面 · 订阅 store</span>
+    </div>
+    <div class="viz-bridge"><span>↓ 调 <code>aui.*</code> 触发动作</span><span>↑ store 通知</span></div>
+    <div class="viz-layer">
+      <span class="viz-no">02</span>
+      <div class="viz-layer-main"><b>状态层</b><span class="viz-names"><code>zustand store</code><code>messages</code><code>threads</code><code>isExecuting</code></span></div>
+      <span class="viz-role">唯一状态源</span>
+    </div>
+    <div class="viz-bridge"><span>↑ setState</span><span>↓ 读取 store</span></div>
+    <div class="viz-layer">
+      <span class="viz-no">03</span>
+      <div class="viz-layer-main"><b>运行时层</b><span class="viz-names"><code>makeChatContentRuntime</code><code>makeThreadListRuntime</code></span></div>
+      <span class="viz-role">命令式回调 → 状态更新</span>
+    </div>
+    <div class="viz-bridge"><span>↑ 命令式回调</span><span>↓ 状态回写</span></div>
+    <div class="viz-layer">
+      <span class="viz-no">04</span>
+      <div class="viz-layer-main"><b>编排器层</b><span class="viz-names"><code>AuiPage</code><code>@auipage/core</code></span></div>
+      <span class="viz-role">串联 adapter 与 runtime</span>
+    </div>
+  </div>
+</figure>
   <ul>
     <li><b>AuiPage</b>：不感知 React，只认 adapter 与 runtime 两套接口。</li>
     <li><b>runtime</b>：把 core 的 <code>init / append / active ...</code> 翻译成 store 更新。</li>
@@ -160,7 +175,7 @@
 
 <nav class="pager">
 <a href="../guide/tools.html"><span class="dir">← 上一页</span><span class="name">前端工具</span></a>
-<a class="next" href="../guide/changelog.html"><span class="dir">下一页 →</span><span class="name">更新日志</span></a>
+<a class="next" href="../guide/app.html"><span class="dir">下一页 →</span><span class="name">做一个应用</span></a>
   </nav>
 </main>
 
@@ -172,6 +187,7 @@
         <h4>开始</h4>
         <a href="../index.html">概览</a>
         <a href="../guide/installation.html">安装与接入</a>
+        <a href="../guide/app.html">做一个应用</a>
         <a href="../guide/changelog.html">更新日志</a>
       </div>
       <div class="col">
@@ -190,12 +206,13 @@
       </div>
       <div class="sign">
         <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
-        MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+        v0.1.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="../assets/js/docs.js?v=30044ef6"></script>
+<script src="../assets/vendor/shader.min.js?v=916b5089"></script>
+<script src="../assets/js/docs.js?v=916b5089"></script>
 
 
 </body>

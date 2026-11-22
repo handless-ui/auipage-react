@@ -24,16 +24,10 @@
 <section class="block">
   <div class="block-head"><span class="idx">02</span><h2>ChatContent 组件树</h2></div>
   <div class="prose">
-  <div class="code">
-  <div class="code-head"><span class="file">tree</span><button data-copy="">复制</button></div>
-  <div class="code-body"><pre>ChatContent.Root
-├── ChatContent.Viewport           // 自动滚到底
-│   └── ChatContent.Messages       // render-prop，按 message 渲染
-│       └── ChatContent.Parts      // render-prop，按 part 渲染
-└── ChatContent.Composer.Root      // form 容器，阻止默认提交
-    ├── ChatContent.Composer.Input // 受控 textarea
-    └── ChatContent.Composer.Send  // 发送按钮，执行中自动禁用</pre></div>
-</div>
+  <figure class="viz-figure" role="img" aria-label="React ChatContent 组件树">
+  <div class="viz-head"><span>COMPONENT TREE / CHATCONTENT</span><span>React · 组件结构</span></div>
+  <div class="viz-tree"><div class="viz-tree-node is-root"><span class="viz-tree-name">ChatContent.Root</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">聊天区域根容器</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Viewport</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">滚动视口，自动滚到底</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Messages</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 message 渲染（render-prop）</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Parts</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 part 渲染（render-prop）</span></div></div></div></div></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Root</span><span class="viz-tree-type">form</span><span class="viz-tree-desc">输入区，阻止默认提交</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Input</span><span class="viz-tree-type">textarea</span><span class="viz-tree-desc">受控输入</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Send</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">发送，执行中禁用</span></div></div></div></div></div></div>
+</figure>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>组件</th><th>要点</th></tr></thead>
   <tbody><tr><td><code>Root</code></td><td>纯透传 <code>div</code>，挂 <code>aui-chat-content-root</code>。</td></tr><tr><td><code>Viewport</code></td><td>监听消息数量与全部片段文本总长度，只有内容溢出时才滚到底，不打断用户上滑。</td></tr><tr><td><code>Messages</code></td><td><code>children</code> 是 <code>({ message }) =&gt; node</code>，每条消息调用一次。</td></tr><tr><td><code>Parts</code></td><td>自动挂 <code>data-role</code>；<code>children</code> 为 <code>({ part }) =&gt; node</code>，不传则走内置兜底（text/thinking 输出文本、tool-call 不显示）。</td></tr><tr><td><code>Composer.Input</code></td><td>受控 textarea，值走 store 的 <code>composerValue</code>；<code>Cmd/Ctrl + Enter</code> 直接发送。</td></tr><tr><td><code>Composer.Send</code></td><td><code>button type="button"</code>，执行中自动 <code>disabled</code>，缺省文案「发送」。</td></tr></tbody>
@@ -53,18 +47,10 @@
 <section class="block">
   <div class="block-head"><span class="idx">03</span><h2>ThreadList 组件树</h2></div>
   <div class="prose">
-  <div class="code">
-  <div class="code-head"><span class="file">tree</span><button data-copy="">复制</button></div>
-  <div class="code-body"><pre>ThreadList.Root
-├── ThreadList.New                   // 新建会话按钮
-└── ThreadList.Items                  // render-prop，按 thread 渲染
-    └── ThreadList.Item.Root         // 自动挂 data-status / data-active
-        ├── ThreadList.Item.Trigger  // 切换会话（归档态不可激活）
-        │   └── ThreadList.Item.Title
-        ├── ThreadList.Item.Archive
-        ├── ThreadList.Item.UnArchive
-        └── ThreadList.Item.Delete</pre></div>
-</div>
+  <figure class="viz-figure" role="img" aria-label="React ThreadList 组件树">
+  <div class="viz-head"><span>COMPONENT TREE / THREADLIST</span><span>React · 组件结构</span></div>
+  <div class="viz-tree"><div class="viz-tree-node is-root"><span class="viz-tree-name">ThreadList.Root</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">列表根容器</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.New</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">新建会话</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Items</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 thread 渲染</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Item.Root</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">单条容器，挂 data-status / data-active</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Item.Trigger</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">切换会话，归档态不可激活</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Item.Title</span><span class="viz-tree-type">span</span><span class="viz-tree-desc">会话标题</span></div></div></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Item.Archive</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">归档</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Item.UnArchive</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">取消归档</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ThreadList.Item.Delete</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">删除</span></div></div></div></div></div></div></div></div>
+</figure>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>组件</th><th>要点</th></tr></thead>
   <tbody><tr><td><code>New</code></td><td>调 <code>aui.newThread()</code>，等价于 <code>activeThread(undefined)</code>。</td></tr><tr><td><code>Items</code></td><td><code>children</code> 是 <code>({ thread }) =&gt; node</code>。</td></tr><tr><td><code>Item.Root</code></td><td>挂 <code>data-status</code>（regular / archived）与 <code>data-active</code>（出现即激活）。</td></tr><tr><td><code>Item.Trigger</code></td><td>调 <code>activeThread(threadId)</code>；<b>归档会话点不动</b>，需先取消归档。</td></tr><tr><td><code>Item.Title</code></td><td>渲染 <code>thread.title</code>，缺省回退「新会话」。</td></tr><tr><td><code>Archive</code> / <code>UnArchive</code> / <code>Delete</code></td><td>分别调 <code>archiveThread</code> / <code>unarchiveThread</code> / <code>deleteThread</code>。</td></tr></tbody>
