@@ -2,6 +2,19 @@ import { ThreadListRuntime } from "@auipage/core";
 import type { AuiStore, AuiStoreState, ThreadListItem } from "../store";
 
 /**
+ * core 的 Thread 只保证 threadId；title / archived 都是可选的。
+ * UI 内部仍用 status 模型，在入口把两种契约归一化。
+ */
+export function toThreadItem(t: any): ThreadListItem {
+    const archived = t?.archived === true || t?.status === "archived";
+    return {
+        threadId: t?.threadId,
+        title: typeof t?.title === "string" ? t.title : undefined,
+        status: archived ? "archived" : "regular",
+    };
+}
+
+/**
  * 生成 core ThreadListRuntime 的 React 版实现
  * 把命令式回调翻译成 zustand store 的状态更新
  */
@@ -9,11 +22,7 @@ export function makeThreadListRuntime(store: AuiStore) {
     return new ThreadListRuntime({
         // 初始化会话列表
         init(threads: any[]) {
-            const mapped: ThreadListItem[] = (threads || []).map((t) => ({
-                threadId: t.threadId,
-                title: t.title,
-                status: t.status,
-            }));
+            const mapped: ThreadListItem[] = (threads || []).map(toThreadItem);
             store.setState({ threads: mapped });
         },
 
@@ -24,11 +33,7 @@ export function makeThreadListRuntime(store: AuiStore) {
 
         // 追加会话
         append(thread: any) {
-            const item: ThreadListItem = {
-                threadId: thread.threadId,
-                title: thread.title,
-                status: thread.status,
-            };
+            const item = toThreadItem(thread);
             store.setState((s: AuiStoreState) => ({ threads: [item, ...s.threads] }));
         },
 

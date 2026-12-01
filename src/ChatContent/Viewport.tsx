@@ -5,40 +5,32 @@ import { useAuiContext } from "../Context";
 /**
  * ChatContent 视口容器
  * 默认带自动滚到底：
- * - 监听 messages 数量变化（新消息追加）
- * - 同时监听所有 parts 文本总长度（流式对话中 text 增量追加时触发）
- * 用 scrollHeight === clientHeight 判断是否需要滚，避免用户手动上滑时被强制拉回
+ * - 订阅 store.contentVersion（文本增量、工具结果、历史初始化都会自增）
+ * - 只有用户本来就在底部时才跟随，避免上滑看历史时被强制拉回
  */
 export default function ChatContentViewport(props: ChatContentViewportProps) {
     const { store } = useAuiContext();
     const ref = useRef<HTMLDivElement>(null);
-
-    // 消息数量变化 → 新消息追加
-    const messageCount = store((s) => s.messages.length);
-    // 所有 parts 文本总长度 → 流式对话中 text 增量
-    const textLength = store((s) =>
-        s.messages.reduce(
-            (acc, m) =>
-                acc +
-                m.parts.reduce((a, p) => a + ("text" in p ? p.text.length : 0), 0),
-            0
-        )
-    );
+    const atBottom = useRef(true);
+    const contentVersion = store((s) => s.contentVersion);
 
     useEffect(() => {
         const el = ref.current;
-        if (!el) return;
-        // 只有滚动条出现时才滚到底（内容超出容器高度）
-        if (el.scrollHeight > el.clientHeight) {
-            el.scrollTop = el.scrollHeight;
-        }
-    }, [messageCount, textLength]);
+        if (!el || !atBottom.current) return;
+        el.scrollTop = el.scrollHeight;
+    }, [contentVersion]);
 
-    const { className, ...rest } = props;
+    const { className, onScroll, ...rest } = props;
     return (
         <div
             ref={ref}
             {...rest}
+            onScroll={(e) => {
+                const el = e.currentTarget;
+                atBottom.current =
+                    el.scrollHeight - el.scrollTop - el.clientHeight <= 24;
+                onScroll?.(e);
+            }}
             className={["aui-chat-content-viewport", className]
                 .filter(Boolean)
                 .join(" ")}

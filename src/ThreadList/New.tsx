@@ -7,17 +7,20 @@ import { useAuiContext } from "../Context";
  * 点击调 aui.newThread()，core 内部等价于 activeThread(undefined)
  */
 export default function ThreadListNew(props: ThreadListNewProps) {
-    const { aui } = useAuiContext();
+    const { aui, store } = useAuiContext();
+    const isExecuting = store((s) => s.isExecuting);
 
     const { className, children, ...rest } = props;
     return (
         <button
             type="button"
             {...rest}
+            disabled={rest.disabled || isExecuting}
+            data-disabled={rest.disabled || isExecuting || undefined}
             className={["aui-thread-list-new", className].filter(Boolean).join(" ")}
             onClick={(e) => {
                 e.preventDefault();
-                aui.newThread();
+                if (!aui.isExecuting) aui.newThread();
                 props.onClick?.(e);
             }}
         >

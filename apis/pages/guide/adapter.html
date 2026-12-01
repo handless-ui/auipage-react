@@ -29,7 +29,7 @@
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-  <tbody><tr><td><code>run</code></td><td><code>(params) =&gt; AsyncGenerator&lt;ContentPart&gt;</code></td><td>发起一轮对话，逐个 <code>yield</code> 片段。返回假值（void / null）时 core 直接结束本轮。</td></tr><tr><td><code>params.messages</code></td><td><code>ChatContentMessage[]</code></td><td>本轮新发送的消息（<code>role</code> + <code>content</code> 片段数组）。当前实现每轮一条，但保留数组形态。</td></tr><tr><td><code>params.context.history</code></td><td><code>HistoryMessageGroup[]</code></td><td>当前会话已入库的历史消息组，可预处理后再喂模型。</td></tr><tr><td><code>params.context.tools</code></td><td><code>{ description }[]</code></td><td>页面注册的工具描述，可直接序列化随请求发给模型。</td></tr><tr><td><code>response</code></td><td><code>(name, data) =&gt; unknown</code></td><td>反向通道。目前只用于前端工具结果回传：<code>response("tool-result", { id, status, result })</code>。</td></tr></tbody>
+  <tbody><tr><td><code>run</code></td><td><code>(params) =&gt; AsyncGenerator&lt;ContentPart&gt;</code></td><td>发起一轮对话，逐个 <code>yield</code> 片段。返回假值（void / null）时 core 直接结束本轮。</td></tr><tr><td><code>params.messages</code></td><td><code>ChatContentMessage[]</code></td><td>本轮新发送的消息（<code>role</code> + <code>content</code> 片段数组）。当前实现每轮一条，但保留数组形态。</td></tr><tr><td><code>params.context.history</code></td><td><code>HistoryMessageGroup[]</code></td><td>当前会话已入库的历史消息组，可预处理后再喂模型。</td></tr><tr><td><code>params.context.tools</code></td><td><code>{ description }[]</code></td><td>页面注册的工具描述，可直接序列化随请求发给模型。</td></tr><tr><td><code>params.context.signal</code> <span class="badge hi">0.2.0 新增</span></td><td><code>AbortSignal | undefined</code></td><td>取消信号。接到 <code>stop()</code> / <code>cancel()</code> 时由 core abort；透传到底层 fetch 才能真正中断请求。</td></tr><tr><td><code>response</code></td><td><code>(name, data) =&gt; unknown</code></td><td>反向通道。目前只用于前端工具结果回传：<code>response("tool-result", { id, status, result })</code>。</td></tr></tbody>
 </table></div>
   <p style="margin-top:16px"><b>把回调式流读转成 AsyncGenerator</b>，用 <code>generator</code> 包一层即可：</p>
   <div class="code">
@@ -98,15 +98,20 @@ new ChatTransportAdapter({
   <thead><tr><th>方法</th><th>入参</th><th>返回</th><th>行为</th></tr></thead>
   <tbody><tr><td><code>list</code></td><td>无</td><td><code>Thread[]</code></td><td>Provider 挂载时立即调用一次。</td></tr><tr><td><code>new</code></td><td><code>HistoryMessageGroup</code></td><td><code>Thread | void</code></td><td>用首轮消息建会话；返回假值会中止本轮后续流程。</td></tr><tr><td><code>archive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>归档；归档的是当前会话时自动切到新建态。</td></tr><tr><td><code>unarchive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>取消归档，不自动切换会话。</td></tr><tr><td><code>delete</code></td><td><code>threadId</code></td><td><code>void</code></td><td>删除；删当前会话时自动切到新建态。</td></tr></tbody>
 </table></div>
-  <p style="margin-top:16px">会话对象的最小约定：</p>
+  <p style="margin-top:16px">会话对象的最小约定（core 0.2.0 的 <code>Thread</code>）：</p>
   <div class="code">
   <div class="code-head"><span class="file">types.ts</span><button data-copy="">复制</button></div>
-  <div class="code-body"><pre>interface ThreadListItem {
+  <div class="code-body"><pre>interface Thread {
     threadId: string;                 // 必填，列表 key 与操作都靠它
-    title: string;
-    status: "regular" | "archived";
+    title?: string;                   // 可选，界面缺省回退「新会话」
+    archived?: boolean;               // 可选，true 表示已归档
+    [key: string]: unknown;           // 其它业务字段原样保留
 }</pre></div>
 </div>
+  <p style="margin-top:12px">列表组件内部会把它归一化成 UI 的 <code>status: "regular" | "archived"</code>：
+  <code>archived === true</code> 即归档。不要同时维护两套状态字段。</p>
+  <p style="margin-top:12px">需要把历史消息转成模型入参时，直接用 core 的
+  <code>toModelMessages()</code>：它会跳过尚未结束的 tool-call，并给缺少 id 的调用补稳定 id。</p>
 </div>
 </section>
 

@@ -17,7 +17,13 @@ import type { ReactTool } from "../defineTool";
  *
  * @param toolsByName 前端工具注册表（name → tool），历史回读时用它找回 render 组件
  */
-function toChatContentPart(raw: any, toolsByName: Record<string, ReactTool>): ChatContentPart {
+export function toChatContentPart(
+    raw: any,
+    toolsByName: Record<string, ReactTool>,
+    fallbackKey: string
+): ChatContentPart {
+    // 历史片段经常没有 id；同一个工具调用两次时，不能退回 name，否则 id/key 会重复
+    const partId = raw.id ?? `${raw.name}-${fallbackKey}`;
     switch (raw.type) {
         case "text":
         case "loading":
@@ -33,9 +39,9 @@ function toChatContentPart(raw: any, toolsByName: Record<string, ReactTool>): Ch
             if (hasUi && render) {
                 return {
                     type: "tool-call",
-                    id: raw.id ?? raw.name,
+                    id: partId,
                     name: raw.name,
-                    args: raw.args,
+                    args: raw.args ?? {},
                     phase: "executing",
                     status: raw.status,
                     result: raw.result,
@@ -48,9 +54,9 @@ function toChatContentPart(raw: any, toolsByName: Record<string, ReactTool>): Ch
             // 工具已下线（查不到组件）或本来就是无 render 工具 → 统一结果卡片
             return {
                 type: "tool-call",
-                id: raw.id ?? raw.name,
+                id: partId,
                 name: raw.name,
-                args: raw.args,
+                args: raw.args ?? {},
                 phase: "result",
                 status: hasUi ? raw.ui.status : raw.status,
                 result: hasUi ? raw.ui.result : raw.result,
@@ -85,11 +91,12 @@ function pushMessagePart(
             targetId = last.id;
             const msgs = s.messages.slice();
             msgs[msgs.length - 1] = { ...last, parts: [...last.parts, part] };
-            return { messages: msgs };
+            return { messages: msgs, contentVersion: s.contentVersion + 1 };
         }
         targetId = genMessageId();
         return {
             messages: [...s.messages, { id: targetId, role, parts: [part] }],
+            contentVersion: s.contentVersion + 1,
         };
     });
     return targetId;
@@ -128,7 +135,7 @@ function updateToolCallPart(
         const target = { ...msgs[loc.msgIndex], parts: msgs[loc.msgIndex].parts.slice() };
         fn(target.parts[loc.partIndex] as ToolCallPart);
         msgs[loc.msgIndex] = target;
-        return { messages: msgs };
+        return { messages: msgs, contentVersion: s.contentVersion + 1 };
     });
 }
 
@@ -156,7 +163,9 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
                 // 硬约束：loading 片段不进入历史渲染
                 const parts = (m.content || [])
                     .filter((c: any) => c.type !== "loading")
-                    .map((c: any) => toChatContentPart(c, toolsByName));
+                    .map((c: any, j: number) =>
+                        toChatContentPart(c, toolsByName, `${i}-${j}`)
+                    );
                 // 过滤后为空的消息直接丢弃，避免空气泡
                 if (parts.length) {
                     mapped.push({
@@ -166,7 +175,10 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
                     });
                 }
             });
-            store.setState({ messages: mapped });
+            store.setState((s: AuiStoreState) => ({
+                messages: mapped,
+                contentVersion: s.contentVersion + 1,
+            }));
         },
 
         // 追加消息
@@ -180,7 +192,7 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
                 content.type === "loading" ||
                 content.type === "thinking"
             ) {
-                const part = toChatContentPart(content, toolsByName);
+                const part = toChatContentPart(content, toolsByName, String(Date.now()));
                 const targetId = pushMessagePart(store, narrowedRole, part);
 
                 return (delta: string) => {
@@ -193,7 +205,7 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
                         (lastPart as { text: string }).text =
                             ((lastPart as { text?: string }).text || "") + delta;
                         msgs[idx] = target;
-                        return { messages: msgs };
+                        return { messages: msgs, contentVersion: s.contentVersion + 1 };
                     });
                 };
             }
@@ -204,7 +216,7 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
                     type: "tool-call",
                     id: content.id,
                     name: content.name,
-                    args: content.args,
+                    args: content.args ?? {},
                     phase: "pending",
                     status: "pending",
                 };
@@ -234,6 +246,9 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
                             p.status = data.status;
                             p.result = data.result;
                             p.render = data.render;
+                            p.taskId = data.taskId;
+                            p.stop = data.stop;
+                            p.cancel = data.cancel;
                             p.call = (r: unknown) => resolveFn(r);
                         });
                         return waiting;
@@ -265,7 +280,7 @@ export function makeChatContentRuntime(store: AuiStore, tools: ReactTool[] = [])
             }
 
             // 兜底
-            const part = toChatContentPart(content, toolsByName);
+            const part = toChatContentPart(content, toolsByName, String(Date.now()));
             pushMessagePart(store, narrowedRole, part);
             return undefined;
         },

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@auipage/react 助手 · 完整应用</title>
+<link rel="icon" href="./assets/img/logo.png">
+<link rel="stylesheet" href="./assets/agent/app.css">
+<style>
+html, body { height: 100%; margin: 0; overflow: hidden; background: #fff; }
+.agt-mask {
+    position: absolute; inset: 0; padding: 0;
+    background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.agt-mask.is-open { background: #fff; }
+.agt-panel {
+    width: 100%; height: 100%;
+    border: 0; border-radius: 0; box-shadow: none;
+    transform: none;
+}
+.agt-close { display: none !important; }
+.agt-settings { z-index: 120; }
+</style>
+</head>
+<body>
+<script type="module">
+try {
+    var OLD_NS = "auipage.docs.agent.v1.";
+    var NEW_NS = "auipage-react.docs.agent.v1.";
+    ["threads", "history", "providers"].forEach(function (name) {
+        var oldKey = OLD_NS + name;
+        var newKey = NEW_NS + name;
+        try {
+            var value = localStorage.getItem(oldKey);
+            if (value !== null) {
+                if (localStorage.getItem(newKey) === null) localStorage.setItem(newKey, value);
+                localStorage.removeItem(oldKey);
+            }
+        } catch (e) {}
+    });
+
+    var seedTitle = "@auipage/react 是什么";
+    var oldThreads = localStorage.getItem(NEW_NS + "threads");
+    if (oldThreads) {
+        try {
+            var parsed = JSON.parse(oldThreads);
+            var changed = false;
+            parsed.forEach(function (t) {
+                if (t.threadId === "seed-1" && t.title === "auipage 是什么") { t.title = seedTitle; changed = true; }
+            });
+            if (changed) localStorage.setItem(NEW_NS + "threads", JSON.stringify(parsed));
+        } catch (e) {}
+    }
+    if (!localStorage.getItem(NEW_NS + "threads")) {
+        localStorage.setItem(NEW_NS + "threads", JSON.stringify([]));
+        localStorage.setItem(NEW_NS + "history", JSON.stringify({}));
+    }
+    window.__AGH_LOGO__ = "./assets/img/logo.png";
+    window.__AGH_ROOT__ = "./assets/agent/";
+    window.__AGH_DOCS_BASE__ = "./";
+    window.__AGH_PAGE__ = "index.html";
+    const mod = await import("./assets/agent/app.js");
+    mod.open();
+} catch (error) {
+    document.body.innerHTML = '<div style="padding:24px;font:14px/1.7 -apple-system,PingFang SC,sans-serif;color:#b91c1c">完整助手加载失败：' +
+        String(error && error.message || error).replace(/</g, "&lt;") + '</div>';
+}
+</script>
+</body>
+</html>

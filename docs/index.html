@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
-<html lang="zh-CN" data-theme="light">
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs:build 重新生成。 -->
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@auipage/react · 智能体页面的无头组件库</title>
 <link rel="icon" href="./assets/img/logo.png">
 <meta name="description" content="auipage/react 提供 ChatContent、ThreadList 与三套适配器：状态机归库、界面归你，消息流与会话切换不用从零搭。">
-<link rel="stylesheet" href="./assets/css/docs.css?v=916b5089">
+<link rel="stylesheet" href="./assets/css/docs.css?v=cbc630cb">
 </head>
 <body class="home">
 <a class="skip" href="#main">跳到正文</a>
@@ -84,8 +84,8 @@
         <a class="btn btn-ghost" href="./guide/installation.html">先看安装</a>
       </div>
     </div>
-    <aside class="hero-flow" aria-label="一条消息的六步归属：库接管 03–04，其余四步归你">
-      <div class="hf-bar"><span>ONE MESSAGE / 6 STEPS</span><span class="hf-live"><i></i>FLOW MAP</span></div>
+    <aside class="hero-flow is-tryable" data-agent-open role="button" tabindex="0" aria-haspopup="dialog" aria-label="在线试用 @auipage/react 完整助手，点击打开">
+      <div class="hf-bar"><span>ONE MESSAGE / 6 STEPS</span><span class="hf-live"><i></i>ONLINE DEMO</span></div>
       <div class="hf-stage">
         <div class="hf-row">
           <div class="hf-node is-you"><span class="hf-no">01</span><b>输入框</b><em>Composer</em></div>
@@ -106,7 +106,7 @@
       <div class="hf-foot">
         <span><i class="hf-dot is-lib"></i>03–04 库接管</span>
         <span><i class="hf-dot is-you"></i>其余 4 步归你</span>
-        <a href="./guide/runtime.html">完整链路 →</a>
+        <span class="hf-try">点击卡片在线尝试 <b>→</b></span>
       </div>
     </aside>
   </div>
@@ -174,14 +174,18 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><span class="no">04</span><h2>真实组件跑在这里</h2></div>
-    <div class="demo">
-      <div class="demo-head"><span class="dot"></span>LIVE WORKBENCH<span class="right">dist 产物 + 内存适配器 · 消息是逐字流式输出</span></div>
-      <div class="demo-body" data-demo="workbench"></div>
+    <div class="section-head"><span class="no">04</span><h2>在线体验</h2></div>
+    <div class="agent-cta">
+      <div class="agent-cta-copy">
+        <span class="agent-cta-kicker">LIVE WORKBENCH / REACT</span>
+        <h3>用 React 文档里的 @auipage/react 说明，回答这套项目自己的问题。</h3>
+        <p>会话分组、归档、工具卡、模型设置和移动端抽屉都在。默认演示模型；也可以在设置里接 Ollama 或任意 OpenAI 兼容网关，配置和会话只写本机 localStorage。</p>
+        <div class="agent-cta-chips"><span>@auipage/react 是什么</span><span>这一页属于哪个分组</span><span>文档索引收录了多少</span></div>
+      </div>
+      <button class="btn agent-cta-btn" type="button" data-agent-open>打开完整助手 →</button>
     </div>
     <div class="note" style="margin-top:14px">
-      这套界面用的是 <code>dist/auipage-react.iife.js</code> 与文档自己的 CSS：
-      组件没带样式，皮肤是文档写的 —— 换成你的设计系统只是另一份 CSS 的事。
+      助手按本项目自己的文档索引回答，不会套用另一个框架的说明。入口在首屏 Hero 右侧的流程图卡片，也可以点这里的按钮打开；窄屏自动切到全屏，会话列表收进左侧抽屉。
     </div>
   </section>
 
@@ -216,6 +220,8 @@ function App() {
                 &lt;ChatContent.Composer.Root&gt;
                     &lt;ChatContent.Composer.Input /&gt;
                     &lt;ChatContent.Composer.Send&gt;发送&lt;/ChatContent.Composer.Send&gt;
+                    &lt;ChatContent.Composer.Stop&gt;停止&lt;/ChatContent.Composer.Stop&gt;
+                    &lt;ChatContent.Composer.Cancel&gt;取消&lt;/ChatContent.Composer.Cancel&gt;
                 &lt;/ChatContent.Composer.Root&gt;
             &lt;/ChatContent.Root&gt;
         &lt;/AuiRuntimeProvider&gt;
@@ -224,7 +230,25 @@ function App() {
 </div>
   </section>
 </div>
+
+<div class="agent-modal" data-agent-modal hidden>
+  <div class="agent-modal-backdrop" data-agent-close></div>
+  <div class="agent-modal-panel" role="dialog" aria-modal="true" aria-labelledby="agent-modal-title">
+    <header class="agent-modal-head">
+      <div class="agent-modal-title-wrap">
+        <b id="agent-modal-title">@auipage/react · 文档助手</b>
+        <span>在线体验 · 支持模型配置 · 数据只存本机</span>
+      </div>
+      <button class="agent-modal-close" type="button" data-agent-close aria-label="关闭助手">×</button>
+    </header>
+    <div class="agent-modal-body">
+      <iframe data-agent-frame title="@auipage/react 文档助手" allow="clipboard-write"></iframe>
+    </div>
+  </div>
+</div>
+<script src="./assets/js/agent-modal.js" data-agent-frame="./agent-frame.html"></script>
 </main>
+
 </div>
 </div>
 </div>
@@ -253,14 +277,14 @@ function App() {
       </div>
       <div class="sign">
         <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
-        v0.1.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+        v0.2.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="./assets/vendor/shader.min.js?v=916b5089"></script>
-<script src="./assets/js/docs.js?v=916b5089"></script>
-<script src="./assets/js/runtime.js" data-base="./" data-demo="assets/js/demos.js"></script>
+<script src="./assets/vendor/shader.min.js?v=cbc630cb"></script>
+<script src="./assets/js/docs.js?v=cbc630cb"></script>
+
 
 </body>
 </html>

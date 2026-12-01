@@ -20,7 +20,10 @@ export default function ChatContentComposerInput(
             {...rest}
             className={["aui-composer-input", className].filter(Boolean).join(" ")}
             value={value}
-            onChange={(e) => store.setState({ composerValue: e.target.value })}
+            onChange={(e) => {
+                store.setState({ composerValue: e.target.value });
+                props.onChange?.(e);
+            }}
             onKeyDown={(e) => {
                 if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
                     e.preventDefault();

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
-<html lang="zh-CN" data-theme="light">
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs:build 重新生成。 -->
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>做一个智能体应用 · @auipage/react 文档</title>
 <link rel="icon" href="../assets/img/logo.png">
 <meta name="description" content="从空目录到可运行的 React 智能体应用：五层架构、六步接入、真实后端与验收清单。">
-<link rel="stylesheet" href="../assets/css/docs.css?v=916b5089">
+<link rel="stylesheet" href="../assets/css/docs.css?v=cbc630cb">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -48,7 +48,7 @@
       <aside class="tree">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
     <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="../guide/app.html" class="on"><span class="n">06</span>做一个应用</a>
+    <div class="group">实战</div><a href="../guide/app.html" class="on"><span class="n">06</span>做一个应用</a><div class="sub"><a href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div>
     <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
     </div>
@@ -59,17 +59,18 @@
 <aside class="tree">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
     <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="../guide/app.html" class="on"><span class="n">06</span>做一个应用</a>
+    <div class="group">实战</div><a href="../guide/app.html" class="on"><span class="n">06</span>做一个应用</a><div class="sub"><a href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div>
     <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
 
 
-<main class="article">
+<main id="main" class="article">
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>实战</span><span class="sep">/</span><span>做一个应用</span></div>
 <h1><em>Build 06</em>做一个智能体应用</h1>
 <p class="lede">不是再看一个 API，而是从空目录开始：装包、接三条缝、挂组件树、写布局、换成真后端，最后跑起来。</p>
 <div class="badges"><span class="badge hi">5 层架构</span><span class="badge">6 步</span><span class="badge">React 18</span><span class="badge">可运行</span></div></div>
 
+<nav class="toc-chips" aria-label="本页目录"><i class="toc-chips-h">本页目录</i><div class="toc-chips-row"><a class="chip" href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a class="chip" href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a class="chip" href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a class="chip" href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a class="chip" href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a class="chip" href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a class="chip" href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div></nav>
 <section class="block" id="blueprint">
   <div class="block-head"><span class="idx">01</span><h2>先看清五层，再动手</h2></div>
   <div class="prose">
@@ -213,6 +214,8 @@ export default function App() {
                         &lt;ChatContent.Composer.Root&gt;
                             &lt;ChatContent.Composer.Input /&gt;
                             &lt;ChatContent.Composer.Send&gt;发送&lt;/ChatContent.Composer.Send&gt;
+                            &lt;ChatContent.Composer.Stop&gt;停止&lt;/ChatContent.Composer.Stop&gt;
+                            &lt;ChatContent.Composer.Cancel&gt;取消&lt;/ChatContent.Composer.Cancel&gt;
                         &lt;/ChatContent.Composer.Root&gt;
                     &lt;/ChatContent.Root&gt;
                 &lt;/main&gt;
@@ -223,7 +226,7 @@ export default function App() {
 </div>
   <div class="note" style="margin-top:16px">
     <b>只挂一次。</b>Provider 不要在渲染函数或循环里重建；一个 Provider 对应一份独立的会话与状态。
-    React 侧状态源是 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组。
+    React 侧状态源是 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组；需要调整 stop / cancel 的等待上限时传 <code>stopTimeout</code>。
   </div>
   <p style="margin-top:14px">两棵树的完整节点、render-prop / 插槽参数与 class 钩子，见
   <a href="../guide/components.html">组件 API</a>。</p>
@@ -249,7 +252,7 @@ html, body { height: 100%; margin: 0; }
 .aui-composer-input { flex: 1; resize: none; }</pre></div>
 </div>
   <p style="margin-top:14px">所有节点都挂了稳定的 <code>aui-*</code> class，关键状态还会带 <code>data-*</code>：
-  <code>Item.Root[data-active]</code> 表示当前会话，<code>Composer.Send[data-disabled]</code> 表示执行中。
+  <code>Item.Root[data-active]</code> 表示当前会话，<code>Composer.Send[data-disabled]</code> 表示执行中，<code>Composer.Stop</code> / <code>Composer.Cancel</code> 仅在执行中可用（0.2.0 新增）。
   你可以直接用这些钩子接自己的设计系统。</p>
   <div class="note"><b>默认片段够用吗？</b>够。默认的 <code>Parts</code> 会渲染 text / thinking；要接管气泡、工具卡片，
   就给 <code>Parts</code> 传 render-prop（React）或作用域插槽（Vue），按 <code>part.type</code> 自己判类型。</div>
@@ -312,7 +315,7 @@ export const getBrowserTime = defineTool({
 </div>
   <p style="margin-top:14px">把它放进 Provider 的 <code>tools</code>：<code>tools={[getBrowserTime]}</code>。后端发起同名 <code>tool-call</code> 时，
   core 会执行 <code>execute</code>，把结果写回消息流；需要交互的工具再传一个 <code>render</code>（React 组件 / Vue 组件），
-  组件能拿到 <code>args</code>、<code>result</code>、<code>status</code>、<code>call</code>、<code>uiResult</code>、<code>uiStatus</code>。
+  组件能拿到 <code>args</code>、<code>result</code>、<code>status</code>、<code>call</code>、<code>uiResult</code>、<code>uiStatus</code>，以及任务句柄 <code>taskId</code>、<code>stop</code>、<code>cancel</code>。
   完整生命周期见 <a href="../guide/tools.html">前端工具</a>。</p>
 </div>
 </section>
@@ -347,6 +350,11 @@ export const getBrowserTime = defineTool({
 <a class="next" href="../guide/changelog.html"><span class="dir">下一页 →</span><span class="name">更新日志</span></a>
   </nav>
 </main>
+<nav class="toc-rail" aria-label="本页目录">
+<div class="toc-rail-head"><span>本页目录</span><em>7 节</em></div>
+<ol><li><a class="toc-item" href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a></li><li><a class="toc-item" href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a></li><li><a class="toc-item" href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a></li><li><a class="toc-item" href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a></li><li><a class="toc-item" href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a></li><li><a class="toc-item" href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a></li><li><a class="toc-item" href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></li></ol>
+<a class="toc-top" href="#main">↑ 回到顶部</a>
+</nav>
 
 </div>
 </div>
@@ -375,13 +383,13 @@ export const getBrowserTime = defineTool({
       </div>
       <div class="sign">
         <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
-        v0.1.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+        v0.2.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="../assets/vendor/shader.min.js?v=916b5089"></script>
-<script src="../assets/js/docs.js?v=916b5089"></script>
+<script src="../assets/vendor/shader.min.js?v=cbc630cb"></script>
+<script src="../assets/js/docs.js?v=cbc630cb"></script>
 
 
 </body>

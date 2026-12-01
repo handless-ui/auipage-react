@@ -8,7 +8,8 @@ import { useThreadListItem } from "../ItemContext";
  * 点击调 aui.deleteThread(threadId)
  */
 export default function ThreadListItemDelete(props: ThreadListItemDeleteProps) {
-    const { aui } = useAuiContext();
+    const { aui, store } = useAuiContext();
+    const isExecuting = store((s) => s.isExecuting);
     const { thread } = useThreadListItem();
 
     const { className, children, ...rest } = props;
@@ -16,10 +17,12 @@ export default function ThreadListItemDelete(props: ThreadListItemDeleteProps) {
         <button
             type="button"
             {...rest}
+            disabled={rest.disabled || isExecuting}
+            data-disabled={rest.disabled || isExecuting || undefined}
             className={["aui-item-delete", className].filter(Boolean).join(" ")}
             onClick={(e) => {
                 e.preventDefault();
-                aui.deleteThread(thread.threadId);
+                if (!aui.isExecuting) aui.deleteThread(thread.threadId);
                 props.onClick?.(e);
             }}
         >

@@ -53,8 +53,12 @@
     messages: ChatMessage[];            // 当前会话消息列表
     threads: ThreadListItem[];          // 会话列表
     activeThreadId: string | undefined; // 当前激活会话；undefined 表示新建会话
-    isExecuting: boolean;               // 是否在对话执行中
+    isExecuting: boolean;               // 是否在对话执行中（由 task:start / task:end 驱动）
+    taskStatus: "idle" | "running" | "complete" | "stopped" | "cancelled" | "error"; // 0.2.0 新增
+    endBy?: "user" | "tool";            // stopped / cancelled 的发起方（0.2.0 新增）
+    error: string | null;               // 最近一次任务的错误文案（0.2.0 新增）
     composerValue: string;              // 输入框当前值
+    contentVersion: number;             // 内容版本号：文本 / 工具结果更新都自增（0.2.0 新增）
 }</pre></div>
 </div>
 </div>
@@ -83,14 +87,15 @@
   <div class="prose">
   <ol>
     <li>输入框 / 发送按钮调 <code>sendMessage(aui, store)</code>。</li>
-    <li>读 <code>composerValue</code>，trim 为空或 <code>isExecuting</code> 时直接 return；否则清空输入框、置 <code>isExecuting = true</code>。</li>
+    <li>读 <code>composerValue</code>，trim 为空或 <code>aui.isExecuting</code> 为真时直接 return；否则清空输入框、调 <code>aui.sendMessage</code>。执行态由 core 的 <code>task:start</code> 置位，不在 UI 层手工维护。</li>
     <li><code>AuiPage.sendMessage</code>：append 用户消息 → <code>ThreadList.new</code>（新会话时）→
       <code>MessageHistory.append</code> → 调 <code>ChatTransport.run</code>。</li>
     <li>core 逐个消费 generator：text 走流式拼接、tool-call 建 part、终态按有无 render 分支。</li>
-    <li>generator 结束，Promise resolve，<code>isExecuting</code> 复位，发送按钮恢复。</li>
+    <li>generator 结束，core 收尾并发出 <code>task:end</code>；Provider 按 <code>complete / stopped / cancelled / error</code> 更新 store，<code>isExecuting</code> 随之复位。</li>
   </ol>
-  <p style="margin-top:12px">期间每次 <code>setState</code> 都触发 zustand 通知；
-  <code>Viewport</code> 订阅消息数量与文本总长度，所以流式增量也会触发滚到底。</p>
+  <div class="note" style="margin-top:14px"><b>版本标记：</b><code>taskStatus</code> / <code>endBy</code> / <code>error</code> / <code>contentVersion</code> 与 <code>Composer.Stop</code> / <code>Composer.Cancel</code> 均为 <b>0.2.0 新增</b>。</div>
+  <p style="margin-top:12px">期间每次 <code>setState</code> 都会自增 <code>contentVersion</code> 并触发 zustand 通知；
+  <code>Viewport</code> 只订阅这个版本号，并且仅在用户停留在底部时跟随，流式文本和工具结果都能正确滚动，又不会把上滑阅读的用户拉回底部。</p>
 </div>
 </section>
 
@@ -100,9 +105,10 @@
   <ul>
     <li><b>多实例隔离</b>：Provider 用 <code>useRef</code> 保证单实例只装配一次，不同 Provider 各有独立 store 与 AuiPage，
       同一个 React 树里可以并排两个（多账号多窗口）。</li>
-    <li><b>执行中重复发送</b>：<code>sendMessage</code> 内部 catch core 的 reject，只 <code>console.error</code>，不向上抛。</li>
+    <li><b>执行中重复发送</b>：<code>sendMessage</code> 用 <code>aui.isExecuting</code> 守卫；core 在 <code>task:start</code> 之后也会拒绝第二次发送。</li>
+    <li><b>错误反馈</b>：失败时 core 发出 <code>task:end</code>（<code>status: "error"</code>），store 先写入「任务执行失败」，发送函数的 catch 再覆盖成具体错误文案，可直接读 <code>store.error</code> 渲染提示。</li>
+    <li><b>停止与取消（0.2.0 新增）</b>：<code>Composer.Stop</code> 调 <code>aui.stop()</code>，保留已产出内容、入库标记 <code>stopped</code>，<code>sendMessage</code> 正常 resolve；<code>Composer.Cancel</code> 调 <code>aui.cancel()</code>，回滚到本轮开始前的消息快照、入库标记 <code>cancelled</code>，<code>sendMessage</code> 以「已取消」reject，并由 Provider 把用户原文还原到输入框。</li>
     <li><b>上下文缺失</b>：三个 hook 抛错并给修复提示。</li>
-    <li><b>自定义错误</b>：外层包一层 <code>aui.sendMessage</code>，或监听 <code>store.isExecuting</code> 做自己的反馈。</li>
   </ul>
 </div>
 </section>

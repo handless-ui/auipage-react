@@ -43,7 +43,7 @@ apis/
 ## 命令
 
 ```bash
-npm run docs                      # 生成 docs/
+npm run docs:build                # 生成 docs/
 npm run docs:dev                  # 生成 + 本地预览：http://localhost:20001/docs/ （改 apis 自动重建）
 node apis/build.mjs --check       # 只检查站内死链，不动文件
 ```
@@ -59,21 +59,24 @@ node apis/build.mjs --check       # 只检查站内死链，不动文件
 - 首行是 front-matter：`<!--meta { "title": "…", "desc": "…", "section": "guide", "demos": false }-->`
   - `section`：当前页属于哪一组导航，给 `{{in:…}}` 用
   - `demos`：是否需要底部演示脚本（`{{#if demos}}` 包住的 runtime.js）
-  - `toc`：`"inline"` 正文里插目录、`"rail"` 正文右侧插目录、不写就不生成
+  - `toc`：`"inline"` 正文里插旧式目录、`"rail"` 正文右侧加 sticky 页内目录并启用 chips / 左侧树小节、不写或 `false` 不生成
 - 正文里 `{{base}}` 表示「到站点根的相对前缀」，页面在第几级目录都不用改；
   资源的 `?v=` 由生成器算指纹，不用手写版本号。
-- 目录自动生成：从每个 `<section id="…">` 里的 `<h2>` 取标题；
-  目录文案想比标题短，就在 section 上加 `data-toc-label="短名"`。
+- 目录自动生成：从每个带 `.idx` 的 `<section>` 里取标题，并按序号补 `id="s-01"`；
+  少于 3 节不生成目录。目录文案想比标题短，就在 section 上加 `data-toc-label="短名"`。
+- 首页的 `[data-demo]` 不再随页面立即加载；`runtime.js` 等它进入视野附近后，在空闲窗口再拉
+  `dist` / CDN，期间使用固定高度骨架和“应用资源正在拉取中...”提示，失败时显示静态预览与重试。
 - 代码示例里出现 `{{ }}` 这种像模板的写法，用 `{{#raw}}…{{/raw}}` 包住，会原样输出。
 
 ## 代码着色
 
 代码块由 [`@oipage/shader`](https://gitee.com/oi-contrib/oipage-shader) 在浏览器端着色，不预先编译 HTML。
 
-- `npm run docs` 会把 `node_modules/@oipage/shader/dist/shader.min.js` 拷到 `docs/assets/vendor/shader.min.js`，所以 `docs/` 单独发布也能用。
-- `docs/assets/js/docs.js` 读取每个代码块 `.code-head .file` 的标签，按扩展名映射语言：`.ts/.tsx/.js/.jsx` → `javascript`，`.vue/.html` → `html`，`.css` → `css`，`terminal` → `shell`，`part` → `json`。
+- `npm run docs:build` 会把 `node_modules/@oipage/shader/dist/shader.min.js` 拷到 `docs/assets/vendor/shader.min.js`，所以 `docs/` 单独发布也能用。升级 shader 后必须重新跑一次，否则站点里仍是旧版本。
+- `@oipage/shader` 0.2 起内置 `typescript` / `ts` / `jsx` / `tsx`，TS 类型与 JSX 标签走独立规则，不再退回普通 JS。
+- `docs/assets/js/docs.js` 读取每个代码块 `.code-head .file` 的标签，按扩展名映射语言：`.ts` → `typescript`，`.tsx` → `tsx`，`.jsx` → `jsx`，`.js/.mjs/.cjs` → `javascript`，`.vue/.svelte/.html` → `html`，`.css` → `css`，`.json` → `json`，`terminal` → `shell`，`part` → `json`。
 - 代码块原始文本会写进 `pre[data-code]`；复制按钮拿的是未着色源码，不会被高亮 span 干扰。
-- 配色在 `docs.js` 的 `LIGHT` 对象里，想换主题只改这一处；代码块内部行内颜色不要再用全局 `span { color: … !important }` 覆盖。
+- 配色在 `docs.js` 的 `LIGHT` 对象里，想换主题只改这一处；`type` / `tag` / `attrKey` / `attrValue` 是 TS 与 JSX 专用色，漏掉就会落到关键字或函数名的颜色上。代码块内部行内颜色不要再用全局 `span { color: … !important }` 覆盖。
 
 ## 导航高亮
 

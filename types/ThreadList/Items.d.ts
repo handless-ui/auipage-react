@@ -4,7 +4,8 @@ import * as React from 'react'
  * 单条会话的形态
  * 对齐 src/store.ts 中的 ThreadListItem
  */
-export type { ThreadListItem } from '../store'
+import type { ThreadListItem } from '../store'
+export type { ThreadListItem }
 
 /**
  * ThreadList.Items 的 props

@@ -147,6 +147,8 @@ export default function App() {
                         &lt;ChatContent.Composer.Root&gt;
                             &lt;ChatContent.Composer.Input /&gt;
                             &lt;ChatContent.Composer.Send&gt;发送&lt;/ChatContent.Composer.Send&gt;
+                            &lt;ChatContent.Composer.Stop&gt;停止&lt;/ChatContent.Composer.Stop&gt;
+                            &lt;ChatContent.Composer.Cancel&gt;取消&lt;/ChatContent.Composer.Cancel&gt;
                         &lt;/ChatContent.Composer.Root&gt;
                     &lt;/ChatContent.Root&gt;
                 &lt;/main&gt;
@@ -157,7 +159,7 @@ export default function App() {
 </div>
   <div class="note" style="margin-top:16px">
     <b>只挂一次。</b>Provider 不要在渲染函数或循环里重建；一个 Provider 对应一份独立的会话与状态。
-    React 侧状态源是 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组。
+    React 侧状态源是 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组；需要调整 stop / cancel 的等待上限时传 <code>stopTimeout</code>。
   </div>
   <p style="margin-top:14px">两棵树的完整节点、render-prop / 插槽参数与 class 钩子，见
   <a href="{{base}}guide/components.html">组件 API</a>。</p>
@@ -183,7 +185,7 @@ html, body { height: 100%; margin: 0; }
 .aui-composer-input { flex: 1; resize: none; }</pre></div>
 </div>
   <p style="margin-top:14px">所有节点都挂了稳定的 <code>aui-*</code> class，关键状态还会带 <code>data-*</code>：
-  <code>Item.Root[data-active]</code> 表示当前会话，<code>Composer.Send[data-disabled]</code> 表示执行中。
+  <code>Item.Root[data-active]</code> 表示当前会话，<code>Composer.Send[data-disabled]</code> 表示执行中，<code>Composer.Stop</code> / <code>Composer.Cancel</code> 仅在执行中可用（0.2.0 新增）。
   你可以直接用这些钩子接自己的设计系统。</p>
   <div class="note"><b>默认片段够用吗？</b>够。默认的 <code>Parts</code> 会渲染 text / thinking；要接管气泡、工具卡片，
   就给 <code>Parts</code> 传 render-prop（React）或作用域插槽（Vue），按 <code>part.type</code> 自己判类型。</div>
@@ -246,7 +248,7 @@ export const getBrowserTime = defineTool({
 </div>
   <p style="margin-top:14px">把它放进 Provider 的 <code>tools</code>：<code>tools={[getBrowserTime]}</code>。后端发起同名 <code>tool-call</code> 时，
   core 会执行 <code>execute</code>，把结果写回消息流；需要交互的工具再传一个 <code>render</code>（React 组件 / Vue 组件），
-  组件能拿到 <code>args</code>、<code>result</code>、<code>status</code>、<code>call</code>、<code>uiResult</code>、<code>uiStatus</code>。
+  组件能拿到 <code>args</code>、<code>result</code>、<code>status</code>、<code>call</code>、<code>uiResult</code>、<code>uiStatus</code>，以及任务句柄 <code>taskId</code>、<code>stop</code>、<code>cancel</code>。
   完整生命周期见 <a href="{{base}}guide/tools.html">前端工具</a>。</p>
 </div>
 </section>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->
-<html lang="zh-CN" data-theme="light">
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs:build 重新生成。 -->
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>组件 API · @auipage/react 文档</title>
 <link rel="icon" href="../assets/img/logo.png">
 <meta name="description" content="AuiRuntimeProvider、ChatContent、ThreadList 的组件树、render-prop、Hooks 与样式钩子。">
-<link rel="stylesheet" href="../assets/css/docs.css?v=916b5089">
+<link rel="stylesheet" href="../assets/css/docs.css?v=cbc630cb">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -47,7 +47,7 @@
       <div class="drawer-tree-title">文档目录</div>
       <aside class="tree">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class="on"><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
+    <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class="on"><span class="n">03</span>组件 API</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>AuiRuntimeProvider</span></a><a href="#s-02" data-toc="s-02"><i>02</i><span>ChatContent 组件树</span></a><a href="#s-03" data-toc="s-03"><i>03</i><span>ThreadList 组件树</span></a><a href="#s-04" data-toc="s-04"><i>04</i><span>Hooks</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>样式钩子</span></a></div><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
     <div class="group">实战</div><a href="../guide/app.html" class=""><span class="n">06</span>做一个应用</a>
     <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
@@ -58,19 +58,21 @@
 <div class="shell">
 <aside class="tree">
     <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class="on"><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
+    <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class="on"><span class="n">03</span>组件 API</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>AuiRuntimeProvider</span></a><a href="#s-02" data-toc="s-02"><i>02</i><span>ChatContent 组件树</span></a><a href="#s-03" data-toc="s-03"><i>03</i><span>ThreadList 组件树</span></a><a href="#s-04" data-toc="s-04"><i>04</i><span>Hooks</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>样式钩子</span></a></div><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
     <div class="group">实战</div><a href="../guide/app.html" class=""><span class="n">06</span>做一个应用</a>
     <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
   </aside>
 
 
-<main class="article">
+<main id="main" class="article">
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>概念</span><span class="sep">/</span><span>组件 API</span></div>
 <h1><em>Concept 03</em>组件 API</h1>
 <p class="lede">两套组件树加一个 Provider。所有组件都是透传风格：只挂约定的 class 与 data 属性，不内置样式和交互逻辑。</p>
-<div class="badges"><span class="badge">ChatContent</span><span class="badge">ThreadList</span><span class="badge">render-prop</span></div></div>
+<div class="badges"><span class="badge">ChatContent</span><span class="badge">ThreadList</span><span class="badge">render-prop</span></div>
+<div class="note" style="margin-top:14px"><b>版本标记：</b>标有 <code>0.2.0</code> 的条目为 0.2.0 新增或变更；0.1.0 是首版，不重复标注。</div></div>
 
-<section class="block">
+<nav class="toc-chips" aria-label="本页目录"><i class="toc-chips-h">本页目录</i><div class="toc-chips-row"><a class="chip" href="#s-01" data-toc="s-01"><i>01</i><span>AuiRuntimeProvider</span></a><a class="chip" href="#s-02" data-toc="s-02"><i>02</i><span>ChatContent 组件树</span></a><a class="chip" href="#s-03" data-toc="s-03"><i>03</i><span>ThreadList 组件树</span></a><a class="chip" href="#s-04" data-toc="s-04"><i>04</i><span>Hooks</span></a><a class="chip" href="#s-05" data-toc="s-05"><i>05</i><span>样式钩子</span></a></div></nav>
+<section class="block" id="s-01">
   <div class="block-head"><span class="idx">01</span><h2>AuiRuntimeProvider</h2></div>
   <div class="prose">
   <div class="code">
@@ -81,22 +83,22 @@
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>属性</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
-  <tbody><tr><td><code>adapter</code></td><td><code>{ ChatTransport, MessageHistory, ThreadList }</code></td><td>是</td><td>三套适配器实例。</td></tr><tr><td><code>tools</code></td><td><code>ReactTool[]</code></td><td>否</td><td>前端工具列表，详见 <a href="./tools.html">前端工具</a>。</td></tr><tr><td><code>children</code></td><td><code>ReactNode</code></td><td>否</td><td>子树。</td></tr></tbody>
+  <tbody><tr><td><code>adapter</code></td><td><code>{ ChatTransport, MessageHistory, ThreadList }</code></td><td>是</td><td>三套适配器实例。</td></tr><tr><td><code>tools</code></td><td><code>ReactTool[]</code></td><td>否</td><td>前端工具列表，详见 <a href="./tools.html">前端工具</a>。</td></tr><tr><td><code>stopTimeout</code> <span class="badge hi">0.2.0 新增</span></td><td><code>number</code></td><td>否</td><td>stop / cancel 时等待当前分片落定的兜底毫秒数，默认 5000。</td></tr><tr><td><code>children</code></td><td><code>ReactNode</code></td><td>否</td><td>子树。</td></tr></tbody>
 </table></div>
   <p style="margin-top:14px">Provider 在 <code>useRef</code> 里装配，整个生命周期只创建一次；不同 Provider 实例各有独立 store 与 <code>AuiPage</code>，互不干扰。</p>
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="s-02">
   <div class="block-head"><span class="idx">02</span><h2>ChatContent 组件树</h2></div>
   <div class="prose">
   <figure class="viz-figure" role="img" aria-label="React ChatContent 组件树">
   <div class="viz-head"><span>COMPONENT TREE / CHATCONTENT</span><span>React · 组件结构</span></div>
-  <div class="viz-tree"><div class="viz-tree-node is-root"><span class="viz-tree-name">ChatContent.Root</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">聊天区域根容器</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Viewport</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">滚动视口，自动滚到底</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Messages</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 message 渲染（render-prop）</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Parts</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 part 渲染（render-prop）</span></div></div></div></div></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Root</span><span class="viz-tree-type">form</span><span class="viz-tree-desc">输入区，阻止默认提交</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Input</span><span class="viz-tree-type">textarea</span><span class="viz-tree-desc">受控输入</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Send</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">发送，执行中禁用</span></div></div></div></div></div></div>
+  <div class="viz-tree"><div class="viz-tree-node is-root"><span class="viz-tree-name">ChatContent.Root</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">聊天区域根容器</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Viewport</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">滚动视口，自动滚到底</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Messages</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 message 渲染（render-prop）</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Parts</span><span class="viz-tree-type">div</span><span class="viz-tree-desc">按 part 渲染（render-prop）</span></div></div></div></div></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Root</span><span class="viz-tree-type">form</span><span class="viz-tree-desc">输入区，阻止默认提交</span></div><div class="viz-tree-children"><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Input</span><span class="viz-tree-type">textarea</span><span class="viz-tree-desc">受控输入</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Send</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">发送，执行中禁用</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Stop</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">停止（0.2.0 新增），仅执行中可用</span></div></div><div class="viz-tree-item"><div class="viz-tree-node"><span class="viz-tree-name">ChatContent.Composer.Cancel</span><span class="viz-tree-type">button</span><span class="viz-tree-desc">取消（0.2.0 新增），仅执行中可用</span></div></div></div></div></div></div>
 </figure>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>组件</th><th>要点</th></tr></thead>
-  <tbody><tr><td><code>Root</code></td><td>纯透传 <code>div</code>，挂 <code>aui-chat-content-root</code>。</td></tr><tr><td><code>Viewport</code></td><td>监听消息数量与全部片段文本总长度，只有内容溢出时才滚到底，不打断用户上滑。</td></tr><tr><td><code>Messages</code></td><td><code>children</code> 是 <code>({ message }) =&gt; node</code>，每条消息调用一次。</td></tr><tr><td><code>Parts</code></td><td>自动挂 <code>data-role</code>；<code>children</code> 为 <code>({ part }) =&gt; node</code>，不传则走内置兜底（text/thinking 输出文本、tool-call 不显示）。</td></tr><tr><td><code>Composer.Input</code></td><td>受控 textarea，值走 store 的 <code>composerValue</code>；<code>Cmd/Ctrl + Enter</code> 直接发送。</td></tr><tr><td><code>Composer.Send</code></td><td><code>button type="button"</code>，执行中自动 <code>disabled</code>，缺省文案「发送」。</td></tr></tbody>
+  <tbody><tr><td><code>Root</code></td><td>纯透传 <code>div</code>，挂 <code>aui-chat-content-root</code>。</td></tr><tr><td><code>Viewport</code></td><td>订阅 store 的 <code>contentVersion</code>（0.2.0 新增）；只在用户停留在底部时跟随，上滑阅读不被打断。</td></tr><tr><td><code>Messages</code></td><td><code>children</code> 是 <code>({ message }) =&gt; node</code>，每条消息调用一次。</td></tr><tr><td><code>Parts</code></td><td>自动挂 <code>data-role</code>；<code>children</code> 为 <code>({ part }) =&gt; node</code>，不传则走内置兜底（text/thinking 输出文本、tool-call 不显示）。</td></tr><tr><td><code>Composer.Input</code></td><td>受控 textarea，值走 store 的 <code>composerValue</code>；<code>Cmd/Ctrl + Enter</code> 直接发送；用户传入的 <code>onChange</code> 会在内部同步后继续调用。</td></tr><tr><td><code>Composer.Send</code></td><td><code>button type="button"</code>，执行中自动 <code>disabled</code>，缺省文案「发送」。</td></tr><tr><td><code>Composer.Stop</code> <span class="badge hi">0.2.0 新增</span></td><td>执行中可点，调 <code>aui.stop()</code>：保留已产出内容，入库标记 <code>stopped</code>，<code>sendMessage</code> 正常 resolve；非执行中 <code>disabled</code>。</td></tr><tr><td><code>Composer.Cancel</code> <span class="badge hi">0.2.0 新增</span></td><td>执行中可点，调 <code>aui.cancel()</code>：中断请求并回滚本轮界面，入库标记 <code>cancelled</code>，<code>sendMessage</code> 以「已取消」reject；非执行中 <code>disabled</code>。</td></tr></tbody>
 </table></div>
   <p style="margin-top:16px">part 是判别联合类型，先按 <code>type</code> 收窄再取字段：</p>
   <div class="code">
@@ -110,7 +112,7 @@
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="s-03">
   <div class="block-head"><span class="idx">03</span><h2>ThreadList 组件树</h2></div>
   <div class="prose">
   <figure class="viz-figure" role="img" aria-label="React ThreadList 组件树">
@@ -119,12 +121,12 @@
 </figure>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>组件</th><th>要点</th></tr></thead>
-  <tbody><tr><td><code>New</code></td><td>调 <code>aui.newThread()</code>，等价于 <code>activeThread(undefined)</code>。</td></tr><tr><td><code>Items</code></td><td><code>children</code> 是 <code>({ thread }) =&gt; node</code>。</td></tr><tr><td><code>Item.Root</code></td><td>挂 <code>data-status</code>（regular / archived）与 <code>data-active</code>（出现即激活）。</td></tr><tr><td><code>Item.Trigger</code></td><td>调 <code>activeThread(threadId)</code>；<b>归档会话点不动</b>，需先取消归档。</td></tr><tr><td><code>Item.Title</code></td><td>渲染 <code>thread.title</code>，缺省回退「新会话」。</td></tr><tr><td><code>Archive</code> / <code>UnArchive</code> / <code>Delete</code></td><td>分别调 <code>archiveThread</code> / <code>unarchiveThread</code> / <code>deleteThread</code>。</td></tr></tbody>
+  <tbody><tr><td><code>New</code></td><td>调 <code>aui.newThread()</code>，等价于 <code>activeThread(undefined)</code>；执行中禁用。</td></tr><tr><td><code>Items</code></td><td><code>children</code> 是 <code>({ thread }) =&gt; node</code>。</td></tr><tr><td><code>Item.Root</code></td><td>挂 <code>data-status</code>（regular / archived）与 <code>data-active</code>（出现即激活）。</td></tr><tr><td><code>Item.Trigger</code></td><td>调 <code>activeThread(threadId)</code>；<b>归档会话点不动</b>，执行中也禁用。</td></tr><tr><td><code>Item.Title</code></td><td>渲染 <code>thread.title</code>，缺省回退「新会话」。</td></tr><tr><td><code>Archive</code> / <code>UnArchive</code> / <code>Delete</code></td><td>分别调 <code>archiveThread</code> / <code>unarchiveThread</code> / <code>deleteThread</code>；新建、归档、删除在执行中禁用，避免当前会话 ID 悬空。</td></tr></tbody>
 </table></div>
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="s-04">
   <div class="block-head"><span class="idx">04</span><h2>Hooks</h2></div>
   <div class="prose">
   <div class="code">
@@ -139,18 +141,18 @@
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="s-05">
   <div class="block-head"><span class="idx">05</span><h2>样式钩子</h2></div>
   <div class="prose">
   <p>组件不带 CSS，但每个节点都挂了稳定 class，可作为样式锚点：</p>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>节点</th><th>class</th></tr></thead>
-  <tbody><tr><td>ChatContent.Root</td><td><code>aui-chat-content-root</code></td></tr><tr><td>Viewport / Messages / Parts</td><td><code>aui-chat-content-viewport</code> / <code>-messages</code> / <code>-parts</code></td></tr><tr><td>默认渲染的片段</td><td><code>aui-chat-content-part</code> + <code>-{type}</code></td></tr><tr><td>Composer 三件</td><td><code>aui-composer-root</code> / <code>-input</code> / <code>-send</code></td></tr><tr><td>ThreadList 树</td><td><code>aui-thread-list-root</code> / <code>-new</code> / <code>-items</code></td></tr><tr><td>Item 系列</td><td><code>aui-item-root</code> / <code>-trigger</code> / <code>-title</code> / <code>-archive</code> / <code>-unarchive</code> / <code>-delete</code></td></tr></tbody>
+  <tbody><tr><td>ChatContent.Root</td><td><code>aui-chat-content-root</code></td></tr><tr><td>Viewport / Messages / Parts</td><td><code>aui-chat-content-viewport</code> / <code>-messages</code> / <code>-parts</code></td></tr><tr><td>默认渲染的片段</td><td><code>aui-chat-content-part</code> + <code>-{type}</code></td></tr><tr><td>Composer 五件</td><td><code>aui-composer-root</code> / <code>-input</code> / <code>-send</code> / <code>-stop</code> / <code>-cancel</code></td></tr><tr><td>ThreadList 树</td><td><code>aui-thread-list-root</code> / <code>-new</code> / <code>-items</code></td></tr><tr><td>Item 系列</td><td><code>aui-item-root</code> / <code>-trigger</code> / <code>-title</code> / <code>-archive</code> / <code>-unarchive</code> / <code>-delete</code></td></tr></tbody>
 </table></div>
   <p style="margin-top:16px">驱动样式的 data 属性：</p>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>节点</th><th>属性</th><th>取值</th></tr></thead>
-  <tbody><tr><td><code>Parts</code></td><td><code>data-role</code></td><td><code>user</code> / <code>assistant</code></td></tr><tr><td><code>Item.Root</code></td><td><code>data-status</code></td><td><code>regular</code> / <code>archived</code></td></tr><tr><td><code>Item.Root</code></td><td><code>data-active</code></td><td>出现即表示当前激活</td></tr><tr><td><code>Composer.Send</code></td><td><code>data-disabled</code></td><td>出现即表示执行中</td></tr></tbody>
+  <tbody><tr><td><code>Parts</code></td><td><code>data-role</code></td><td><code>user</code> / <code>assistant</code></td></tr><tr><td><code>Item.Root</code></td><td><code>data-status</code></td><td><code>regular</code> / <code>archived</code></td></tr><tr><td><code>Item.Root</code></td><td><code>data-active</code></td><td>出现即表示当前激活</td></tr><tr><td><code>Composer.Send</code> / <code>Composer.Stop</code> / <code>Composer.Cancel</code></td><td><code>data-disabled</code></td><td>发送按钮出现即执行中；停止 / 取消按钮出现即不可用（非执行中）</td></tr></tbody>
 </table></div>
 </div>
 </section>
@@ -160,6 +162,11 @@
 <a class="next" href="../guide/tools.html"><span class="dir">下一页 →</span><span class="name">前端工具</span></a>
   </nav>
 </main>
+<nav class="toc-rail" aria-label="本页目录">
+<div class="toc-rail-head"><span>本页目录</span><em>5 节</em></div>
+<ol><li><a class="toc-item" href="#s-01" data-toc="s-01"><i>01</i><span>AuiRuntimeProvider</span></a></li><li><a class="toc-item" href="#s-02" data-toc="s-02"><i>02</i><span>ChatContent 组件树</span></a></li><li><a class="toc-item" href="#s-03" data-toc="s-03"><i>03</i><span>ThreadList 组件树</span></a></li><li><a class="toc-item" href="#s-04" data-toc="s-04"><i>04</i><span>Hooks</span></a></li><li><a class="toc-item" href="#s-05" data-toc="s-05"><i>05</i><span>样式钩子</span></a></li></ol>
+<a class="toc-top" href="#main">↑ 回到顶部</a>
+</nav>
 
 </div>
 </div>
@@ -188,13 +195,13 @@
       </div>
       <div class="sign">
         <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
-        v0.1.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+        v0.2.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="../assets/vendor/shader.min.js?v=916b5089"></script>
-<script src="../assets/js/docs.js?v=916b5089"></script>
+<script src="../assets/vendor/shader.min.js?v=cbc630cb"></script>
+<script src="../assets/js/docs.js?v=cbc630cb"></script>
 
 
 </body>

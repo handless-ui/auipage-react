@@ -7,6 +7,40 @@
 <div class="log" style="margin-top:26px">
   <div class="log-item" style="border-left:2px solid var(--cyan);padding-left:18px;margin-bottom:22px">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-family:var(--mono);color:var(--cyan);font-size:15px">v0.2.0</span>
+      <span style="width:100%;margin-top:2px;font-family:var(--mono);font-size:11px;color:#2f9e6e">已发布</span>
+    </div>
+    <ul style="margin:12px 0 0;color:var(--ink-2)">
+      <li><b>修复 bug</b>
+        <ol>
+          <li>会话列表按 core 的 <code>Thread</code> 契约归一化：<code>title</code> 可选、<code>archived</code> 映射为归档状态，修复缺 <code>status</code> 的会话无法打开、归档会话被当作普通会话。</li>
+          <li>历史 tool-call 缺少 id 时按消息内位置补稳定 id，修复同名工具调用产生重复 key。</li>
+          <li><code>Composer.Input</code> 不再覆盖调用方 <code>onChange</code>：先同步 store，再转发用户事件。</li>
+          <li><code>Viewport</code> 只在用户停留底部时自动跟随，修复上滑阅读被强制拉回底部。</li>
+          <li>随 core 升级一并修复：适配器 / 前端工具 / 历史入库失败后 <code>isExecuting</code> 锁死；工具并行分片互相串味；监听器异常向进程级抛出；取消后流式生成器挂起队列未清空。</li>
+        </ol>
+      </li>
+      <li><b>优化改造</b>
+        <ol>
+          <li>执行态改由 core 的 <code>task:start</code> / <code>task:end</code> 驱动，发送函数不再手工维护 <code>isExecuting</code>。</li>
+          <li>新建、切换、归档、删除会话在执行中禁用并保留 core 侧兜底，修复执行中删除 / 归档当前会话后 <code>currentThreadId</code> 悬空。</li>
+          <li>滚动改为订阅 <code>store.contentVersion</code>，流式文本和工具结果更新都能触发。</li>
+          <li><code>Messages</code> 稳定 <code>MessageContext</code> 值，避免每次渲染都产生新 context 对象。</li>
+        </ol>
+      </li>
+      <li><b>新增功能</b>
+        <ol>
+          <li>新增 <code>Composer.Stop</code> / <code>Composer.Cancel</code>：Stop 对接 <code>aui.stop()</code>，保留已产出内容并以 <code>stopped</code> 收尾；Cancel 对接 <code>aui.cancel()</code>，回滚本轮并以 <code>cancelled</code> 收尾。</li>
+          <li>store 新增 <code>taskStatus</code> / <code>endBy</code> / <code>error</code> / <code>contentVersion</code>；<code>AuiRuntimeProvider</code> 支持 <code>stopTimeout</code>。</li>
+          <li><code>defineTool</code> 的 render props 与 <code>execute</code> 第二个参数透出 <code>taskId</code> / <code>stop</code> / <code>cancel</code>，工具卡片和长任务都能直接控制本轮。</li>
+          <li>导出 <code>AuiPage</code>、<code>toModelMessages</code>、<code>ChatContentRuntime</code>、<code>ThreadListRuntime</code>，以及 <code>useAuiContext</code> / <code>useMessageContext</code> / <code>useThreadListItem</code>。</li>
+          <li><code>Composer.Cancel</code> 触发 <code>cancelled</code> 时回滚本轮消息，并把用户原文还原到输入框；<code>Composer.Stop</code> 走 <code>stopped</code>，内容保留、不回滚。</li>
+        </ol>
+      </li>
+    </ul>
+  </div>
+  <div class="log-item" style="border-left:2px solid var(--cyan);padding-left:18px;margin-bottom:22px">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <span style="font-family:var(--mono);color:var(--cyan);font-size:15px">v0.1.0</span>
       <span style="width:100%;margin-top:2px;font-family:var(--mono);font-size:11px;color:#2f9e6e">已发布</span>
     </div>

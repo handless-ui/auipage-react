@@ -1,10 +1,11 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { AuiPage } from "@auipage/core";
-import type { Tool } from "@auipage/core";
+import type { TaskEndPayload, Tool } from "@auipage/core";
 import type { AuiRuntimeProviderProps } from "../types/AuiRuntimeProvider";
 import { AuiContext, type AuiContextValue } from "./Context";
 import { createAuiStore } from "./store";
 import { makeChatContentRuntime } from "./runtime/chatContent";
+import { beginTask, finishTask } from "./runtime/taskLifecycle";
 import { makeThreadListRuntime } from "./runtime/threadList";
 import type { ReactTool } from "./defineTool";
 
@@ -16,6 +17,7 @@ import type { ReactTool } from "./defineTool";
  */
 export default function AuiRuntimeProvider(props: AuiRuntimeProviderProps) {
     const value = useRef<AuiContextValue | null>(null);
+    const taskStartLength = useRef(0);
 
     if (!value.current) {
         // 1. 创建 store
@@ -36,11 +38,31 @@ export default function AuiRuntimeProvider(props: AuiRuntimeProviderProps) {
         const aui = new AuiPage({
             adapter: props.adapter,
             runtime,
-            tools: tools as unknown as undefined as never,
+            tools: tools as unknown as Tool[],
+            stopTimeout: props.stopTimeout,
         });
 
         value.current = { aui, store };
     }
+
+    useEffect(() => {
+        const current = value.current;
+        if (!current) return;
+        const { aui, store } = current;
+
+        const onStart = () => {
+            taskStartLength.current = beginTask(store);
+        };
+
+        const onEnd = (payload: TaskEndPayload) => {
+            finishTask(store, payload, taskStartLength.current);
+        };
+
+        aui.on("task:start", onStart).on("task:end", onEnd);
+        return () => {
+            aui.off("task:start", onStart).off("task:end", onEnd);
+        };
+    }, []);
 
     return (
         <AuiContext.Provider value={value.current}>
@@ -48,5 +70,6 @@ export default function AuiRuntimeProvider(props: AuiRuntimeProviderProps) {
         </AuiContext.Provider>
     );
 }
+
 
 AuiRuntimeProvider.displayName = "AuiRuntimeProvider";

@@ -22,8 +22,9 @@ export default defineTool({
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
-  <tbody><tr><td><code>name</code></td><td><code>string</code></td><td>是</td><td>工具名，对应 <code>description.function.name</code>，模型据此发起调用。</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>是</td><td>给模型看的功能说明。</td></tr><tr><td><code>parameters</code></td><td><code>object</code></td><td>是</td><td>入参 JSON Schema。</td></tr><tr><td><code>execute</code></td><td><code>(args) =&gt; unknown</code></td><td>否</td><td>页面侧执行函数；缺省时兜底为空执行，让 render 依然能收到 success。</td></tr><tr><td><code>render</code></td><td><code>ComponentType&lt;ToolRenderProps&gt;</code></td><td>否</td><td>工具渲染组件；缺省时该工具退化为纯调用，只显示结果。</td></tr></tbody>
+  <tbody><tr><td><code>name</code></td><td><code>string</code></td><td>是</td><td>工具名，对应 <code>description.function.name</code>，模型据此发起调用。</td></tr><tr><td><code>description</code></td><td><code>string</code></td><td>是</td><td>给模型看的功能说明。</td></tr><tr><td><code>parameters</code></td><td><code>object</code></td><td>是</td><td>入参 JSON Schema。</td></tr><tr><td><code>execute</code></td><td><code>(args, control?) =&gt; unknown</code></td><td>否</td><td>页面侧执行函数；第二个参数提供 <code>taskId / toolCallId / stop / cancel</code>（<b>0.2.0 新增</b>）。缺省时兜底为空执行。</td></tr><tr><td><code>render</code></td><td><code>ComponentType&lt;ToolRenderProps&gt;</code></td><td>否</td><td>工具渲染组件；<code>ToolRenderProps</code> 里的 <code>taskId / stop / cancel</code> 为 <b>0.2.0 新增</b>。缺省时该工具退化为纯调用，只显示结果。</td></tr></tbody>
 </table></div>
+  <div class="note" style="margin-top:14px"><b>版本标记：</b><code>execute</code> 的控制句柄与 <code>render props</code> 里的 <code>taskId / stop / cancel</code> 均为 <b>0.2.0 新增</b>；0.1.0 只有普通入参与结果。</div>
   <p style="margin-top:14px">core 对前端工具是无判空调 <code>execute</code> 的，React 版统一兜底为 <code>() =&gt; null</code>，
   所以只挂 <code>render</code> 的纯交互工具也能正常进入 <code>executing</code> 态。</p>
 </div>
@@ -39,12 +40,16 @@ export default defineTool({
     args: any;                                // 模型解析出的入参
     result?: any;                             // execute 的结果（异常时为错误对象）
     status: "pending" | "success" | "error";  // execute 状态
+    taskId?: string;                          // 当前任务 id（0.2.0 新增）
+    stop?: () => boolean;                     // 主动结束本轮（内容保留，0.2.0 新增）
+    cancel?: () => boolean;                   // 取消本轮（界面回滚，0.2.0 新增）
     uiResult?: unknown;                       // 历史回读：当时交还的结果
     uiStatus?: "success" | "error";           // 历史回读：交互状态
     call?: (result: unknown) =&gt; void;         // 实时态：交还结果并结束挂起
 }</pre></div>
 </div>
   <p style="margin-top:14px">判断态的规则只有一条：</p>
+  <p>实时态下 <code>stop / cancel</code> 由 core 注入（<b>0.2.0 新增</b>），工具卡片可以直接提供「结束本轮」「取消本轮」按钮；历史回读态它们为空。</p>
   <ul>
     <li><b>有 <code>call</code></b> → 实时态，交互完成后调用 <code>call(result)</code> 把结果交还 core。</li>
     <li><b>没有 <code>call</code></b> → 历史回读态，用 <code>uiResult</code> / <code>uiStatus</code> 只读展示。</li>
@@ -112,6 +117,7 @@ export default defineTool({
   <thead><tr><th>phase</th><th>触发</th><th>界面表现</th><th>call</th><th>uiResult</th></tr></thead>
   <tbody><tr><td><code>pending</code></td><td>流中首次收到 <code>tool-call</code></td><td>名称 + 入参 + 运行中</td><td>无</td><td>无</td></tr><tr><td><code>executing</code></td><td>带 render 的工具 execute 完成</td><td>挂载 render 组件</td><td>有</td><td>无</td></tr><tr><td><code>result</code></td><td>后端工具 / 无 render 工具结束</td><td>结果卡片</td><td>无</td><td>无</td></tr></tbody>
 </table></div>
+  <p style="margin-top:14px">工具自己的 <code>execute</code> 也能拿到同名控制句柄：<code>execute(args, { taskId, toolCallId, stop, cancel })</code>（<b>0.2.0 新增</b>），适合长任务自行中止。</p>
   <p style="margin-top:14px">带 render 的工具在 <code>executing</code> 之后还会再回调一次：
   <code>call</code> 完成后写入 <code>uiResult</code>、清空 <code>call</code>，phase 仍是 <code>executing</code>，
   组件自然切到只读态 —— 节点不会重建。</p>

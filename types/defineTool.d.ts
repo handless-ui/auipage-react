@@ -10,6 +10,12 @@ import type { ComponentType } from "react";
 export interface ToolRenderProps {
     /** 模型解析出的入参 */
     args: any;
+    /** 当前任务 id（0.2.0 起由 core 提供） */
+    taskId?: string;
+    /** 主动结束本轮：内容保留、标记 stopped */
+    stop?: () => boolean;
+    /** 取消本轮：回滚界面、标记 cancelled */
+    cancel?: () => boolean;
     /** execute 的执行结果（异常时为错误对象） */
     result?: any;
     /** execute 的执行状态 */
@@ -22,6 +28,14 @@ export interface ToolRenderProps {
     call?: (result: unknown) => void;
 }
 
+/** core 0.2.0 传给 execute 的任务控制句柄 */
+export interface ToolControl {
+    taskId: string;
+    toolCallId: string;
+    stop: () => boolean;
+    cancel: () => boolean;
+}
+
 /** React 版工具定义：结构与 core Tool 一致，仅 render 改为 React 组件 */
 export interface ReactTool {
     description: {
@@ -32,8 +46,8 @@ export interface ReactTool {
             parameters: Record<string, unknown>;
         };
     };
-    /** 页面侧执行函数；省略时由 defineTool 兜底为空执行 */
-    execute: (args: any) => unknown | Promise<unknown>;
+    /** 页面侧执行函数；第二个参数是 core 0.2.0 的任务控制句柄 */
+    execute: (args: any, control?: ToolControl) => unknown | Promise<unknown>;
     /** 工具渲染组件；缺省时该工具退化为纯工具调用 */
     render?: ComponentType<ToolRenderProps>;
 }
@@ -47,7 +61,7 @@ export interface DefineToolOptions {
     /** 入参 JSON Schema */
     parameters: Record<string, unknown>;
     /** 页面侧执行函数；缺省时视为无需执行、直接进入交互 */
-    execute?: (args: any) => unknown | Promise<unknown>;
+    execute?: (args: any, control?: ToolControl) => unknown | Promise<unknown>;
     /** 工具渲染组件；缺省时 execute 的返回值就是工具结果 */
     render?: ComponentType<ToolRenderProps>;
 }

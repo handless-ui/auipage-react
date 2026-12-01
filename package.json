@@ -1,6 +1,6 @@
 {
   "name": "@auipage/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React版本的智能体UI组件库",
   "typings": "./types/index.d.ts",
   "main": "./dist/auipage-react.umd.cjs",
@@ -9,10 +9,12 @@
   "jsdelivr": "./dist/auipage-react.iife.js",
   "sideEffects": false,
   "scripts": {
-    "docs": "node apis/build.mjs",
+    "docs:build": "node apis/build.mjs",
     "docs:dev": "node apis/build.mjs --serve",
     "dev": "oipage-cli run \"node ./server/index.js\" \"vite\"",
-    "build": "vite build"
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "type": "module",
   "repository": {
@@ -31,21 +33,24 @@
   },
   "homepage": "https://github.com/handless-ui/auipage-react#readme",
   "devDependencies": {
-    "@auipage/agent": "^0.1.0",
-    "@auipage/fetch": "^0.1.0",
+    "@auipage/agent": "^0.2.0",
+    "@auipage/fetch": "^0.2.0",
     "@oipage/cli": "^0.2.1",
-    "@oipage/shader": "^0.1.0",
+    "@oipage/shader": "^0.2.0",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^25.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "~5.5.0",
-    "vite": "^5.3.5"
+    "vite": "^5.3.5",
+    "vitest": "^2.1.9",
+    "zustand": "^5.0.14"
   },
   "dependencies": {
-    "@auipage/core": "^0.1.0",
-    "zustand": "^5.0.14"
+    "@auipage/core": "^0.2.0"
   }
 }

@@ -40,6 +40,8 @@
 
 ## 一条消息走完的路
 
+> **0.2.0 新增**：`Composer.Stop` / `Composer.Cancel`、`taskStatus` 四态、工具 `taskId / stop / cancel` 控制句柄，以及 `contentVersion` 滚动策略。
+
 <img src="./docs/assets/img/message-flow.svg" alt="一条消息从输入框、适配器、状态拼装、状态通知、插槽渲染到上屏的六步数据流" width="1200">
 
 一次发送，库只接管 03–04 两步，其余四步都在你的代码里：
@@ -47,7 +49,7 @@
 1. **输入框提交**：`Composer.Send` 调 `sendMessage()`，trim 空值、执行中重复发送都会被挡掉。
 2. **适配器开流**：`ChatTransport.run()` 返回 `AsyncGenerator<ContentPart>`，你的后端按段吐出 text / tool-call。
 3. **拼装片段**：`runtime.ChatContent.append()` 把同 role 的 text 并进同一条消息，tool-call 建稳定 `pending` part。
-4. **状态通知**：zustand store 更新 `messages / threads / isExecuting`，`Viewport` 订阅消息数量与文本总长度，流式增量也会自动滚到底。
+4. **状态通知**：zustand store 更新 `messages / threads / isExecuting`；`Viewport` 订阅 `contentVersion`，只在用户停留底部时跟随，流式文本和工具结果都会正确滚动。
 5. **插槽渲染**：`Messages` 把整条消息交给你的 render-prop，`Parts` 把每个片段交给你的组件，类型分支由你决定。
 6. **上屏**：你的 React 组件与 CSS 决定气泡、工具卡、动效和品牌，库到这里就退出。
 
@@ -117,6 +119,8 @@ export default function App() {
                         <ChatContent.Composer.Root>
                             <ChatContent.Composer.Input />
                             <ChatContent.Composer.Send>发送</ChatContent.Composer.Send>
+                            <ChatContent.Composer.Stop>停止</ChatContent.Composer.Stop>
+                            <ChatContent.Composer.Cancel>取消</ChatContent.Composer.Cancel>
                         </ChatContent.Composer.Root>
                     </ChatContent.Root>
                 </main>
@@ -141,7 +145,7 @@ export default function App() {
 
 ## 真实界面
 
-<img src="./docs/assets/img/readme-workbench.png" alt="由 @auipage/react 组件与一份普通 CSS 渲染的智能体工作台" width="1000">
+<img src="./docs/assets/img/readme-workbench.webp" alt="由 @auipage/react 组件与一份普通 CSS 渲染的智能体工作台" width="1000">
 
 上图不是设计稿：左侧会话、右侧消息流、底部输入区全部由本库组件 + 一份普通 CSS 渲染，消息是真实逐字流式输出。
 
@@ -160,8 +164,9 @@ export default function App() {
 | 导出 | 是什么 |
 | --- | --- |
 | `AuiRuntimeProvider` | 装配 `AuiPage` + zustand store，向下提供 context |
-| `ChatContent` | `Root` / `Viewport` / `Messages` / `Parts` + `Composer.{Root,Input,Send}` |
+| `ChatContent` | `Root` / `Viewport` / `Messages` / `Parts` + `Composer.{Root,Input,Send,Stop,Cancel}` |
 | `ThreadList` | `Root` / `New` / `Items` / `Item.{Root,Trigger,Title,Archive,UnArchive,Delete}` |
+| `AuiPage` / `toModelMessages` | 直接复用 core 的编排器与历史消息转换 |
 | `defineTool` | 定义前端工具，`render` 是一个 React 组件 |
 | `generator` | 把回调式流读取包成 `AsyncGenerator` |
 | `useAuiContext` 等 | 取 context / message / thread |
@@ -177,7 +182,7 @@ export default function App() {
 - [前端工具](https://handless-ui.github.io/auipage-react/guide/tools.html) —— `defineTool` 与 tool-call 生命周期
 - [数据流与状态](https://handless-ui.github.io/auipage-react/guide/runtime.html) —— 一条消息在库内怎么走
 
-文档源码在 `docs/`，本地预览：`npm run docs:dev`。
+文档源码在 `apis/pages/`，`docs/` 是生成产物；本地预览：`npm run docs:dev`。
 
 ## 不打包，直接引用
 

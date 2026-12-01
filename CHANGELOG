@@ -2,3 +2,22 @@ v0.1.0:
     date:2026-10-25
     changes:
       - 初始化版本
+v0.2.0:
+    date:2026-12-01
+    changes:
+      - 修复bug:
+        1、会话列表按 core 的 Thread 契约归一化，修复缺 status 的会话无法打开、归档会话被当成普通会话。
+        2、历史 tool-call 缺 id 时按消息位置补稳定 id，修复同名工具调用重复 key。
+        3、Composer.Input 不再覆盖调用方 onChange，先同步 store 再转发用户事件。
+        4、Viewport 只在用户停留底部时自动跟随，修复上滑阅读被拉回底部。
+        5、随 core 升级修复 isExecuting 锁死、工具并行分片串味、监听器异常外抛、取消后流式队列未清空等问题。
+      - 优化改造:
+        1、执行态改由 core 的 task:start / task:end 驱动，不再手工维护 isExecuting。
+        2、会话新建、切换、归档、删除在执行中禁用，修复执行中操作当前会话后 currentThreadId 悬空。
+        3、滚动改为订阅 store.contentVersion。
+        4、Messages 稳定 MessageContext 值，避免每次渲染都产生新 context 对象。
+      - 新增功能:
+        1、新增 Composer.Stop / Composer.Cancel，分别对接 aui.stop() / aui.cancel()，Cancel 会回滚本轮并把用户原文还原到输入框。
+        2、store 新增 taskStatus / endBy / error / contentVersion，AuiRuntimeProvider 支持 stopTimeout。
+        3、defineTool 的 render 与 execute 透出 taskId / stop / cancel 等控制能力。
+        4、新增 AuiPage、toModelMessages、ChatContentRuntime、ThreadListRuntime 及若干 hooks 导出。

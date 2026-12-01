@@ -1,4 +1,4 @@
-import { ChatTransportAdapter, generator } from "@auipage/react";
+import { ChatTransportAdapter, generator, toModelMessages } from "@auipage/react";
 import { fetch } from "@auipage/fetch";
 import { $remote } from "./tool";
 
@@ -12,8 +12,8 @@ export default new ChatTransportAdapter({
     // https://zxl20070701.github.io/notebook/index.html#/program/language/javascript/grammar/iterator-generator
     async *run({ messages, context }): any {
 
-        // 开启一场新的对话以后，虽然还是原来的对话界面，但历史消息应该进行预处理，而不是直接使用原始消息
-        // console.log("本对话的历史消息", context.history);
+        // 历史消息是页面富片段，先转成模型可用的 ChatMessage；当前这轮用户消息追加在最后
+        const modelMessages = toModelMessages([...(context.history || []), ...messages]);
 
         // 显示思考状态
         yield { type: "loading", text: "思考中..." };
@@ -25,8 +25,9 @@ export default new ChatTransportAdapter({
                 headers: {
                     "Content-Type": "application/json",
                 },
+                signal: context.signal,
                 body: JSON.stringify({
-                    messages,
+                    messages: modelMessages,
                     tools: context.tools
                 })
             }).then(res => {

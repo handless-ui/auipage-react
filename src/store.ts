@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { create } from "zustand";
+import type { AuiEndBy, AuiTaskStatus } from "@auipage/core";
 import type { ToolRenderProps } from "./defineTool";
 
 /**
@@ -42,6 +43,12 @@ export interface ToolCallPart {
     result?: any;
     /** 前端工具的渲染组件 */
     render?: ComponentType<ToolRenderProps>;
+    /** 当前任务 id（0.2.0 起由 core 提供） */
+    taskId?: string;
+    /** 主动结束本轮：内容保留、标记 stopped */
+    stop?: () => boolean;
+    /** 取消本轮：回滚界面、标记 cancelled */
+    cancel?: () => boolean;
     /** 实时态：render 组件调用它交还结果 */
     call?: (result: unknown) => void;
     /** 历史回读：render 组件当时交还的结果 */
@@ -59,9 +66,12 @@ export interface ChatMessage {
 
 export interface ThreadListItem {
     threadId: string;
-    title: string;
+    title?: string;
     status: "archived" | "regular";
 }
+
+/** 界面侧的任务状态：idle 表示没有任务，running 表示执行中 */
+export type AuiTaskViewStatus = "idle" | "running" | AuiTaskStatus;
 
 export interface AuiStoreState {
     /** 当前会话消息列表 */
@@ -70,10 +80,18 @@ export interface AuiStoreState {
     threads: ThreadListItem[];
     /** 当前激活的会话 ID，undefined 表示新建会话状态 */
     activeThreadId: string | undefined;
-    /** 是否正在执行（发送中） */
+    /** 是否正在执行（由 core 的 task:start / task:end 驱动） */
     isExecuting: boolean;
+    /** 任务状态：idle / running / complete / stopped / cancelled / error */
+    taskStatus: AuiTaskViewStatus;
+    /** 主动结束 / 取消的发起方 */
+    endBy?: AuiEndBy;
+    /** 最近一次任务的错误文案 */
+    error: string | null;
     /** Composer 输入框当前值 */
     composerValue: string;
+    /** 内容版本号：文本、工具结果、滚动相关更新都会自增 */
+    contentVersion: number;
 }
 
 /**
@@ -86,7 +104,10 @@ export function createAuiStore() {
         threads: [],
         activeThreadId: undefined,
         isExecuting: false,
+        taskStatus: "idle",
+        error: null,
         composerValue: "",
+        contentVersion: 0,
     }));
 }
 

@@ -4,7 +4,7 @@
  *
  * 零依赖，只用 Node 内置模块（Node 18+）。
  *
- *   npm run docs        生成 docs/ 下的静态页面
+ *   npm run docs:build  生成 docs/ 下的静态页面
  *   npm run docs:dev    生成后起一个本地服务器，改 apis 自动重建
  *   node apis/build.mjs --check   只做链接检查
  *
@@ -31,7 +31,7 @@ const ROOT = path.resolve(SRC, '..');
 const OUT = path.join(ROOT, 'docs');
 
 const BANNER =
-  '<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs 重新生成。 -->';
+  '<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs:build 重新生成。 -->';
 
 const flag = (name) => {
   const args = process.argv.slice(2);
@@ -255,40 +255,67 @@ function parsePage(file) {
   return { meta, preMain, content: rest.trim() };
 }
 
-function buildToc(content) {
+const TOC_MIN = 3;
+
+/** 章节锚点：序号取 .idx / .no；锚点按序号生成（s-01），标题改了链接不会断 */
+function indexSections(content) {
   const items = [];
-  const re = /<section[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g;
-  let m;
-  while ((m = re.exec(content))) {
-    const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(m[2]);
-    if (!h2) continue;
-    // 目录文案可以用 data-toc-label 覆盖；否则取 h2 文字并去掉序号 span
-    const label = /data-toc-label="([^"]*)"/.exec(m[0].slice(0, m[0].indexOf('>')));
-    const text = label ? label[1] : stripTags(h2[1].replace(/^\s*<span[^>]*>[\s\S]*?<\/span>/, ''));
-    items.push({ id: m[1], text });
-  }
-  // 有些页面（比如更新日志）不按 section 分块：认带 data-toc-label 的锚点，再退一步认带 id 的 h2
-  if (!items.length) {
-    const marked = /<([a-z]+)[^>]*\sid="([^"]+)"[^>]*\sdata-toc-label="([^"]*)"/g;
-    let m;
-    while ((m = marked.exec(content))) items.push({ id: m[2], text: m[3] });
-  }
-  if (!items.length) {
-    const h2re = /<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g;
-    let m;
-    while ((m = h2re.exec(content))) items.push({ id: m[1], text: stripTags(m[2]) });
-  }
-  return items;
+  const out = content.replace(/<section\b([^>]*)>([\s\S]*?)<\/section>/g, (all, attrs, body) => {
+    const num = /<span class="(?:idx|no)">([0-9]{1,2})<\/span>/.exec(body);
+    const h2 = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body);
+    if (!num || !h2) return all;
+
+    const label = /data-toc-label="([^"]*)"/.exec(attrs);
+    const clean = h2[1]
+      .replace(/^\s*<span[^>]*>[\s\S]*?<\/span>/, '')
+      .replace(/<span[^>]*class="[^"]*(?:ver|badge)[^"]*"[^>]*>[\s\S]*?<\/span>/g, '');
+    const text = label ? label[1] : stripTags(clean).trim();
+    const hasId = /\sid="([^"]+)"/.exec(attrs);
+    const id = hasId ? hasId[1] : `s-${num[1]}`;
+    const nextAttrs = hasId ? attrs : `${attrs} id="${id}"`;
+
+    items.push({ id, num: num[1], text });
+    return `<section${nextAttrs}>${body}</section>`;
+  });
+
+  return { content: out, items };
 }
 
-function renderToc(items, style) {
-  if (!items.length) return { toc: '', tocRail: '' };
-  const list = items.map((i) => `<a href="#${i.id}">${i.text}</a>`).join('\n');
-  const rail = items.map((i) => `<a href="#${i.id}">${i.text}</a>`).join('');
+function renderToc(items) {
+  if (items.length < TOC_MIN) return { toc: '', rail: '', chips: '', sub: '' };
+
+  const item = (i, cls) => `<a class="${cls}" href="#${i.id}" data-toc="${i.id}"><i>${i.num || ''}</i><span>${i.text}</span></a>`;
+
   return {
-    toc: `<div class="toc" data-toc>\n<h6>本页目录</h6>\n${list}\n</div>`,
-    tocRail: `<nav class="toc-rail"><h6>本页目录</h6>${rail}</nav>`,
+    toc: `<div class="toc" data-toc>\n<h6>本页目录</h6>\n${items
+      .map((i) => `<a href="#${i.id}" data-toc="${i.id}">${i.text}</a>`)
+      .join('\n')}\n</div>`,
+    rail: `<nav class="toc-rail" aria-label="本页目录">\n<div class="toc-rail-head"><span>本页目录</span><em>${items.length} 节</em></div>\n<ol>${items
+      .map((i) => `<li>${item(i, 'toc-item')}</li>`)
+      .join('')}</ol>\n<a class="toc-top" href="#main">↑ 回到顶部</a>\n</nav>`,
+    chips: `<nav class="toc-chips" aria-label="本页目录"><i class="toc-chips-h">本页目录</i><div class="toc-chips-row">${items
+      .map((i) => item(i, 'chip'))
+      .join('')}</div></nav>`,
+    sub: `<div class="sub">${items
+      .map((i) => `<a href="#${i.id}" data-toc="${i.id}"><i>${i.num || ''}</i><span>${i.text}</span></a>`)
+      .join('')}</div>`,
   };
+}
+
+function buildToc(content) {
+  const indexed = indexSections(content);
+  // 有些页面（比如更新日志）不按 section 分块：认带 data-toc-label 的锚点，再退一步认带 id 的 h2
+  if (!indexed.items.length) {
+    const marked = /<([a-z]+)[^>]*\sid="([^"]+)"[^>]*\sdata-toc-label="([^"]*)"/g;
+    let m;
+    while ((m = marked.exec(content))) indexed.items.push({ id: m[2], text: m[3], num: String(indexed.items.length + 1).padStart(2, '0') });
+  }
+  if (!indexed.items.length) {
+    const h2re = /<h2[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g;
+    let m;
+    while ((m = h2re.exec(content))) indexed.items.push({ id: m[1], text: stripTags(m[2]), num: String(indexed.items.length + 1).padStart(2, '0') });
+  }
+  return indexed;
 }
 
 function sectionOf(rel) {
@@ -336,7 +363,8 @@ function build() {
     if (!exists(layoutFile)) throw new Error(`找不到布局 layouts/${layoutName}.html（页面 ${rel}）`);
 
     const tocMode = meta.toc === undefined ? site.toc || false : meta.toc;
-    const generatedToc = tocMode === false ? { toc: '', tocRail: '' } : renderToc(buildToc(content));
+    const indexed = tocMode === false ? { content, items: [] } : buildToc(content);
+    const generatedToc = tocMode === false ? { toc: '', rail: '', chips: '', sub: '' } : renderToc(indexed.items);
 
     const ctx = {
       ...site,
@@ -351,22 +379,57 @@ function build() {
       content: '',
       preMain: '',
       toc: tocMode === 'inline' ? generatedToc.toc : '',
-      tocRail: tocMode === 'rail' ? generatedToc.tocRail : '',
+      tocRail: tocMode === 'rail' ? generatedToc.rail : '',
+      tocChips: tocMode === 'rail' ? generatedToc.chips : '',
+      tocSub: tocMode === 'rail' ? generatedToc.sub : '',
       rel,
       __page: { rel, same: (p) => posix(p).replace(/^\.\//, '') === rel },
     };
 
     // 正文里也可以写模板变量（比如正文中间的 {{toc}} 或代码里的 {{base}}）
-    ctx.content = render(content, ctx);
+    ctx.content = render(indexed.content, ctx);
     ctx.preMain = preMain ? render(preMain, ctx) : '';
 
+    // chip 目录条插在 pagehead 之后、第一章之前
+    let pageBody = ctx.content;
+    if (generatedToc.chips) {
+      const at = pageBody.search(/<section\b/);
+      pageBody = at < 0 ? `${pageBody}\n${generatedToc.chips}` : `${pageBody.slice(0, at)}${generatedToc.chips}\n${pageBody.slice(at)}`;
+    }
+    ctx.content = pageBody;
+
     let html = render(read(layoutFile), ctx);
+
+    // 左侧树（含手机抽屉）里，把当前页的小节挂在当前链接下面
+    if (generatedToc.sub) {
+      const active = site.activeClass || 'active';
+      html = html.replace(/<aside class="tree">([\s\S]*?)<\/aside>/g, (all, inner) => {
+        const hit = new RegExp(`(<a href="[^"]*" class="${active}">[\\s\\S]*?<\/a>)`);
+        return all.replace(inner, inner.replace(hit, `$1${generatedToc.sub}`));
+      });
+    }
     html = html.replace(/^(<!DOCTYPE html>\s*\n)/i, `$1${BANNER}\n`);
     if (!html.endsWith('\n')) html += '\n';
 
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, html);
     generated.push({ rel, outFile, html });
+  }
+
+  // 页内目录自检：锚点必须存在，页面内 id 不能重复
+  for (const page of generated) {
+    const ids = [...page.html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    const idSet = new Set();
+    for (const id of ids) {
+      if (idSet.has(id)) problems.push(`${page.rel} 里 id="${id}" 重复了`);
+      idSet.add(id);
+    }
+    for (const m of page.html.matchAll(/<a\b[^>]*>/g)) {
+      const tag = m[0];
+      if (!/data-toc=|class="toc-top"/.test(tag)) continue;
+      const href = /href="#([^"]+)"/.exec(tag);
+      if (href && !idSet.has(href[1])) problems.push(`${page.rel} 的目录锚点 #${href[1]} 找不到目标`);
+    }
   }
 
   // 死链 + 孤立页面检查

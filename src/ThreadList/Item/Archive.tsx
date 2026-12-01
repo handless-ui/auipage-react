@@ -8,7 +8,8 @@ import { useThreadListItem } from "../ItemContext";
  * 点击调 aui.archiveThread(threadId)
  */
 export default function ThreadListItemArchive(props: ThreadListItemArchiveProps) {
-    const { aui } = useAuiContext();
+    const { aui, store } = useAuiContext();
+    const isExecuting = store((s) => s.isExecuting);
     const { thread } = useThreadListItem();
 
     const { className, children, ...rest } = props;
@@ -16,10 +17,12 @@ export default function ThreadListItemArchive(props: ThreadListItemArchiveProps)
         <button
             type="button"
             {...rest}
+            disabled={rest.disabled || isExecuting}
+            data-disabled={rest.disabled || isExecuting || undefined}
             className={["aui-item-archive", className].filter(Boolean).join(" ")}
             onClick={(e) => {
                 e.preventDefault();
-                aui.archiveThread(thread.threadId);
+                if (!aui.isExecuting) aui.archiveThread(thread.threadId);
                 props.onClick?.(e);
             }}
         >

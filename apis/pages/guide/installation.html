@@ -2,7 +2,7 @@
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>安装与接入</span></div>
 <h1><em>Guide 01</em>安装与接入</h1>
 <p class="lede">先装包、再写三套适配器、最后挂 Provider —— 三步之后你就有了一套能用的对话界面骨架。</p>
-<div class="badges"><span class="badge hi">React 18</span><span class="badge">@auipage/core 0.1.0</span><span class="badge">zustand 5</span></div></div>
+<div class="badges"><span class="badge hi">React 18</span><span class="badge">@auipage/core 0.2.0</span><span class="badge">zustand 5</span></div></div>
 
 <section class="block">
   <div class="block-head"><span class="idx">01</span><h2>环境与依赖</h2></div>
@@ -10,7 +10,7 @@
   <p>组件基于 React 与 zustand，运行时由 <code>@auipage/core</code> 提供。装 <code>@auipage/react</code> 时会自动带上它们。</p>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>依赖</th><th>版本</th><th>作用</th></tr></thead>
-  <tbody><tr><td><code>react</code> / <code>react-dom</code></td><td><code>^18.3.1</code></td><td>组件的宿主框架。React 19 目前没有 UMD 构建，用 CDN 直接引入时请锁 18。</td></tr><tr><td><code>@auipage/core</code></td><td><code>^0.1.0</code></td><td>编排器 <code>AuiPage</code> 与适配器基类、<code>generator</code> 都在这里。</td></tr><tr><td><code>zustand</code></td><td><code>^5.0.14</code></td><td>唯一的 React 侧状态源，组件用 selector 订阅。</td></tr><tr><td>TypeScript</td><td>可选</td><td>包里带 <code>types/index.d.ts</code>，无需额外装类型。</td></tr></tbody>
+  <tbody><tr><td><code>react</code> / <code>react-dom</code></td><td><code>^18.3.1</code></td><td>组件的宿主框架。React 19 目前没有 UMD 构建，用 CDN 直接引入时请锁 18。</td></tr><tr><td><code>@auipage/core</code></td><td><code>^0.2.0</code></td><td>编排器 <code>AuiPage</code> 与适配器基类、<code>generator</code> 都在这里。</td></tr><tr><td><code>zustand</code></td><td><code>^5.0.14</code></td><td>唯一的 React 侧状态源，已打进产物，不需要单独安装。</td></tr><tr><td>TypeScript</td><td>可选</td><td>包里带 <code>types/index.d.ts</code>，无需额外装类型。</td></tr></tbody>
 </table></div>
 </div>
 </section>
