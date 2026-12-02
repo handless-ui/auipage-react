@@ -39,6 +39,12 @@ export default function () {
                 <ChatContent.Composer.Send>
                     发送
                 </ChatContent.Composer.Send>
+                <ChatContent.Composer.Stop>
+                    停止
+                </ChatContent.Composer.Stop>
+                <ChatContent.Composer.Cancel>
+                    取消
+                </ChatContent.Composer.Cancel>
             </ChatContent.Composer.Root>
         </ChatContent.Root>
     );

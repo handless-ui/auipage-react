@@ -1,0 +1,122 @@
+<!--meta {"title": "AuiRuntimeProvider · @auipage/react 文档", "desc": "Provider 的 props、上下文、挂载生命周期与多实例隔离。", "section": "guide", "demos": false}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>API</span><span class="sep">/</span><span>AuiRuntimeProvider</span></div>
+<h1><em>API 09</em>AuiRuntimeProvider</h1>
+<p class="lede">整个运行时的根。它用 <code>useRef</code> 创建 store 与 AuiPage，并把两者放进 Context；没有它，所有组件都拿不到上下文。</p>
+<div class="badges"><span class="badge">props 4</span><span class="badge">无 DOM 包裹</span><span class="badge">多实例隔离</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">01</span><h2>props</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>prop</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>adapter</code></td><td><code>AdapterType</code></td><td>是</td><td>三个适配器实例组成的对象，key 固定</td></tr>
+    <tr><td><code>tools</code></td><td><code>ReactTool[]</code></td><td>否</td><td>前端工具数组，默认空；由 <code>defineTool</code> 生成</td></tr>
+    <tr><td><code>stopTimeout</code></td><td><code>number</code></td><td>否</td><td>停止 / 取消时等适配器收尾的兜底毫秒数，缺省 5000</td></tr>
+    <tr><td><code>children</code></td><td><code>ReactNode</code></td><td>否</td><td>子树</td></tr>
+  </tbody>
+</table></div>
+  <div class="code">
+  <div class="code-head"><span class="file">App.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>{{#raw}}&lt;AuiRuntimeProvider
+  adapter={adapter}
+  tools={[getBrowserTime, askFavoriteFruit]}
+  stopTimeout={5000}
+&gt;
+  {/* ChatContent / ThreadList */}
+&lt;/AuiRuntimeProvider&gt;{{/raw}}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">02</span><h2>挂载时发生了什么</h2></div>
+  <div class="prose">
+  <ol>
+    <li>首次渲染时在 <code>useRef</code> 里创建 store（zustand）与 runtime，整个生命周期只创建一次；</li>
+    <li>用 <code>adapter</code> 与 <code>tools</code> 构造 <code>AuiPage</code>；</li>
+    <li><code>AuiPage</code> 构造时立刻调用一次 <code>ThreadList.list()</code>，把结果灌进 store；</li>
+    <li>在 effect 里监听 <code>task:start</code> / <code>task:end</code>，驱动 <code>isExecuting</code> 与任务状态；</li>
+    <li>通过 <code>AuiContext.Provider</code> 下发，渲染子树。</li>
+  </ol>
+  <p style="margin-top:14px">组件本身不渲染任何包裹 DOM：Provider 不会多出一层 <code>div</code>，布局完全由你的子树决定。</p>
+  <div class="note" style="margin-top:14px"><b>卸载时解绑事件。</b>effect 清理函数会移除 <code>task:start</code> / <code>task:end</code> 监听；正在执行的任务不会被自动取消，需要你在业务层决定。</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">03</span><h2>上下文里有什么</h2></div>
+  <div class="prose">
+  <p>通过 <code>useAuiContext()</code> 拿到两个对象：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">context.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>interface AuiContextValue {
+    store: AuiStore;   // zustand hook：store(selector) 读取状态
+    aui: AuiPage;      // 命令式编排器：sendMessage / stop / cancel / activeThread ...
+}</pre></div>
+</div>
+  <p style="margin-top:14px"><b>注意 store 是 hook，不是普通对象。</b>React 里读状态要传 selector，才会订阅到对应字段：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">useChatState.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const { store } = useAuiContext();
+const messages = store((s) =&gt; s.messages);
+const isExecuting = store((s) =&gt; s.isExecuting);</pre></div>
+</div>
+  <p style="margin-top:14px">做动作用 <code>aui</code>，不要直接改 store。程序化发消息用 <code>aui.sendMessage()</code>，否则会绕开历史入库与任务状态。完整方法表在 <a href="https://handless-ui.github.io/auipage/packages/core-auipage.html" target="_blank" rel="noopener">auipage · AuiPage</a>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">04</span><h2>多实例与重渲染</h2></div>
+  <div class="prose">
+  <p>每个 Provider 创建自己的 store 与 AuiPage，因此同一页面可以并存多个互不干扰的对话（侧边助手 + 主对话）。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">TwoChats.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>{{#raw}}&lt;AuiRuntimeProvider adapter={mainAdapter}&gt;
+  &lt;ChatContent.Root&gt;...&lt;/ChatContent.Root&gt;
+&lt;/AuiRuntimeProvider&gt;
+
+&lt;AuiRuntimeProvider adapter={sideAdapter}&gt;
+  &lt;ChatContent.Root&gt;...&lt;/ChatContent.Root&gt;
+&lt;/AuiRuntimeProvider&gt;{{/raw}}</pre></div>
+</div>
+  <p style="margin-top:14px">Provider 内部用 <code>useRef</code> 锁住实例：父组件重渲染、<code>adapter</code> prop 换新对象，都不会重建运行时。要在运行中换后端，请改适配器内部指向，而不是换 Provider 的 <code>adapter</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">05</span><h2>常见错误</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>报 <code>AuiContext not found</code></td><td>组件在 Provider 外</td><td>检查组件树；Portal 出来的节点也算“外”</td></tr>
+    <tr><td>挂载后列表为空</td><td><code>list()</code> 返回了 <code>undefined</code></td><td>至少返回 <code>[]</code>；抛错会让挂载失败</td></tr>
+    <tr><td>组件不更新</td><td>把 <code>store</code> 当对象直接读 <code>store.messages</code></td><td>改用 <code>store((s) =&gt; s.messages)</code></td></tr>
+    <tr><td>点停止后一直转圈</td><td>适配器没消费 <code>context.signal</code></td><td>把 signal 透传给 fetch；或调小 <code>stopTimeout</code></td></tr>
+  </tbody>
+</table></div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">06</span><h2>导出面速查</h2></div>
+  <div class="prose">
+  <p>包根导出的全部名字，按用途分组；类型导出未列。</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>分组</th><th>导出</th></tr></thead>
+  <tbody>
+    <tr><td>运行时</td><td><code>AuiPage</code></td></tr>
+    <tr><td>适配器</td><td><code>ChatTransportAdapter</code>、<code>MessageHistoryAdapter</code>、<code>ThreadListAdapter</code></td></tr>
+    <tr><td>工具与消息</td><td><code>defineTool</code>、<code>generator</code>、<code>toModelMessages</code></td></tr>
+    <tr><td>组件与上下文</td><td><code>AuiRuntimeProvider</code>、<code>ChatContent</code>、<code>ThreadList</code>、<code>useAuiContext</code>、<code>useMessageContext</code>、<code>useThreadListItem</code></td></tr>
+  </tbody>
+</table></div>
+  <p style="margin-top:14px"><code>MessageStream</code> 不在本包导出，它属于 <code>@auipage/core</code>；React 页面侧通常不需要直接 new 它。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}guide/changelog.html"><span class="dir">← 上一页</span><span class="name">更新日志</span></a>
+<a class="next" href="{{base}}guide/api-chat-content.html"><span class="dir">下一页 →</span><span class="name">ChatContent</span></a>
+  </nav>

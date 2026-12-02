@@ -1,0 +1,138 @@
+<!--meta {"title": "defineTool · @auipage/react 文档", "desc": "React 版前端工具定义、render 组件协议、历史回读与后端工具的关系。", "section": "guide", "demos": false}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>API</span><span class="sep">/</span><span>defineTool</span></div>
+<h1><em>API 13</em>defineTool</h1>
+<p class="lede">React 版前端工具：执行在浏览器，交互由 React 组件接管。它和 core 的 <code>defineTool</code> 只差一件事——<code>render</code> 是组件，不是返回结果的函数。</p>
+<div class="badges"><span class="badge">defineTool</span><span class="badge">ToolRenderProps</span><span class="badge">ComponentType</span></div></div>
+
+<section class="block" id="define-tool">
+  <div class="block-head"><span class="idx">01</span><h2>签名</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">defineTool.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>defineTool({
+    name: string,
+    description: string,
+    parameters: Record&lt;string, unknown&gt;,
+    execute?: (args: any, control?: ToolControl) =&gt; unknown | Promise&lt;unknown&gt;,
+    render?: ComponentType&lt;ToolRenderProps&gt;,
+}): ReactTool</pre></div>
+</div>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>字段</th><th>必填</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>是</td><td>对应模型工具描述里的 <code>function.name</code>，服务端白名单按它匹配</td></tr>
+    <tr><td><code>description</code></td><td>是</td><td>给模型看的能力说明，写清触发条件</td></tr>
+    <tr><td><code>parameters</code></td><td>是</td><td>JSON Schema；无入参也要给 <code>{ type: "object", properties: {}, required: [] }</code></td></tr>
+    <tr><td><code>execute</code></td><td>否</td><td>页面侧执行；缺省兜底 <code>() =&gt; null</code>，让纯交互工具也能进入 render</td></tr>
+    <tr><td><code>render</code></td><td>否</td><td>React 组件；不需要 <code>memo</code> 包装，运行时按 part 引用直接挂载</td></tr>
+  </tbody>
+</table></div>
+  <p style="margin-top:14px">返回值是 core 的 <code>Tool</code> 结构（<code>description.type/function</code> + <code>execute</code> + <code>render</code>），可直接放进 Provider 的 <code>tools</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">02</span><h2>ToolRenderProps</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">props</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>interface ToolRenderProps {
+  args: any;                                // 模型解析后的入参
+  result?: any;                             // execute 结果（异常时是 Error）
+  status: "pending" | "success" | "error";  // execute 状态
+  taskId?: string;
+  stop?: () =&gt; boolean;
+  cancel?: () =&gt; boolean;
+  call?: (result: unknown) =&gt; void;          // 实时态：交还结果
+  uiResult?: unknown;                       // 历史态：当时交还的结果
+  uiStatus?: "success" | "error";           // 历史态：当时的状态
+}</pre></div>
+</div>
+  <p style="margin-top:14px"><b>判断实时还是历史只认 <code>call</code></b>：有 <code>call</code> 就是实时态，用户操作完调用 <code>call(result)</code>，core 才会把结果回传服务端；没有 <code>call</code> 就是历史回读，用 <code>uiResult</code> / <code>uiStatus</code> 做只读展示。</p>
+  <p>组件里不要维护两套渲染：同一套 UI，交互按钮用 <code>{call ? ... : null}</code> 控制是否可点即可。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">03</span><h2>两种形态</h2></div>
+  <div class="prose">
+  <p><b>纯执行</b>：没有 render，<code>execute</code> 的返回值就是工具结果，页面只展示“调用中 / 已完成”。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">tools/getBrowserTime.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>export default defineTool({
+    name: "getBrowserTime",
+    description: "获取当前浏览器所在设备的本地日期与时间",
+    parameters: { type: "object", properties: {}, required: [] },
+    execute: () =&gt; new Date().toLocaleString()
+});</pre></div>
+</div>
+  <p style="margin-top:16px"><b>交互</b>：有 render，<code>execute</code> 可以先做预处理，组件用 <code>call()</code> 交还最终结果。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">tools/confirmDelete.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import ConfirmCard from "./ConfirmCard";
+
+export default defineTool({
+    name: "confirmDelete",
+    description: "删除文件前向用户确认",
+    parameters: {
+        type: "object",
+        properties: { path: { type: "string" } },
+        required: ["path"]
+    },
+    render: ConfirmCard        // 组件内部调用 props.call({ ok: true })
+});</pre></div>
+</div>
+  <p style="margin-top:14px">省略 <code>execute</code> 时，组件会先收到一次 <code>status: "success"</code>、<code>result: null</code> 的渲染，然后进入交互。需要“先算一个默认值再让用户改”，就写 <code>execute</code>。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">04</span><h2>render 组件写法</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">ConfirmCard.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>{{#raw}}import type { ToolRenderProps } from "@auipage/react";
+
+export default function ConfirmCard(props: ToolRenderProps) {
+  const decide = (ok: boolean) =&gt; props.call?.({ ok });
+
+  return (
+    &lt;div className="confirm-card"&gt;
+      &lt;p&gt;确认删除 {props.args.path}？&lt;/p&gt;
+      {props.call ? (
+        &lt;&gt;
+          &lt;button onClick={() =&gt; decide(true)}&gt;确认&lt;/button&gt;
+          &lt;button onClick={() =&gt; decide(false)}&gt;取消&lt;/button&gt;
+        &lt;/&gt;
+      ) : (
+        &lt;p&gt;{props.uiResult?.ok ? "已确认" : "已取消"}&lt;/p&gt;
+      )}
+    &lt;/div&gt;
+  );
+}{{/raw}}</pre></div>
+</div>
+  <p style="margin-top:14px">历史回读时 <code>uiResult</code> 来自持久化的 <code>ui.result</code>，<code>uiStatus</code> 来自 <code>ui.status</code>；core 在 <code>toModelMessages</code> 时会优先取 <code>ui.result</code>，因此用户的选择会真正进入下一轮上下文。</p>
+  <div class="note warn" style="margin-top:14px"><b>render 必须是组件。</b>传普通函数、传异步函数都不会被 core 调用，只会被当成不透明字段透传，表现为“工具卡住了”。</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">05</span><h2>与后端工具、core 工具的关系</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>场景</th><th>定义在哪</th><th>执行在哪</th><th>页面看到什么</th></tr></thead>
+  <tbody>
+    <tr><td>前端纯执行</td><td>本项目 <code>defineTool</code></td><td>浏览器</td><td>pending → result</td></tr>
+    <tr><td>前端交互</td><td>本项目 <code>defineTool</code> + render 组件</td><td>浏览器 + 用户</td><td>pending → executing（挂组件）→ result</td></tr>
+    <tr><td>后端工具</td><td>服务端框架（Mastra / LangGraph / 自研 …）</td><td>服务端</td><td>pending → result，页面不执行</td></tr>
+  </tbody>
+</table></div>
+  <p style="margin-top:14px">不管哪种，<b>工具描述都会由页面发给服务端</b>（<code>context.tools</code>），服务端合并自己的工具后交给模型。服务端怎么定义工具、怎么处理工具循环，见 <a href="https://handless-ui.github.io/auipage/guide/tools-backend.html" target="_blank" rel="noopener">auipage · 后端工具</a>。</p>
+  <p>如果你在写 <code>@auipage/agent</code> 的服务端，那边用的是 <code>CreateTool.create({ description, execute })</code>，与本页的 <code>defineTool</code> 不是同一个函数；两者字段对照见 <a href="https://handless-ui.github.io/auipage/guide/tool.html" target="_blank" rel="noopener">auipage · 工具</a>。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}guide/api-hooks.html"><span class="dir">← 上一页</span><span class="name">Hooks 与上下文</span></a>
+<a class="next" href="{{base}}guide/api-style.html"><span class="dir">下一页 →</span><span class="name">样式钩子</span></a>
+  </nav>

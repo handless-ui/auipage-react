@@ -4,10 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>做一个智能体应用 · @auipage/react 文档</title>
+<title>页面组装与样式 · @auipage/react 文档</title>
 <link rel="icon" href="../assets/img/logo.png">
 <meta name="description" content="从空目录到可运行的 React 智能体应用：五层架构、六步接入、真实后端与验收清单。">
-<link rel="stylesheet" href="../assets/css/docs.css?v=cbc630cb">
+<link rel="stylesheet" href="../assets/css/docs.css?v=682eeeb7">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -18,14 +18,15 @@
     <nav class="rail-nav" aria-label="主导航">
       <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
-      <a href="../guide/adapter.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
-      <a href="../guide/app.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
+      <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="../guide/api-provider.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
       <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
   </aside>
 
 <div class="mobiletop">
     <a class="m-brand" href="../index.html"><img class="rail-mark" src="../assets/img/logo.png" alt="@auipage/react" width="36" height="36"><span class="m-name">@auipage/react</span></a>
+    <button class="m-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索</span></button>
     <button class="m-burger" type="button" data-drawer="open" aria-controls="drawer" aria-expanded="false" aria-label="打开导航">
       <i></i><i></i><i></i>
     </button>
@@ -38,35 +39,36 @@
       <nav class="rail-nav" aria-label="主导航">
       <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
-      <a href="../guide/adapter.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
-      <a href="../guide/app.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
+      <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="../guide/api-provider.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
       <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
     </div>
     <div class="drawer-tree">
       <div class="drawer-tree-title">文档目录</div>
       <aside class="tree">
-    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="../guide/app.html" class="on"><span class="n">06</span>做一个应用</a><div class="sub"><a href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div>
-    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
+    <button class="tree-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索文档</span><kbd>⌘ K</kbd></button>
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a><a href="../guide/quickstart.html" class=""><span class="n">02</span>快速开始</a>
+    <div class="group">指南</div><a href="../guide/adapter.html" class=""><span class="n">03</span>适配器</a><a href="../guide/runtime.html" class=""><span class="n">04</span>数据流与状态</a><a href="../guide/tools.html" class=""><span class="n">05</span>前端工具</a><a href="../guide/app.html" class="on"><span class="n">06</span>页面组装与样式</a><div class="sub"><a href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div><a href="../guide/backend.html" class=""><span class="n">07</span>后端主体设计</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">08</span>更新日志</a><a href="../guide/api-provider.html" class=""><span class="n">09</span>AuiRuntimeProvider</a><a href="../guide/api-chat-content.html" class=""><span class="n">10</span>ChatContent</a><a href="../guide/api-thread-list.html" class=""><span class="n">11</span>ThreadList</a><a href="../guide/api-hooks.html" class=""><span class="n">12</span>Hooks 与上下文</a><a href="../guide/api-tool.html" class=""><span class="n">13</span>defineTool</a><a href="../guide/api-style.html" class=""><span class="n">14</span>样式钩子</a>
   </aside>
+
     </div>
   </div>
 
 <div class="stage">
 <div class="shell">
 <aside class="tree">
-    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="../guide/adapter.html" class=""><span class="n">02</span>适配器</a><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="../guide/app.html" class="on"><span class="n">06</span>做一个应用</a><div class="sub"><a href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div>
-    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
+    <button class="tree-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索文档</span><kbd>⌘ K</kbd></button>
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a><a href="../guide/quickstart.html" class=""><span class="n">02</span>快速开始</a>
+    <div class="group">指南</div><a href="../guide/adapter.html" class=""><span class="n">03</span>适配器</a><a href="../guide/runtime.html" class=""><span class="n">04</span>数据流与状态</a><a href="../guide/tools.html" class=""><span class="n">05</span>前端工具</a><a href="../guide/app.html" class="on"><span class="n">06</span>页面组装与样式</a><div class="sub"><a href="#blueprint" data-toc="blueprint"><i>01</i><span>先看清五层，再动手</span></a><a href="#install" data-toc="install"><i>02</i><span>装包：只需要一个依赖</span></a><a href="#adapter" data-toc="adapter"><i>03</i><span>接三条缝：先让页面能跑</span></a><a href="#provider" data-toc="provider"><i>04</i><span>挂 Provider，搭两棵组件树</span></a><a href="#layout" data-toc="layout"><i>05</i><span>写布局：headless 不等于没有界面</span></a><a href="#backend" data-toc="backend"><i>06</i><span>换成真实后端，再加一个工具</span></a><a href="#checklist" data-toc="checklist"><i>07</i><span>验收：六件事都过，才算接完</span></a></div><a href="../guide/backend.html" class=""><span class="n">07</span>后端主体设计</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">08</span>更新日志</a><a href="../guide/api-provider.html" class=""><span class="n">09</span>AuiRuntimeProvider</a><a href="../guide/api-chat-content.html" class=""><span class="n">10</span>ChatContent</a><a href="../guide/api-thread-list.html" class=""><span class="n">11</span>ThreadList</a><a href="../guide/api-hooks.html" class=""><span class="n">12</span>Hooks 与上下文</a><a href="../guide/api-tool.html" class=""><span class="n">13</span>defineTool</a><a href="../guide/api-style.html" class=""><span class="n">14</span>样式钩子</a>
   </aside>
 
 
 <main id="main" class="article">
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>实战</span><span class="sep">/</span><span>做一个应用</span></div>
-<h1><em>Build 06</em>做一个智能体应用</h1>
+<h1><em>Guide 06</em>页面组装与样式</h1>
 <p class="lede">不是再看一个 API，而是从空目录开始：装包、接三条缝、挂组件树、写布局、换成真后端，最后跑起来。</p>
 <div class="badges"><span class="badge hi">5 层架构</span><span class="badge">6 步</span><span class="badge">React 18</span><span class="badge">可运行</span></div></div>
 
@@ -74,22 +76,22 @@
 <section class="block" id="blueprint">
   <div class="block-head"><span class="idx">01</span><h2>先看清五层，再动手</h2></div>
   <div class="prose">
-  <p>智能体应用不是“一个聊天框”。从页面到模型，中间隔着装配、接缝和状态三层。这个库只接管中间三层，两端仍然是你的业务代码。</p>
+  <p>智能体应用不是“一个聊天框”。从页面到模型，中间隔着装配、接缝和状态三层。<code>@auipage/core</code> 管状态机，<code>@auipage/react</code> 只接管装配与 React runtime；接缝由你实现，两端仍然是你的业务代码。</p>
   <figure class="bp-figure">
     <picture>
       <source media="(max-width: 640px)" srcset="../assets/img/app-architecture-mobile.svg">
       <img src="../assets/img/app-architecture.svg" alt="智能体应用五层架构：界面层、装配层、接缝层、状态层、模型层">
     </picture>
-    <figcaption class="bp-caption"><b>五层，只有两层是你的业务。</b>01 界面层写样式，05 模型层写后端；02–04 由库装配、对接与流转。</figcaption>
+    <figcaption class="bp-caption"><b>五层，只有两端是你的业务。</b>01 写页面，05 写后端；02 由 <code>@auipage/react</code> 装配，04 的状态机在 <code>@auipage/core</code>，03 的接缝由你实现。</figcaption>
   </figure>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>层</th><th>谁负责</th><th>你实际要做的事</th></tr></thead>
   <tbody>
   <tr><td><code>01</code> 界面层</td><td>你</td><td>用组件树搭出会话列表、消息流、输入区，再写自己的 CSS。</td></tr>
-  <tr><td><code>02</code> 装配层</td><td>库</td><td>挂一次 <code>AuiRuntimeProvider</code>，把适配器和工具交进去。</td></tr>
-  <tr><td><code>03</code> 接缝层</td><td>你 + 库</td><td>写三套 adapter：对话流、历史读写、会话列表。</td></tr>
-  <tr><td><code>04</code> 状态层</td><td>库</td><td>不用管：流式拼接、当前会话、工具生命周期都在 <code>AuiPage</code> 里。</td></tr>
-  <tr><td><code>05</code> 模型层</td><td>你</td><td>让后端按 <code>ContentPart</code> 一段段返回；模型、框架、协议都由你选。</td></tr>
+  <tr><td><code>02</code> 装配层</td><td><code>@auipage/react</code></td><td>挂一次 <a class="term" href="../guide/api-provider.html"><code>AuiRuntimeProvider</code></a>，把适配器和工具交进去。</td></tr>
+  <tr><td><code>03</code> 接缝层</td><td>你</td><td>写三套 adapter：对话流、历史读写、会话列表。</td></tr>
+  <tr><td><code>04</code> 状态层</td><td><code>@auipage/core</code> + 组件库</td><td><a class="term" href="https://handless-ui.github.io/auipage/packages/core-auipage.html#aui-page"><code>AuiPage</code></a> 管状态机；React runtime / store 把回调变成可订阅状态。</td></tr>
+  <tr><td><code>05</code> 模型层</td><td>你</td><td>让后端按 <a class="term" href="https://handless-ui.github.io/auipage/guide/protocol.html#content-part"><code>ContentPart</code></a> 一段段返回；模型、框架、协议都由你选。</td></tr>
   </tbody>
 </table></div>
   <div class="note" style="margin-top:16px">
@@ -163,14 +165,14 @@ export const adapter = {
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>接缝</th><th>最少要实现</th><th>换成什么时只改它</th></tr></thead>
   <tbody>
-  <tr><td><code>ChatTransport</code></td><td><code>run()</code> 返回 <code>AsyncGenerator&lt;ContentPart&gt;</code></td><td>HTTP、SSE、WebSocket、换模型服务商。</td></tr>
-  <tr><td><code>MessageHistory</code></td><td><code>load(threadId)</code> / <code>append(threadId, group)</code></td><td>换数据库、换历史压缩策略、加缓存。</td></tr>
-  <tr><td><code>ThreadList</code></td><td><code>list()</code> / <code>new(messages)</code> / 归档删除</td><td>换会话存储、多端同步、团队空间。</td></tr>
+  <tr><td><a class="term" href="../guide/adapter.html#chat-transport"><code>ChatTransport</code></a></td><td><code>run()</code> 返回 <code>AsyncGenerator&lt;ContentPart&gt;</code></td><td>HTTP、SSE、WebSocket、换模型服务商。</td></tr>
+  <tr><td><a class="term" href="../guide/adapter.html#message-history"><code>MessageHistory</code></a></td><td><code>load(threadId)</code> / <code>append(threadId, group)</code></td><td>换数据库、换历史压缩策略、加缓存。</td></tr>
+  <tr><td><a class="term" href="../guide/adapter.html#thread-list"><code>ThreadList</code></a></td><td><code>list()</code> / <code>new(messages)</code> / 归档删除</td><td>换会话存储、多端同步、团队空间。</td></tr>
   </tbody>
 </table></div>
   <div class="note warn" style="margin-top:16px"><b>一个硬约定：</b><code>ThreadList.new()</code> 必须返回带 <code>threadId</code> 的对象。
   core 拿到它之后才会激活会话、写入历史；返回空值会直接让本轮进入 error。</div>
-  <p style="margin-top:14px">三套 key 必须叫 <code>ChatTransport</code>、<code>MessageHistory</code>、<code>ThreadList</code>。
+  <p style="margin-top:14px">三套 key 必须叫 <a class="term" href="../guide/adapter.html#chat-transport"><code>ChatTransport</code></a>、<a class="term" href="../guide/adapter.html#message-history"><code>MessageHistory</code></a>、<a class="term" href="../guide/adapter.html#thread-list"><code>ThreadList</code></a>。
   细节和真实实现见 <a href="../guide/adapter.html">适配器</a>。</p>
 </div>
 </section>
@@ -178,7 +180,7 @@ export const adapter = {
 <section class="block" id="provider">
   <div class="block-head"><span class="idx">04</span><h2>挂 Provider，搭两棵组件树</h2></div>
   <div class="prose">
-  <p>整个应用只需要一个 <code>AuiRuntimeProvider</code>。它在挂载时创建 <code>AuiPage</code> 与状态容器，
+  <p>整个应用只需要一个 <a class="term" href="../guide/api-provider.html"><code>AuiRuntimeProvider</code></a>。它在挂载时创建 <a class="term" href="https://handless-ui.github.io/auipage/packages/core-auipage.html#aui-page"><code>AuiPage</code></a> 与状态容器，
   并调用一次 <code>ThreadList.list()</code>；之后所有组件都从这棵树里取状态。</p>
   <div class="code">
   <div class="code-head"><span class="file">App.tsx</span><button data-copy="">复制</button></div>
@@ -226,17 +228,17 @@ export default function App() {
 </div>
   <div class="note" style="margin-top:16px">
     <b>只挂一次。</b>Provider 不要在渲染函数或循环里重建；一个 Provider 对应一份独立的会话与状态。
-    React 侧状态源是 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组；需要调整 stop / cancel 的等待上限时传 <code>stopTimeout</code>。
+    React 侧状态镜像在 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组；需要调整 stop / cancel 的等待上限时传 <code>stopTimeout</code>。
   </div>
-  <p style="margin-top:14px">两棵树的完整节点、render-prop / 插槽参数与 class 钩子，见
-  <a href="../guide/components.html">组件 API</a>。</p>
+  <p style="margin-top:14px">两棵树的完整节点、render-prop 参数与 class 钩子，见
+  <a href="../guide/api-chat-content.html">ChatContent</a>、<a href="../guide/api-thread-list.html">ThreadList</a> 与 <a href="../guide/api-style.html">样式钩子</a>。</p>
 </div>
 </section>
 
 <section class="block" id="layout">
   <div class="block-head"><span class="idx">05</span><h2>写布局：headless 不等于没有界面</h2></div>
   <div class="prose">
-  <p>库只负责状态和 DOM 结构，不管长什么样。下面这份 CSS 是能跑的最小布局：左侧会话、右侧消息流、底部输入区。</p>
+  <p>组件库只负责结构、状态钩子与渲染出口，不管长什么样。下面这份 CSS 是能跑的最小布局：左侧会话、右侧消息流、底部输入区。</p>
   <div class="code">
   <div class="code-head"><span class="file">app.css</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>/* 一份普通 CSS，不是库的配置 */
@@ -255,14 +257,14 @@ html, body { height: 100%; margin: 0; }
   <code>Item.Root[data-active]</code> 表示当前会话，<code>Composer.Send[data-disabled]</code> 表示执行中，<code>Composer.Stop</code> / <code>Composer.Cancel</code> 仅在执行中可用（0.2.0 新增）。
   你可以直接用这些钩子接自己的设计系统。</p>
   <div class="note"><b>默认片段够用吗？</b>够。默认的 <code>Parts</code> 会渲染 text / thinking；要接管气泡、工具卡片，
-  就给 <code>Parts</code> 传 render-prop（React）或作用域插槽（Vue），按 <code>part.type</code> 自己判类型。</div>
+  就给 <code>Parts</code> 传 render-prop，按 <code>part.type</code> 自己判类型。</div>
 </div>
 </section>
 
 <section class="block" id="backend">
   <div class="block-head"><span class="idx">06</span><h2>换成真实后端，再加一个工具</h2></div>
   <div class="prose">
-  <p>真实接入只需要替换 <code>ChatTransport</code>。其余两套 adapter、组件树、样式都不用动。</p>
+  <p>真实接入只需要替换 <a class="term" href="../guide/adapter.html#chat-transport"><code>ChatTransport</code></a>。其余两套 adapter、组件树、样式都不用动。</p>
   <div class="code">
   <div class="code-head"><span class="file">chatTransport.ts</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>import { ChatTransportAdapter, generator } from &quot;@auipage/react&quot;;
@@ -314,7 +316,7 @@ export const getBrowserTime = defineTool({
 });</pre></div>
 </div>
   <p style="margin-top:14px">把它放进 Provider 的 <code>tools</code>：<code>tools={[getBrowserTime]}</code>。后端发起同名 <code>tool-call</code> 时，
-  core 会执行 <code>execute</code>，把结果写回消息流；需要交互的工具再传一个 <code>render</code>（React 组件 / Vue 组件），
+  core 会执行 <code>execute</code>，把结果写回消息流；需要交互的工具再传一个 <code>render</code>（React 组件），
   组件能拿到 <code>args</code>、<code>result</code>、<code>status</code>、<code>call</code>、<code>uiResult</code>、<code>uiStatus</code>，以及任务句柄 <code>taskId</code>、<code>stop</code>、<code>cancel</code>。
   完整生命周期见 <a href="../guide/tools.html">前端工具</a>。</p>
 </div>
@@ -346,8 +348,8 @@ export const getBrowserTime = defineTool({
 </section>
 
 <nav class="pager">
-<a href="../guide/runtime.html"><span class="dir">← 上一页</span><span class="name">数据流与状态</span></a>
-<a class="next" href="../guide/changelog.html"><span class="dir">下一页 →</span><span class="name">更新日志</span></a>
+<a href="../guide/tools.html"><span class="dir">← 上一页</span><span class="name">前端工具</span></a>
+<a class="next" href="../guide/backend.html"><span class="dir">下一页 →</span><span class="name">后端主体设计</span></a>
   </nav>
 </main>
 <nav class="toc-rail" aria-label="本页目录">
@@ -364,13 +366,20 @@ export const getBrowserTime = defineTool({
         <h4>开始</h4>
         <a href="../index.html">概览</a>
         <a href="../guide/installation.html">安装与接入</a>
-        <a href="../guide/app.html">做一个应用</a>
+        <a href="../guide/quickstart.html">快速开始</a>
+        <a href="../guide/app.html">页面组装与样式</a>
+        <a href="../guide/backend.html">后端主体设计</a>
         <a href="../guide/changelog.html">更新日志</a>
       </div>
       <div class="col">
-        <h4>概念</h4>
+        <h4>指南与 API</h4>
         <a href="../guide/adapter.html">适配器</a>
-        <a href="../guide/components.html">组件 API</a>
+        <a href="../guide/api-provider.html">AuiRuntimeProvider</a>
+        <a href="../guide/api-chat-content.html">ChatContent</a>
+        <a href="../guide/api-thread-list.html">ThreadList</a>
+        <a href="../guide/api-hooks.html">Hooks 与上下文</a>
+        <a href="../guide/api-tool.html">defineTool</a>
+        <a href="../guide/api-style.html">样式钩子</a>
         <a href="../guide/tools.html">前端工具</a>
         <a href="../guide/runtime.html">数据流与状态</a>
       </div>
@@ -378,18 +387,32 @@ export const getBrowserTime = defineTool({
         <h4>资源</h4>
         <a href="https://github.com/handless-ui/auipage-react" target="_blank" rel="noopener">GitHub 仓库</a>
         <a href="https://www.npmjs.com/package/@auipage/react" target="_blank" rel="noopener">npm 包</a>
-        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=@auipage/react&interval=7" target="_blank" rel="noopener">下载统计</a>
-        <a href="https://github.com/handless-ui/auipage" target="_blank" rel="noopener">auipage 框架</a>
+        <a href="https://handless-ui.github.io/auipage" target="_blank" rel="noopener">auipage 框架</a>
       </div>
       <div class="sign">
-        <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
+        <b><a href="https://www.npmjs.com/package/@auipage/react" target="_blank" rel="noopener">@auipage/react</a></b> — 基于 <a href="https://handless-ui.github.io/auipage" target="_blank" rel="noopener">auipage</a> 的 React 无头组件库<br>
         v0.2.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="../assets/vendor/shader.min.js?v=cbc630cb"></script>
-<script src="../assets/js/docs.js?v=cbc630cb"></script>
+<div class="doc-search" data-search data-index="../assets/agent/index.json" data-base="../" hidden aria-hidden="true">
+  <div class="doc-search-backdrop" data-search-close></div>
+  <div class="doc-search-panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="doc-search-head">
+      <svg class="doc-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg>
+      <input class="doc-search-input" data-search-input type="search" placeholder="搜索文档，比如 ContentPart" autocomplete="off" spellcheck="false">
+      <button class="doc-search-close" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <div class="doc-search-meta" data-search-meta>输入关键词，搜索标题、正文和代码</div>
+    <div class="doc-search-results" data-search-results></div>
+    <div class="doc-search-foot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>⌘ / Ctrl + K 唤起</span></div>
+  </div>
+</div>
+
+<script src="../assets/vendor/shader.min.js?v=682eeeb7"></script>
+<script src="../assets/js/docs.js?v=682eeeb7"></script>
+<script src="../assets/js/search.js?v=682eeeb7"></script>
 
 
 </body>

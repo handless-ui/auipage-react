@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- 本文件由 apis 生成，请勿直接编辑；改 apis 里的页面、模板或 site.json 后运行 npm run docs:build 重新生成。 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuiRuntimeProvider · @auipage/react 文档</title>
+<link rel="icon" href="../assets/img/logo.png">
+<meta name="description" content="Provider 的 props、上下文、挂载生命周期与多实例隔离。">
+<link rel="stylesheet" href="../assets/css/docs.css?v=682eeeb7">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<aside class="rail">
+    <a class="rail-brand" href="../index.html" aria-label="@auipage/react 文档首页">
+      <img class="rail-mark" src="../assets/img/logo.png" alt="@auipage/react" width="36" height="36">
+    </a>
+    <nav class="rail-nav" aria-label="主导航">
+      <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
+      <a href="../guide/adapter.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="../guide/api-provider.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
+      <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+  </aside>
+
+<div class="mobiletop">
+    <a class="m-brand" href="../index.html"><img class="rail-mark" src="../assets/img/logo.png" alt="@auipage/react" width="36" height="36"><span class="m-name">@auipage/react</span></a>
+    <button class="m-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索</span></button>
+    <button class="m-burger" type="button" data-drawer="open" aria-controls="drawer" aria-expanded="false" aria-label="打开导航">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+<div class="scrim" data-drawer="close" hidden></div>
+  <div class="drawer" id="drawer" aria-hidden="true" hidden>
+    <div class="drawer-rail">
+      <button class="drawer-close" type="button" data-drawer="close" aria-label="关闭导航"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"/></svg></button>
+      <a class="rail-brand" href="../index.html"><img class="rail-mark" src="../assets/img/logo.png" alt="@auipage/react" width="36" height="36"></a>
+      <nav class="rail-nav" aria-label="主导航">
+      <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
+      <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
+      <a href="../guide/adapter.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="../guide/api-provider.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
+      <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
+    </nav>
+    </div>
+    <div class="drawer-tree">
+      <div class="drawer-tree-title">文档目录</div>
+      <aside class="tree">
+    <button class="tree-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索文档</span><kbd>⌘ K</kbd></button>
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a><a href="../guide/quickstart.html" class=""><span class="n">02</span>快速开始</a>
+    <div class="group">指南</div><a href="../guide/adapter.html" class=""><span class="n">03</span>适配器</a><a href="../guide/runtime.html" class=""><span class="n">04</span>数据流与状态</a><a href="../guide/tools.html" class=""><span class="n">05</span>前端工具</a><a href="../guide/app.html" class=""><span class="n">06</span>页面组装与样式</a><a href="../guide/backend.html" class=""><span class="n">07</span>后端主体设计</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">08</span>更新日志</a><a href="../guide/api-provider.html" class="on"><span class="n">09</span>AuiRuntimeProvider</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>props</span></a><a href="#s-02" data-toc="s-02"><i>02</i><span>挂载时发生了什么</span></a><a href="#s-03" data-toc="s-03"><i>03</i><span>上下文里有什么</span></a><a href="#s-04" data-toc="s-04"><i>04</i><span>多实例与重渲染</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>常见错误</span></a><a href="#s-06" data-toc="s-06"><i>06</i><span>导出面速查</span></a></div><a href="../guide/api-chat-content.html" class=""><span class="n">10</span>ChatContent</a><a href="../guide/api-thread-list.html" class=""><span class="n">11</span>ThreadList</a><a href="../guide/api-hooks.html" class=""><span class="n">12</span>Hooks 与上下文</a><a href="../guide/api-tool.html" class=""><span class="n">13</span>defineTool</a><a href="../guide/api-style.html" class=""><span class="n">14</span>样式钩子</a>
+  </aside>
+
+    </div>
+  </div>
+
+<div class="stage">
+<div class="shell">
+<aside class="tree">
+    <button class="tree-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索文档</span><kbd>⌘ K</kbd></button>
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a><a href="../guide/quickstart.html" class=""><span class="n">02</span>快速开始</a>
+    <div class="group">指南</div><a href="../guide/adapter.html" class=""><span class="n">03</span>适配器</a><a href="../guide/runtime.html" class=""><span class="n">04</span>数据流与状态</a><a href="../guide/tools.html" class=""><span class="n">05</span>前端工具</a><a href="../guide/app.html" class=""><span class="n">06</span>页面组装与样式</a><a href="../guide/backend.html" class=""><span class="n">07</span>后端主体设计</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">08</span>更新日志</a><a href="../guide/api-provider.html" class="on"><span class="n">09</span>AuiRuntimeProvider</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>props</span></a><a href="#s-02" data-toc="s-02"><i>02</i><span>挂载时发生了什么</span></a><a href="#s-03" data-toc="s-03"><i>03</i><span>上下文里有什么</span></a><a href="#s-04" data-toc="s-04"><i>04</i><span>多实例与重渲染</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>常见错误</span></a><a href="#s-06" data-toc="s-06"><i>06</i><span>导出面速查</span></a></div><a href="../guide/api-chat-content.html" class=""><span class="n">10</span>ChatContent</a><a href="../guide/api-thread-list.html" class=""><span class="n">11</span>ThreadList</a><a href="../guide/api-hooks.html" class=""><span class="n">12</span>Hooks 与上下文</a><a href="../guide/api-tool.html" class=""><span class="n">13</span>defineTool</a><a href="../guide/api-style.html" class=""><span class="n">14</span>样式钩子</a>
+  </aside>
+
+
+<main id="main" class="article">
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>API</span><span class="sep">/</span><span>AuiRuntimeProvider</span></div>
+<h1><em>API 09</em>AuiRuntimeProvider</h1>
+<p class="lede">整个运行时的根。它用 <code>useRef</code> 创建 store 与 AuiPage，并把两者放进 Context；没有它，所有组件都拿不到上下文。</p>
+<div class="badges"><span class="badge">props 4</span><span class="badge">无 DOM 包裹</span><span class="badge">多实例隔离</span></div></div>
+
+<nav class="toc-chips" aria-label="本页目录"><i class="toc-chips-h">本页目录</i><div class="toc-chips-row"><a class="chip" href="#s-01" data-toc="s-01"><i>01</i><span>props</span></a><a class="chip" href="#s-02" data-toc="s-02"><i>02</i><span>挂载时发生了什么</span></a><a class="chip" href="#s-03" data-toc="s-03"><i>03</i><span>上下文里有什么</span></a><a class="chip" href="#s-04" data-toc="s-04"><i>04</i><span>多实例与重渲染</span></a><a class="chip" href="#s-05" data-toc="s-05"><i>05</i><span>常见错误</span></a><a class="chip" href="#s-06" data-toc="s-06"><i>06</i><span>导出面速查</span></a></div></nav>
+<section class="block" id="s-01">
+  <div class="block-head"><span class="idx">01</span><h2>props</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>prop</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><code>adapter</code></td><td><code>AdapterType</code></td><td>是</td><td>三个适配器实例组成的对象，key 固定</td></tr>
+    <tr><td><code>tools</code></td><td><code>ReactTool[]</code></td><td>否</td><td>前端工具数组，默认空；由 <a class="term" href="../guide/api-tool.html#define-tool"><code>defineTool</code></a> 生成</td></tr>
+    <tr><td><code>stopTimeout</code></td><td><code>number</code></td><td>否</td><td>停止 / 取消时等适配器收尾的兜底毫秒数，缺省 5000</td></tr>
+    <tr><td><code>children</code></td><td><code>ReactNode</code></td><td>否</td><td>子树</td></tr>
+  </tbody>
+</table></div>
+  <div class="code">
+  <div class="code-head"><span class="file">App.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;AuiRuntimeProvider
+  adapter={adapter}
+  tools={[getBrowserTime, askFavoriteFruit]}
+  stopTimeout={5000}
+&gt;
+  {/* ChatContent / ThreadList */}
+&lt;/AuiRuntimeProvider&gt;</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="s-02">
+  <div class="block-head"><span class="idx">02</span><h2>挂载时发生了什么</h2></div>
+  <div class="prose">
+  <ol>
+    <li>首次渲染时在 <code>useRef</code> 里创建 store（zustand）与 runtime，整个生命周期只创建一次；</li>
+    <li>用 <code>adapter</code> 与 <code>tools</code> 构造 <a class="term" href="https://handless-ui.github.io/auipage/packages/core-auipage.html#aui-page"><code>AuiPage</code></a>；</li>
+    <li><a class="term" href="https://handless-ui.github.io/auipage/packages/core-auipage.html#aui-page"><code>AuiPage</code></a> 构造时立刻调用一次 <code>ThreadList.list()</code>，把结果灌进 store；</li>
+    <li>在 effect 里监听 <code>task:start</code> / <code>task:end</code>，驱动 <code>isExecuting</code> 与任务状态；</li>
+    <li>通过 <code>AuiContext.Provider</code> 下发，渲染子树。</li>
+  </ol>
+  <p style="margin-top:14px">组件本身不渲染任何包裹 DOM：Provider 不会多出一层 <code>div</code>，布局完全由你的子树决定。</p>
+  <div class="note" style="margin-top:14px"><b>卸载时解绑事件。</b>effect 清理函数会移除 <code>task:start</code> / <code>task:end</code> 监听；正在执行的任务不会被自动取消，需要你在业务层决定。</div>
+</div>
+</section>
+
+<section class="block" id="s-03">
+  <div class="block-head"><span class="idx">03</span><h2>上下文里有什么</h2></div>
+  <div class="prose">
+  <p>通过 <code>useAuiContext()</code> 拿到两个对象：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">context.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>interface AuiContextValue {
+    store: AuiStore;   // zustand hook：store(selector) 读取状态
+    aui: AuiPage;      // 命令式编排器：sendMessage / stop / cancel / activeThread ...
+}</pre></div>
+</div>
+  <p style="margin-top:14px"><b>注意 store 是 hook，不是普通对象。</b>React 里读状态要传 selector，才会订阅到对应字段：</p>
+  <div class="code">
+  <div class="code-head"><span class="file">useChatState.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>const { store } = useAuiContext();
+const messages = store((s) =&gt; s.messages);
+const isExecuting = store((s) =&gt; s.isExecuting);</pre></div>
+</div>
+  <p style="margin-top:14px">做动作用 <code>aui</code>，不要直接改 store。程序化发消息用 <code>aui.sendMessage()</code>，否则会绕开历史入库与任务状态。完整方法表在 <a href="https://handless-ui.github.io/auipage/packages/core-auipage.html" target="_blank" rel="noopener">auipage · AuiPage</a>。</p>
+</div>
+</section>
+
+<section class="block" id="s-04">
+  <div class="block-head"><span class="idx">04</span><h2>多实例与重渲染</h2></div>
+  <div class="prose">
+  <p>每个 Provider 创建自己的 store 与 AuiPage，因此同一页面可以并存多个互不干扰的对话（侧边助手 + 主对话）。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">TwoChats.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;AuiRuntimeProvider adapter={mainAdapter}&gt;
+  &lt;ChatContent.Root&gt;...&lt;/ChatContent.Root&gt;
+&lt;/AuiRuntimeProvider&gt;
+
+&lt;AuiRuntimeProvider adapter={sideAdapter}&gt;
+  &lt;ChatContent.Root&gt;...&lt;/ChatContent.Root&gt;
+&lt;/AuiRuntimeProvider&gt;</pre></div>
+</div>
+  <p style="margin-top:14px">Provider 内部用 <code>useRef</code> 锁住实例：父组件重渲染、<code>adapter</code> prop 换新对象，都不会重建运行时。要在运行中换后端，请改适配器内部指向，而不是换 Provider 的 <code>adapter</code>。</p>
+</div>
+</section>
+
+<section class="block" id="s-05">
+  <div class="block-head"><span class="idx">05</span><h2>常见错误</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead>
+  <tbody>
+    <tr><td>报 <code>AuiContext not found</code></td><td>组件在 Provider 外</td><td>检查组件树；Portal 出来的节点也算“外”</td></tr>
+    <tr><td>挂载后列表为空</td><td><code>list()</code> 返回了 <code>undefined</code></td><td>至少返回 <code>[]</code>；抛错会让挂载失败</td></tr>
+    <tr><td>组件不更新</td><td>把 <code>store</code> 当对象直接读 <code>store.messages</code></td><td>改用 <code>store((s) =&gt; s.messages)</code></td></tr>
+    <tr><td>点停止后一直转圈</td><td>适配器没消费 <code>context.signal</code></td><td>把 signal 透传给 fetch；或调小 <code>stopTimeout</code></td></tr>
+  </tbody>
+</table></div>
+</div>
+</section>
+
+<section class="block" id="s-06">
+  <div class="block-head"><span class="idx">06</span><h2>导出面速查</h2></div>
+  <div class="prose">
+  <p>包根导出的全部名字，按用途分组；类型导出未列。</p>
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>分组</th><th>导出</th></tr></thead>
+  <tbody>
+    <tr><td>运行时</td><td><a class="term" href="https://handless-ui.github.io/auipage/packages/core-auipage.html#aui-page"><code>AuiPage</code></a></td></tr>
+    <tr><td>适配器</td><td><a class="term" href="../guide/adapter.html#chat-transport"><code>ChatTransportAdapter</code></a>、<a class="term" href="../guide/adapter.html#message-history"><code>MessageHistoryAdapter</code></a>、<a class="term" href="../guide/adapter.html#thread-list"><code>ThreadListAdapter</code></a></td></tr>
+    <tr><td>工具与消息</td><td><a class="term" href="../guide/api-tool.html#define-tool"><code>defineTool</code></a>、<code>generator</code>、<a class="term" href="../guide/backend.html#to-model-messages"><code>toModelMessages</code></a></td></tr>
+    <tr><td>组件与上下文</td><td><a class="term" href="../guide/api-provider.html"><code>AuiRuntimeProvider</code></a>、<code>ChatContent</code>、<a class="term" href="../guide/adapter.html#thread-list"><code>ThreadList</code></a>、<code>useAuiContext</code>、<code>useMessageContext</code>、<code>useThreadListItem</code></td></tr>
+  </tbody>
+</table></div>
+  <p style="margin-top:14px"><code>MessageStream</code> 不在本包导出，它属于 <code>@auipage/core</code>；React 页面侧通常不需要直接 new 它。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="../guide/changelog.html"><span class="dir">← 上一页</span><span class="name">更新日志</span></a>
+<a class="next" href="../guide/api-chat-content.html"><span class="dir">下一页 →</span><span class="name">ChatContent</span></a>
+  </nav>
+</main>
+<nav class="toc-rail" aria-label="本页目录">
+<div class="toc-rail-head"><span>本页目录</span><em>6 节</em></div>
+<ol><li><a class="toc-item" href="#s-01" data-toc="s-01"><i>01</i><span>props</span></a></li><li><a class="toc-item" href="#s-02" data-toc="s-02"><i>02</i><span>挂载时发生了什么</span></a></li><li><a class="toc-item" href="#s-03" data-toc="s-03"><i>03</i><span>上下文里有什么</span></a></li><li><a class="toc-item" href="#s-04" data-toc="s-04"><i>04</i><span>多实例与重渲染</span></a></li><li><a class="toc-item" href="#s-05" data-toc="s-05"><i>05</i><span>常见错误</span></a></li><li><a class="toc-item" href="#s-06" data-toc="s-06"><i>06</i><span>导出面速查</span></a></li></ol>
+<a class="toc-top" href="#main">↑ 回到顶部</a>
+</nav>
+
+</div>
+</div>
+<footer class="foot">
+    <div class="foot-inner">
+      <div class="col">
+        <h4>开始</h4>
+        <a href="../index.html">概览</a>
+        <a href="../guide/installation.html">安装与接入</a>
+        <a href="../guide/quickstart.html">快速开始</a>
+        <a href="../guide/app.html">页面组装与样式</a>
+        <a href="../guide/backend.html">后端主体设计</a>
+        <a href="../guide/changelog.html">更新日志</a>
+      </div>
+      <div class="col">
+        <h4>指南与 API</h4>
+        <a href="../guide/adapter.html">适配器</a>
+        <a href="../guide/api-provider.html">AuiRuntimeProvider</a>
+        <a href="../guide/api-chat-content.html">ChatContent</a>
+        <a href="../guide/api-thread-list.html">ThreadList</a>
+        <a href="../guide/api-hooks.html">Hooks 与上下文</a>
+        <a href="../guide/api-tool.html">defineTool</a>
+        <a href="../guide/api-style.html">样式钩子</a>
+        <a href="../guide/tools.html">前端工具</a>
+        <a href="../guide/runtime.html">数据流与状态</a>
+      </div>
+      <div class="col">
+        <h4>资源</h4>
+        <a href="https://github.com/handless-ui/auipage-react" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://www.npmjs.com/package/@auipage/react" target="_blank" rel="noopener">npm 包</a>
+        <a href="https://handless-ui.github.io/auipage" target="_blank" rel="noopener">auipage 框架</a>
+      </div>
+      <div class="sign">
+        <b><a href="https://www.npmjs.com/package/@auipage/react" target="_blank" rel="noopener">@auipage/react</a></b> — 基于 <a href="https://handless-ui.github.io/auipage" target="_blank" rel="noopener">auipage</a> 的 React 无头组件库<br>
+        v0.2.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
+      </div>
+    </div>
+  </footer>
+
+<div class="doc-search" data-search data-index="../assets/agent/index.json" data-base="../" hidden aria-hidden="true">
+  <div class="doc-search-backdrop" data-search-close></div>
+  <div class="doc-search-panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="doc-search-head">
+      <svg class="doc-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg>
+      <input class="doc-search-input" data-search-input type="search" placeholder="搜索文档，比如 ContentPart" autocomplete="off" spellcheck="false">
+      <button class="doc-search-close" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <div class="doc-search-meta" data-search-meta>输入关键词，搜索标题、正文和代码</div>
+    <div class="doc-search-results" data-search-results></div>
+    <div class="doc-search-foot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>⌘ / Ctrl + K 唤起</span></div>
+  </div>
+</div>
+
+<script src="../assets/vendor/shader.min.js?v=682eeeb7"></script>
+<script src="../assets/js/docs.js?v=682eeeb7"></script>
+<script src="../assets/js/search.js?v=682eeeb7"></script>
+
+
+</body>
+</html>

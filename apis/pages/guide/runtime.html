@@ -1,10 +1,10 @@
 <!--meta {"title": "数据流与状态 · @auipage/react 文档", "desc": "AuiPage、zustand store 与 runtime 的分层，以及一次消息发送的完整数据流。", "section": "guide", "demos": false}-->
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>概念</span><span class="sep">/</span><span>数据流与状态</span></div>
-<h1><em>Concept 05</em>数据流与状态</h1>
-<p class="lede">Provider、zustand store 与 core 编排器是三层分工：core 只管流程，runtime 把命令式回调翻成 setState，组件订阅 store 渲染。</p>
+<h1><em>Guide 04</em>数据流与状态</h1>
+<p class="lede">Provider、zustand store 与 core 编排器是三层分工：core 管状态机与调度，runtime 把命令式回调翻成 setState，组件订阅 store 渲染。</p>
 <div class="badges"><span class="badge">AuiPage</span><span class="badge">zustand</span><span class="badge">runtime</span></div></div>
 
-<section class="block">
+<section class="block" id="runtime">
   <div class="block-head"><span class="idx">01</span><h2>四层结构</h2></div>
   <div class="prose">
   <figure class="viz-figure" role="img" aria-label="四层结构：React 组件层、状态层、运行时层、编排器层">
@@ -19,7 +19,7 @@
     <div class="viz-layer">
       <span class="viz-no">02</span>
       <div class="viz-layer-main"><b>状态层</b><span class="viz-names"><code>zustand store</code><code>messages</code><code>threads</code><code>isExecuting</code></span></div>
-      <span class="viz-role">唯一状态源</span>
+      <span class="viz-role">状态镜像</span>
     </div>
     <div class="viz-bridge"><span>↑ setState</span><span>↓ 读取 store</span></div>
     <div class="viz-layer">
@@ -38,7 +38,7 @@
   <ul>
     <li><b>AuiPage</b>：不感知 React，只认 adapter 与 runtime 两套接口。</li>
     <li><b>runtime</b>：把 core 的 <code>init / append / active ...</code> 翻译成 store 更新。</li>
-    <li><b>store</b>：React 侧唯一状态源，组件用 selector 订阅。</li>
+    <li><b>store</b>：React 侧状态镜像，组件用 selector 订阅。</li>
     <li><b>组件</b>：<code>useAuiContext()</code> 拿 <code>{ aui, store }</code>，调动作、渲 UI。</li>
   </ul>
 </div>
@@ -114,6 +114,6 @@
 </section>
 
 <nav class="pager">
-<a href="{{base}}guide/tools.html"><span class="dir">← 上一页</span><span class="name">前端工具</span></a>
-<a class="next" href="{{base}}guide/app.html"><span class="dir">下一页 →</span><span class="name">做一个应用</span></a>
+<a href="{{base}}guide/adapter.html"><span class="dir">← 上一页</span><span class="name">适配器</span></a>
+<a class="next" href="{{base}}guide/tools.html"><span class="dir">下一页 →</span><span class="name">前端工具</span></a>
   </nav>

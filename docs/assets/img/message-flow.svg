@@ -4,7 +4,7 @@
 <ellipse cx="600" cy="120" rx="470" ry="92" fill="#0284c7" opacity=".045"/>
 <text x="40" y="40" font-size="10" fill="#0369a1" font-family="monospace" letter-spacing="2.3">ONE MESSAGE / END-TO-END</text>
 <text x="40" y="82" font-size="32" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">一条消息，走完这六步</text>
-<text x="40" y="110" font-size="13.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">从输入到上屏，库只接管中间的状态；两端仍然由你控制。</text>
+<text x="40" y="110" font-size="13.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">AuiPage 调度，React runtime / store 接管 03–04；两端由你控制。</text>
 <text x="1160" y="40" text-anchor="end" font-size="10" fill="#64748b" font-family="monospace">React · HEADLESS</text>
 <rect x="40" y="146" width="170" height="168" rx="11" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
 <text x="53" y="170" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing=".7">01 / SUBMIT</text>
@@ -32,8 +32,8 @@
 <text x="441" y="222" font-size="9" fill="#28415b" font-family="monospace">ChatContent.append</text>
 <text x="441" y="238" font-size="8.4" fill="#64748b" font-family="monospace">text / tool-call</text>
 <rect x="441" y="262" width="58" height="18" rx="9" fill="#ffffff" stroke="#cfe6f8"/>
-<text x="470" y="274" text-anchor="middle" font-size="7.2" fill="#0369a1" font-family="monospace">LIBRARY</text>
-<text x="441" y="300" font-size="8.2" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">库接管</text>
+<text x="470" y="274" text-anchor="middle" font-size="7.2" fill="#0369a1" font-family="monospace">@auipage/react</text>
+<text x="441" y="300" font-size="8.2" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">React runtime</text>
 <line x1="602" y1="230" x2="616" y2="230" stroke="#0284c7" stroke-width="1.2" opacity=".8"/>
 <path d="M616 225.5 V234.5 L620 230 Z" fill="#0284c7" opacity=".8"/>
 <rect x="622" y="146" width="170" height="168" rx="11" fill="#f2f9ff" stroke="#0284c7" stroke-width="1"/>
@@ -42,13 +42,13 @@
 <text x="635" y="222" font-size="9" fill="#28415b" font-family="monospace">zustand store</text>
 <text x="635" y="238" font-size="8.4" fill="#64748b" font-family="monospace">selector</text>
 <rect x="635" y="262" width="58" height="18" rx="9" fill="#ffffff" stroke="#cfe6f8"/>
-<text x="664" y="274" text-anchor="middle" font-size="7.2" fill="#0369a1" font-family="monospace">LIBRARY</text>
-<text x="635" y="300" font-size="8.2" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">库接管</text>
+<text x="664" y="274" text-anchor="middle" font-size="7.2" fill="#0369a1" font-family="monospace">@auipage/react</text>
+<text x="635" y="300" font-size="8.2" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">React store</text>
 <line x1="796" y1="230" x2="810" y2="230" stroke="#0284c7" stroke-width="1.2" opacity=".8"/>
 <path d="M810 225.5 V234.5 L814 230 Z" fill="#0284c7" opacity=".8"/>
 <rect x="816" y="146" width="170" height="168" rx="11" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
 <text x="829" y="170" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing=".7">05 / RENDER</text>
-<text x="829" y="198" font-size="14" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">插槽渲染</text>
+<text x="829" y="198" font-size="14" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">render-prop 渲染</text>
 <text x="829" y="222" font-size="9" fill="#28415b" font-family="monospace">Messages / Parts</text>
 <text x="829" y="238" font-size="8.4" fill="#64748b" font-family="monospace">render-prop</text>
 <rect x="829" y="262" width="58" height="18" rx="9" fill="#f2f9ff" stroke="#cfe6f8"/>
@@ -66,6 +66,6 @@
 <text x="1023" y="300" font-size="8.2" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你控制</text>
 <line x1="40" y1="342" x2="1160" y2="342" stroke="#dce7f2"/>
 <circle cx="46" cy="366" r="3" fill="#0284c7"/>
-<text x="58" y="370" font-size="11.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">带底色的 03–04 是库接管；01、02、05、06 都是你的可替换面。</text>
+<text x="58" y="370" font-size="11.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">带底色的 03–04 是 @auipage/react；01、02、05、06 都是你的可替换面。</text>
 <text x="1160" y="370" text-anchor="end" font-size="9.5" fill="#64748b" font-family="monospace">ADAPTER IN · PARTS OUT · YOUR UI</text>
 </svg>

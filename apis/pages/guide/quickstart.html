@@ -1,0 +1,143 @@
+<!--meta {"title": "快速开始 · @auipage/react 文档", "desc": "五分钟接出一个可对话的 React 界面：装包、Provider、两棵组件树、假适配器。", "section": "guide", "demos": false}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>指南</span><span class="sep">/</span><span>快速开始</span></div>
+<h1><em>Guide 02</em>快速开始</h1>
+<p class="lede">不接后端、不接模型，先用一个假适配器把界面跑起来。验证组件树、样式与事件都通了，再换真数据。</p>
+<div class="badges"><span class="badge hi">5 分钟</span><span class="badge">假适配器</span><span class="badge">可运行</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">01</span><h2>装包</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">terminal</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>npm install @auipage/react</pre></div>
+</div>
+  <p style="margin-top:14px">它只带运行时代码，没有 CSS 文件。项目里已有 React 18+ 即可，不需要额外的构建插件。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">02</span><h2>一个只会说固定话的适配器</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">adapter.ts</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>import {
+    ChatTransportAdapter,
+    MessageHistoryAdapter,
+    ThreadListAdapter,
+} from "@auipage/react";
+
+let seq = 0;
+
+export default {
+    ChatTransport: new ChatTransportAdapter({
+        async* run() {
+            yield { type: "loading", text: "思考中…" };
+            for (const ch of "你好，我是 auipage。") {
+                yield { type: "text", text: ch };
+            }
+        }
+    }),
+
+    MessageHistory: new MessageHistoryAdapter({
+        load: () =&gt; [],
+        append: (threadId, group) =&gt; {
+            console.log("一轮结束", threadId, group);
+        }
+    }),
+
+    ThreadList: new ThreadListAdapter({
+        list: () =&gt; [],
+        new: () =&gt; ({ threadId: "t" + ++seq, title: "新会话" })
+    })
+};</pre></div>
+</div>
+  <p style="margin-top:14px">三个 key 固定为 <code>ChatTransport</code> / <code>MessageHistory</code> / <code>ThreadList</code>。先跑通界面，后面替换实现即可，组件一行都不用改。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">03</span><h2>Provider + 两棵组件树</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">App.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>{{#raw}}import { AuiRuntimeProvider, ThreadList, ChatContent } from "@auipage/react";
+import adapter from "./adapter";
+
+export default function App() {
+  return (
+    &lt;AuiRuntimeProvider adapter={adapter}&gt;
+      &lt;div className="layout"&gt;
+        &lt;aside&gt;
+          &lt;ThreadList.Root&gt;
+            &lt;ThreadList.New&gt;新建&lt;/ThreadList.New&gt;
+            &lt;ThreadList.Items&gt;
+              {({ thread }) =&gt; (
+                &lt;ThreadList.Item.Root&gt;
+                  &lt;ThreadList.Item.Trigger&gt;
+                    &lt;ThreadList.Item.Title /&gt;
+                  &lt;/ThreadList.Item.Trigger&gt;
+                &lt;/ThreadList.Item.Root&gt;
+              )}
+            &lt;/ThreadList.Items&gt;
+          &lt;/ThreadList.Root&gt;
+        &lt;/aside&gt;
+
+        &lt;main&gt;
+          &lt;ChatContent.Root&gt;
+            &lt;ChatContent.Viewport&gt;
+              &lt;ChatContent.Messages&gt;
+                {({ message }) =&gt; (
+                  &lt;div data-role={message.role}&gt;
+                    &lt;ChatContent.Parts&gt;
+                      {({ part }) =&gt;
+                        "text" in part ? &lt;span&gt;{part.text}&lt;/span&gt; : null
+                      }
+                    &lt;/ChatContent.Parts&gt;
+                  &lt;/div&gt;
+                )}
+              &lt;/ChatContent.Messages&gt;
+            &lt;/ChatContent.Viewport&gt;
+          &lt;/ChatContent.Root&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/AuiRuntimeProvider&gt;
+  );
+}{{/raw}}</pre></div>
+</div>
+  <p style="margin-top:14px">组件是命名空间对象，层级就是 DOM 层级；每一层只渲染固定标签和 class，遍历交给 render-prop（<code>children</code> 是函数）。没有内置样式，布局由你写。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">04</span><h2>加输入框，发第一条消息</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">Composer.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>&lt;ChatContent.Composer.Root&gt;
+  &lt;ChatContent.Composer.Input placeholder="说点什么…" /&gt;
+  &lt;ChatContent.Composer.Send&gt;发送&lt;/ChatContent.Composer.Send&gt;
+  &lt;ChatContent.Composer.Stop&gt;停止&lt;/ChatContent.Composer.Stop&gt;
+&lt;/ChatContent.Composer.Root&gt;</pre></div>
+</div>
+  <p style="margin-top:14px">输入、发送、执行中禁用、停止生成都在组件内部处理；你只决定长什么样。输入值是受控的，<code>Cmd/Ctrl + Enter</code> 发送。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">05</span><h2>看到什么算成功</h2></div>
+  <div class="prose">
+  <ol>
+    <li>输入内容回车，消息立即出现在右侧；</li>
+    <li>先出现“思考中…”，随后逐字替换为正文；</li>
+    <li>执行期间发送按钮不可点，停止按钮可点；</li>
+    <li>点停止后正文保留，不再追加；</li>
+    <li>控制台打印“一轮结束”，说明历史回调被调用。</li>
+  </ol>
+  <p style="margin-top:14px">都通了，就可以把假适配器换成真后端。接后端只需要满足一组 SSE 契约，具体见 <a href="{{base}}guide/backend.html">后端主体设计</a>；协议本身在 <a href="https://handless-ui.github.io/auipage/guide/protocol.html" target="_blank" rel="noopener">auipage 事件协议</a>。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}guide/installation.html"><span class="dir">← 上一页</span><span class="name">安装与接入</span></a>
+<a class="next" href="{{base}}guide/adapter.html"><span class="dir">下一页 →</span><span class="name">适配器</span></a>
+  </nav>

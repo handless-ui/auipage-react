@@ -1,5 +1,6 @@
 <div class="mobiletop">
     <a class="m-brand" href="{{base}}index.html"><img class="rail-mark" src="{{base}}assets/img/logo.png" alt="@auipage/react" width="36" height="36"><span class="m-name">@auipage/react</span></a>
+    <button class="m-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索</span></button>
     <button class="m-burger" type="button" data-drawer="open" aria-controls="drawer" aria-expanded="false" aria-label="打开导航">
       <i></i><i></i><i></i>
     </button>
@@ -12,18 +13,13 @@
       <nav class="rail-nav" aria-label="主导航">
       <a href="{{base}}index.html" class="{{active:index.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="{{base}}guide/installation.html" class="{{active:guide/installation.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
-      <a href="{{base}}guide/adapter.html" class="{{on:guide/adapter.html|guide/components.html|guide/runtime.html|guide/tools.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
-      <a href="{{base}}guide/app.html" class="{{active:guide/app.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
+      <a href="{{base}}guide/adapter.html" class="{{on:guide/adapter.html|guide/runtime.html|guide/tools.html|guide/app.html|guide/backend.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="{{base}}guide/api-provider.html" class="{{on:guide/api-provider.html|guide/api-chat-content.html|guide/api-thread-list.html|guide/api-hooks.html|guide/api-tool.html|guide/api-style.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
       <a href="{{base}}guide/changelog.html" class="{{active:guide/changelog.html}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
     </div>
     <div class="drawer-tree">
       <div class="drawer-tree-title">文档目录</div>
-      <aside class="tree">
-    <div class="group">开始</div><a href="{{base}}index.html" class="{{active:index.html}}"><span class="n">00</span>概览</a><a href="{{base}}guide/installation.html" class="{{active:guide/installation.html}}"><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="{{base}}guide/adapter.html" class="{{active:guide/adapter.html}}"><span class="n">02</span>适配器</a><a href="{{base}}guide/components.html" class="{{active:guide/components.html}}"><span class="n">03</span>组件 API</a><a href="{{base}}guide/tools.html" class="{{active:guide/tools.html}}"><span class="n">04</span>前端工具</a><a href="{{base}}guide/runtime.html" class="{{active:guide/runtime.html}}"><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="{{base}}guide/app.html" class="{{active:guide/app.html}}"><span class="n">06</span>做一个应用</a>
-    <div class="group">参考</div><a href="{{base}}guide/changelog.html" class="{{active:guide/changelog.html}}"><span class="n">07</span>更新日志</a>
-  </aside>
+      {{> sidebar}}
     </div>
   </div>

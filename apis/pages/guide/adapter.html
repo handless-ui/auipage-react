@@ -1,8 +1,9 @@
 <!--meta {"title": "适配器 · @auipage/react 文档", "desc": "ChatTransport、MessageHistory、ThreadList 三套适配器与片段数据形态。", "section": "guide", "demos": false}-->
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>概念</span><span class="sep">/</span><span>适配器</span></div>
-<h1><em>Concept 02</em>适配器</h1>
+<h1><em>Guide 03</em>适配器</h1>
 <p class="lede">适配器是组件库与你的后端之间唯一的接缝。core 只认三套接口，业务侧实现它们，就能把任何 HTTP / SSE / WebSocket 接进来。</p>
 <div class="badges"><span class="badge">ChatTransportAdapter</span><span class="badge">MessageHistoryAdapter</span><span class="badge">ThreadListAdapter</span></div></div>
+<div class="note" style="margin-top:14px"><b>公共契约已上移。</b>事件字段、SSE 帧规则、工具三态、四个接口的完整语义在 <a href="https://handless-ui.github.io/auipage/guide/protocol.html" target="_blank" rel="noopener">auipage · 事件协议</a> 与 <a href="https://handless-ui.github.io/auipage/guide/ports.html" target="_blank" rel="noopener">端口契约</a>；本页只讲 React 侧怎么实现、怎么接。</div>
 
 <section class="block">
   <div class="block-head"><span class="idx">01</span><h2>装配方式</h2></div>
@@ -17,7 +18,7 @@
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="chat-transport">
   <div class="block-head"><span class="idx">02</span><h2>ChatTransport：对话接口</h2></div>
   <div class="prose">
   <div class="code">
@@ -29,7 +30,7 @@
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-  <tbody><tr><td><code>run</code></td><td><code>(params) =&gt; AsyncGenerator&lt;ContentPart&gt;</code></td><td>发起一轮对话，逐个 <code>yield</code> 片段。返回假值（void / null）时 core 直接结束本轮。</td></tr><tr><td><code>params.messages</code></td><td><code>ChatContentMessage[]</code></td><td>本轮新发送的消息（<code>role</code> + <code>content</code> 片段数组）。当前实现每轮一条，但保留数组形态。</td></tr><tr><td><code>params.context.history</code></td><td><code>HistoryMessageGroup[]</code></td><td>当前会话已入库的历史消息组，可预处理后再喂模型。</td></tr><tr><td><code>params.context.tools</code></td><td><code>{ description }[]</code></td><td>页面注册的工具描述，可直接序列化随请求发给模型。</td></tr><tr><td><code>params.context.signal</code> <span class="badge hi">0.2.0 新增</span></td><td><code>AbortSignal | undefined</code></td><td>取消信号。接到 <code>stop()</code> / <code>cancel()</code> 时由 core abort；透传到底层 fetch 才能真正中断请求。</td></tr><tr><td><code>response</code></td><td><code>(name, data) =&gt; unknown</code></td><td>反向通道。目前只用于前端工具结果回传：<code>response("tool-result", { id, status, result })</code>。</td></tr></tbody>
+  <tbody><tr><td><code>run</code></td><td><code>(params) =&gt; AsyncGenerator&lt;ContentPart&gt;</code></td><td>发起一轮对话，逐个 <code>yield</code> 片段。返回 <code>void/null</code> 或非生成器时，core 以 <code>"ChatTransport.run() 返回空值"</code> reject 本轮，不是静默结束。</td></tr><tr><td><code>params.messages</code></td><td><code>ChatContentMessage[]</code></td><td>本轮新发送的消息（<code>role</code> + <code>content</code> 片段数组）。当前实现每轮一条，但保留数组形态。</td></tr><tr><td><code>params.context.history</code></td><td><code>HistoryMessageGroup[]</code></td><td>当前会话已入库的历史消息组，可预处理后再喂模型。</td></tr><tr><td><code>params.context.tools</code></td><td><code>{ description }[]</code></td><td>页面注册的工具描述，可直接序列化随请求发给模型。</td></tr><tr><td><code>params.context.signal</code> <span class="badge hi">0.2.0 新增</span></td><td><code>AbortSignal | undefined</code></td><td>取消信号。接到 <code>stop()</code> / <code>cancel()</code> 时由 core abort；透传到底层 fetch 才能真正中断请求。</td></tr><tr><td><code>response</code></td><td><code>(name, data) =&gt; unknown</code></td><td>反向通道。目前只用于前端工具结果回传：<code>response("tool-result", { id, status, result })</code>。</td></tr></tbody>
 </table></div>
   <p style="margin-top:16px"><b>把回调式流读转成 AsyncGenerator</b>，用 <code>generator</code> 包一层即可：</p>
   <div class="code">
@@ -63,7 +64,7 @@ new ChatTransportAdapter({
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="message-history">
   <div class="block-head"><span class="idx">03</span><h2>MessageHistory：历史读写</h2></div>
   <div class="prose">
   <div class="code">
@@ -81,7 +82,7 @@ new ChatTransportAdapter({
 </div>
 </section>
 
-<section class="block">
+<section class="block" id="thread-list">
   <div class="block-head"><span class="idx">04</span><h2>ThreadList：会话管理</h2></div>
   <div class="prose">
   <div class="code">
@@ -96,7 +97,7 @@ new ChatTransportAdapter({
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>方法</th><th>入参</th><th>返回</th><th>行为</th></tr></thead>
-  <tbody><tr><td><code>list</code></td><td>无</td><td><code>Thread[]</code></td><td>Provider 挂载时立即调用一次。</td></tr><tr><td><code>new</code></td><td><code>HistoryMessageGroup</code></td><td><code>Thread | void</code></td><td>用首轮消息建会话；返回假值会中止本轮后续流程。</td></tr><tr><td><code>archive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>归档；归档的是当前会话时自动切到新建态。</td></tr><tr><td><code>unarchive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>取消归档，不自动切换会话。</td></tr><tr><td><code>delete</code></td><td><code>threadId</code></td><td><code>void</code></td><td>删除；删当前会话时自动切到新建态。</td></tr></tbody>
+  <tbody><tr><td><code>list</code></td><td>无</td><td><code>Thread[]</code></td><td>Provider 挂载时立即调用一次。</td></tr><tr><td><code>new</code></td><td><code>HistoryMessageGroup</code></td><td><code>Thread | void</code></td><td>用首轮消息建会话；返回 <code>null/undefined</code> 会抛 <code>"新建会话失败"</code>，本轮以 <code>error</code> reject，历史不写入。</td></tr><tr><td><code>archive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>归档；归档的是当前会话时自动切到新建态。</td></tr><tr><td><code>unarchive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>取消归档，不自动切换会话。</td></tr><tr><td><code>delete</code></td><td><code>threadId</code></td><td><code>void</code></td><td>删除；删当前会话时自动切到新建态。</td></tr></tbody>
 </table></div>
   <p style="margin-top:16px">会话对象的最小约定（core 0.2.0 的 <code>Thread</code>）：</p>
   <div class="code">
@@ -146,6 +147,6 @@ new ChatTransportAdapter({
 </section>
 
 <nav class="pager">
-<a href="{{base}}guide/installation.html"><span class="dir">← 上一页</span><span class="name">安装与接入</span></a>
-<a class="next" href="{{base}}guide/components.html"><span class="dir">下一页 →</span><span class="name">组件 API</span></a>
+<a href="{{base}}guide/quickstart.html"><span class="dir">← 上一页</span><span class="name">快速开始</span></a>
+<a class="next" href="{{base}}guide/runtime.html"><span class="dir">下一页 →</span><span class="name">数据流与状态</span></a>
   </nav>

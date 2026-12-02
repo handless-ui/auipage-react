@@ -1,0 +1,134 @@
+<!--meta {"title": "ChatContent · @auipage/react 文档", "desc": "ChatContent 组件树、render-prop、Composer 行为与片段渲染。", "section": "guide", "demos": false}-->
+<div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>API</span><span class="sep">/</span><span>ChatContent</span></div>
+<h1><em>API 10</em>ChatContent</h1>
+<p class="lede">消息区与输入区。它只负责“把 parts 摆出来、把输入送出去”，长什么样由你的 render-prop 和 CSS 决定。</p>
+<div class="badges"><span class="badge">4 + 5 组件</span><span class="badge">render-prop</span><span class="badge">零样式</span></div></div>
+
+<section class="block">
+  <div class="block-head"><span class="idx">01</span><h2>组件树</h2></div>
+  <div class="prose">
+  <div class="table-wrap"><table class="spec">
+  <thead><tr><th>组件</th><th>渲染的标签</th><th>职责</th></tr></thead>
+  <tbody>
+    <tr><td><code>ChatContent.Root</code></td><td><code>div.aui-chat-content-root</code></td><td>消息区容器，仅透传 props 与 children</td></tr>
+    <tr><td><code>ChatContent.Viewport</code></td><td><code>div.aui-chat-content-viewport</code></td><td>滚动容器，内容变化时按“是否在底部”决定是否跟随</td></tr>
+    <tr><td><code>ChatContent.Messages</code></td><td><code>div.aui-chat-content-messages</code></td><td>遍历消息，<code>children({ message })</code></td></tr>
+    <tr><td><code>ChatContent.Parts</code></td><td><code>span.aui-chat-content-parts</code></td><td>遍历片段，<code>children({ part })</code>；挂 <code>data-role</code></td></tr>
+    <tr><td><code>ChatContent.Composer.Root</code></td><td><code>form.aui-composer-root</code></td><td>输入区容器，拦截原生提交</td></tr>
+    <tr><td><code>ChatContent.Composer.Input</code></td><td><code>textarea.aui-composer-input</code></td><td>受控输入；Cmd/Ctrl+Enter 发送</td></tr>
+    <tr><td><code>ChatContent.Composer.Send</code></td><td><code>button.aui-composer-send</code></td><td>发送；执行中自动禁用</td></tr>
+    <tr><td><code>ChatContent.Composer.Stop</code></td><td><code>button.aui-composer-stop</code></td><td>停止；未执行时禁用，内容保留</td></tr>
+    <tr><td><code>ChatContent.Composer.Cancel</code></td><td><code>button.aui-composer-cancel</code></td><td>取消；界面回滚，状态记为 cancelled</td></tr>
+  </tbody>
+</table></div>
+  <p style="margin-top:14px">命名空间是对象，JSX 里 <code>&lt;ChatContent.Composer.Input /&gt;</code> 直接写；从包里具名导入 <code>ChatContent</code> 即可。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">02</span><h2>最小可用组合</h2></div>
+  <div class="prose">
+  <div class="code">
+  <div class="code-head"><span class="file">Chat.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>{{#raw}}import { ChatContent } from "@auipage/react";
+
+export function Chat() {
+  return (
+    &lt;ChatContent.Root&gt;
+      &lt;ChatContent.Viewport&gt;
+        &lt;ChatContent.Messages&gt;
+          {({ message }) =&gt; (
+            &lt;div data-role={message.role}&gt;
+              &lt;ChatContent.Parts&gt;
+                {({ part }) =&gt;
+                  "text" in part ? &lt;span&gt;{part.text}&lt;/span&gt; : null
+                }
+              &lt;/ChatContent.Parts&gt;
+            &lt;/div&gt;
+          )}
+        &lt;/ChatContent.Messages&gt;
+      &lt;/ChatContent.Viewport&gt;
+
+      &lt;ChatContent.Composer.Root&gt;
+        &lt;ChatContent.Composer.Input placeholder="说点什么…" /&gt;
+        &lt;ChatContent.Composer.Send /&gt;
+        &lt;ChatContent.Composer.Stop /&gt;
+      &lt;/ChatContent.Composer.Root&gt;
+    &lt;/ChatContent.Root&gt;
+  );
+}{{/raw}}</pre></div>
+</div>
+  <p style="margin-top:14px">不给 render-prop 时，<code>Messages</code> 没有内容、<code>Parts</code> 只渲染文本类片段且不渲染 tool-call。生产页面通常都要自己写。</p>
+</div>
+</section>
+
+<section class="block" id="chat-content-part">
+  <div class="block-head"><span class="idx">03</span><h2>片段类型</h2></div>
+  <div class="prose">
+  <p><code>ChatContentPart</code> 是 render-prop 里看到的片段联合类型：core 的 <code>ContentPart</code> 定义数据形状，这里在 <code>tool-call</code> 上补了 <code>phase</code> 和渲染需要的 UI 字段。两者都是判别联合，按 <code>type</code> 分支即可。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">part</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>type ChatContentPart =
+  | { type: "text";     text: string }
+  | { type: "thinking"; text: string }
+  | { type: "loading";  text: string }
+  | ToolCallPart;
+
+interface ToolCallPart {
+  type: "tool-call";
+  id: string;
+  name: string;
+  args: any;
+  phase: "pending" | "executing" | "result";
+  status: "pending" | "success" | "error";
+  result?: any;
+  render?: ComponentType&lt;ToolRenderProps&gt;;
+  taskId?: string;
+  stop?: () =&gt; boolean;
+  cancel?: () =&gt; boolean;
+  call?: (result: unknown) =&gt; void;
+  uiResult?: unknown;
+  uiStatus?: "success" | "error";
+}</pre></div>
+</div>
+  <p style="margin-top:14px"><code>text</code> / <code>thinking</code> / <code>loading</code> 都是<b>增量</b>：连续同类型片段会并入同一个 part，直接渲染 <code>part.text</code> 即可，不需要自己拼。业务自定义片段会原样出现，用 <code>part.type</code> 分支处理。</p>
+  <p>工具片段怎么渲染、<code>render</code> 组件怎么接收数据，单独在 <a href="{{base}}guide/tools.html">前端工具</a> 与 <a href="{{base}}guide/api-tool.html">defineTool</a> 展开。</p>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">04</span><h2>Composer 的四个行为</h2></div>
+  <div class="prose">
+  <ul>
+    <li><b>输入同步</b>：<code>Input</code> 读写 store 的 <code>composerValue</code>，发送成功后由 runtime 清空；不要在外层再包一个受控 state。</li>
+    <li><b>快捷键</b>：<code>Cmd/Ctrl + Enter</code> 发送，普通 Enter 换行；这是组件内固定逻辑，不提供开关。</li>
+    <li><b>禁用态</b>：<code>Send</code> 在 <code>isExecuting</code> 时 <code>disabled</code> 并挂 <code>data-disabled</code>；<code>Stop</code> 相反。</li>
+    <li><b>停止 vs 取消</b>：<code>Stop</code> 调 <code>aui.stop()</code>，已生成内容保留并入库；<code>Cancel</code> 调 <code>aui.cancel()</code>，本轮界面回滚、不保留，<code>sendMessage</code> 以 <code>"已取消"</code> reject。</li>
+  </ul>
+  <p style="margin-top:14px">默认文案：<code>Send</code> 是“发送”、<code>Stop</code> 是“停止”、<code>Cancel</code> 是“取消”；children 给内容即可覆盖。</p>
+  <div class="code">
+  <div class="code-head"><span class="file">Composer.tsx</span><button data-copy="">复制</button></div>
+  <div class="code-body"><pre>{{#raw}}&lt;ChatContent.Composer.Send&gt;
+  &lt;Icon name="send" /&gt; 发送
+&lt;/ChatContent.Composer.Send&gt;{{/raw}}</pre></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+  <div class="block-head"><span class="idx">05</span><h2>滚动跟随规则</h2></div>
+  <div class="prose">
+  <p><code>Viewport</code> 订阅 store 的 <code>contentVersion</code>（文本、工具结果、消息增删都会自增），但只在用户本来就在底部时滚到底。</p>
+  <ul>
+    <li>距底部 ≤ 24px 视为“在底部”，流式输出时持续跟随；</li>
+    <li>用户向上翻阅后不再强制拉回，避免打断阅读；</li>
+    <li>自己滚回底部后自动恢复跟随。</li>
+  </ul>
+  <p style="margin-top:14px">如果页面有“回到底部”按钮，读 <code>store((s) =&gt; s.contentVersion)</code> 或监听滚动自己实现即可，组件不提供额外 API。</p>
+</div>
+</section>
+
+<nav class="pager">
+<a href="{{base}}guide/api-provider.html"><span class="dir">← 上一页</span><span class="name">AuiRuntimeProvider</span></a>
+<a class="next" href="{{base}}guide/api-thread-list.html"><span class="dir">下一页 →</span><span class="name">ThreadList</span></a>
+  </nav>

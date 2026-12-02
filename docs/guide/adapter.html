@@ -7,7 +7,7 @@
 <title>适配器 · @auipage/react 文档</title>
 <link rel="icon" href="../assets/img/logo.png">
 <meta name="description" content="ChatTransport、MessageHistory、ThreadList 三套适配器与片段数据形态。">
-<link rel="stylesheet" href="../assets/css/docs.css?v=cbc630cb">
+<link rel="stylesheet" href="../assets/css/docs.css?v=682eeeb7">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -18,14 +18,15 @@
     <nav class="rail-nav" aria-label="主导航">
       <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
-      <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
-      <a href="../guide/app.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
+      <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="../guide/api-provider.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
       <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
   </aside>
 
 <div class="mobiletop">
     <a class="m-brand" href="../index.html"><img class="rail-mark" src="../assets/img/logo.png" alt="@auipage/react" width="36" height="36"><span class="m-name">@auipage/react</span></a>
+    <button class="m-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索</span></button>
     <button class="m-burger" type="button" data-drawer="open" aria-controls="drawer" aria-expanded="false" aria-label="打开导航">
       <i></i><i></i><i></i>
     </button>
@@ -38,39 +39,41 @@
       <nav class="rail-nav" aria-label="主导航">
       <a href="../index.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg><em>概览</em></a>
       <a href="../guide/installation.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3v3M13 3v3M5 6h10v3a5 5 0 0 1-10 0z"/><path d="M10 14v3"/></svg><em>接入</em></a>
-      <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>概念</em></a>
-      <a href="../guide/app.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>实战</em></a>
+      <a href="../guide/adapter.html" class="on"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 3 7l7 4 7-4z"/><path d="M3 11l7 4 7-4"/><path d="M3 15l7 4 7-4"/></svg><em>指南</em></a>
+      <a href="../guide/api-provider.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 15 5"/><path d="M9 5h6v6"/><path d="M4 16l1-4 3 3z"/></svg><em>API</em></a>
       <a href="../guide/changelog.html" class=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v14H5z"/><path d="M8 7h4M8 10h4M8 13h2"/></svg><em>日志</em></a>
     </nav>
     </div>
     <div class="drawer-tree">
       <div class="drawer-tree-title">文档目录</div>
       <aside class="tree">
-    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="../guide/adapter.html" class="on"><span class="n">02</span>适配器</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a><a href="#s-02" data-toc="s-02"><i>02</i><span>ChatTransport：对话接口</span></a><a href="#s-03" data-toc="s-03"><i>03</i><span>MessageHistory：历史读写</span></a><a href="#s-04" data-toc="s-04"><i>04</i><span>ThreadList：会话管理</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></div><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="../guide/app.html" class=""><span class="n">06</span>做一个应用</a>
-    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
+    <button class="tree-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索文档</span><kbd>⌘ K</kbd></button>
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a><a href="../guide/quickstart.html" class=""><span class="n">02</span>快速开始</a>
+    <div class="group">指南</div><a href="../guide/adapter.html" class="on"><span class="n">03</span>适配器</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a><a href="#chat-transport" data-toc="chat-transport"><i>02</i><span>ChatTransport：对话接口</span></a><a href="#message-history" data-toc="message-history"><i>03</i><span>MessageHistory：历史读写</span></a><a href="#thread-list" data-toc="thread-list"><i>04</i><span>ThreadList：会话管理</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></div><a href="../guide/runtime.html" class=""><span class="n">04</span>数据流与状态</a><a href="../guide/tools.html" class=""><span class="n">05</span>前端工具</a><a href="../guide/app.html" class=""><span class="n">06</span>页面组装与样式</a><a href="../guide/backend.html" class=""><span class="n">07</span>后端主体设计</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">08</span>更新日志</a><a href="../guide/api-provider.html" class=""><span class="n">09</span>AuiRuntimeProvider</a><a href="../guide/api-chat-content.html" class=""><span class="n">10</span>ChatContent</a><a href="../guide/api-thread-list.html" class=""><span class="n">11</span>ThreadList</a><a href="../guide/api-hooks.html" class=""><span class="n">12</span>Hooks 与上下文</a><a href="../guide/api-tool.html" class=""><span class="n">13</span>defineTool</a><a href="../guide/api-style.html" class=""><span class="n">14</span>样式钩子</a>
   </aside>
+
     </div>
   </div>
 
 <div class="stage">
 <div class="shell">
 <aside class="tree">
-    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a>
-    <div class="group">概念</div><a href="../guide/adapter.html" class="on"><span class="n">02</span>适配器</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a><a href="#s-02" data-toc="s-02"><i>02</i><span>ChatTransport：对话接口</span></a><a href="#s-03" data-toc="s-03"><i>03</i><span>MessageHistory：历史读写</span></a><a href="#s-04" data-toc="s-04"><i>04</i><span>ThreadList：会话管理</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></div><a href="../guide/components.html" class=""><span class="n">03</span>组件 API</a><a href="../guide/tools.html" class=""><span class="n">04</span>前端工具</a><a href="../guide/runtime.html" class=""><span class="n">05</span>数据流与状态</a>
-    <div class="group">实战</div><a href="../guide/app.html" class=""><span class="n">06</span>做一个应用</a>
-    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">07</span>更新日志</a>
+    <button class="tree-search" type="button" data-search-open aria-label="搜索文档"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg><span>搜索文档</span><kbd>⌘ K</kbd></button>
+    <div class="group">开始</div><a href="../index.html" class=""><span class="n">00</span>概览</a><a href="../guide/installation.html" class=""><span class="n">01</span>安装与接入</a><a href="../guide/quickstart.html" class=""><span class="n">02</span>快速开始</a>
+    <div class="group">指南</div><a href="../guide/adapter.html" class="on"><span class="n">03</span>适配器</a><div class="sub"><a href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a><a href="#chat-transport" data-toc="chat-transport"><i>02</i><span>ChatTransport：对话接口</span></a><a href="#message-history" data-toc="message-history"><i>03</i><span>MessageHistory：历史读写</span></a><a href="#thread-list" data-toc="thread-list"><i>04</i><span>ThreadList：会话管理</span></a><a href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></div><a href="../guide/runtime.html" class=""><span class="n">04</span>数据流与状态</a><a href="../guide/tools.html" class=""><span class="n">05</span>前端工具</a><a href="../guide/app.html" class=""><span class="n">06</span>页面组装与样式</a><a href="../guide/backend.html" class=""><span class="n">07</span>后端主体设计</a>
+    <div class="group">参考</div><a href="../guide/changelog.html" class=""><span class="n">08</span>更新日志</a><a href="../guide/api-provider.html" class=""><span class="n">09</span>AuiRuntimeProvider</a><a href="../guide/api-chat-content.html" class=""><span class="n">10</span>ChatContent</a><a href="../guide/api-thread-list.html" class=""><span class="n">11</span>ThreadList</a><a href="../guide/api-hooks.html" class=""><span class="n">12</span>Hooks 与上下文</a><a href="../guide/api-tool.html" class=""><span class="n">13</span>defineTool</a><a href="../guide/api-style.html" class=""><span class="n">14</span>样式钩子</a>
   </aside>
 
 
 <main id="main" class="article">
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="../index.html">文档</a><span class="sep">/</span><span>概念</span><span class="sep">/</span><span>适配器</span></div>
-<h1><em>Concept 02</em>适配器</h1>
+<h1><em>Guide 03</em>适配器</h1>
 <p class="lede">适配器是组件库与你的后端之间唯一的接缝。core 只认三套接口，业务侧实现它们，就能把任何 HTTP / SSE / WebSocket 接进来。</p>
 <div class="badges"><span class="badge">ChatTransportAdapter</span><span class="badge">MessageHistoryAdapter</span><span class="badge">ThreadListAdapter</span></div></div>
+<div class="note" style="margin-top:14px"><b>公共契约已上移。</b>事件字段、SSE 帧规则、工具三态、四个接口的完整语义在 <a href="https://handless-ui.github.io/auipage/guide/protocol.html" target="_blank" rel="noopener">auipage · 事件协议</a> 与 <a href="https://handless-ui.github.io/auipage/guide/ports.html" target="_blank" rel="noopener">端口契约</a>；本页只讲 React 侧怎么实现、怎么接。</div>
 
-<nav class="toc-chips" aria-label="本页目录"><i class="toc-chips-h">本页目录</i><div class="toc-chips-row"><a class="chip" href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a><a class="chip" href="#s-02" data-toc="s-02"><i>02</i><span>ChatTransport：对话接口</span></a><a class="chip" href="#s-03" data-toc="s-03"><i>03</i><span>MessageHistory：历史读写</span></a><a class="chip" href="#s-04" data-toc="s-04"><i>04</i><span>ThreadList：会话管理</span></a><a class="chip" href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></div></nav>
+<nav class="toc-chips" aria-label="本页目录"><i class="toc-chips-h">本页目录</i><div class="toc-chips-row"><a class="chip" href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a><a class="chip" href="#chat-transport" data-toc="chat-transport"><i>02</i><span>ChatTransport：对话接口</span></a><a class="chip" href="#message-history" data-toc="message-history"><i>03</i><span>MessageHistory：历史读写</span></a><a class="chip" href="#thread-list" data-toc="thread-list"><i>04</i><span>ThreadList：会话管理</span></a><a class="chip" href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></div></nav>
 <section class="block" id="s-01">
   <div class="block-head"><span class="idx">01</span><h2>装配方式</h2></div>
   <div class="prose">
@@ -79,12 +82,12 @@
   <div class="code-head"><span class="file">adapter.ts</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>const adapter = { ChatTransport, MessageHistory, ThreadList };</pre></div>
 </div>
-  <p style="margin-top:14px"><b>key 是约定死的</b>：<code>ChatTransport</code> / <code>MessageHistory</code> / <code>ThreadList</code>，
+  <p style="margin-top:14px"><b>key 是约定死的</b>：<a class="term" href="#chat-transport"><code>ChatTransport</code></a> / <a class="term" href="#message-history"><code>MessageHistory</code></a> / <a class="term" href="#thread-list"><code>ThreadList</code></a>，
   core 内部按这几个名字取实例，改名会直接报错。</p>
 </div>
 </section>
 
-<section class="block" id="s-02">
+<section class="block" id="chat-transport">
   <div class="block-head"><span class="idx">02</span><h2>ChatTransport：对话接口</h2></div>
   <div class="prose">
   <div class="code">
@@ -96,7 +99,7 @@
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
-  <tbody><tr><td><code>run</code></td><td><code>(params) =&gt; AsyncGenerator&lt;ContentPart&gt;</code></td><td>发起一轮对话，逐个 <code>yield</code> 片段。返回假值（void / null）时 core 直接结束本轮。</td></tr><tr><td><code>params.messages</code></td><td><code>ChatContentMessage[]</code></td><td>本轮新发送的消息（<code>role</code> + <code>content</code> 片段数组）。当前实现每轮一条，但保留数组形态。</td></tr><tr><td><code>params.context.history</code></td><td><code>HistoryMessageGroup[]</code></td><td>当前会话已入库的历史消息组，可预处理后再喂模型。</td></tr><tr><td><code>params.context.tools</code></td><td><code>{ description }[]</code></td><td>页面注册的工具描述，可直接序列化随请求发给模型。</td></tr><tr><td><code>params.context.signal</code> <span class="badge hi">0.2.0 新增</span></td><td><code>AbortSignal | undefined</code></td><td>取消信号。接到 <code>stop()</code> / <code>cancel()</code> 时由 core abort；透传到底层 fetch 才能真正中断请求。</td></tr><tr><td><code>response</code></td><td><code>(name, data) =&gt; unknown</code></td><td>反向通道。目前只用于前端工具结果回传：<code>response("tool-result", { id, status, result })</code>。</td></tr></tbody>
+  <tbody><tr><td><code>run</code></td><td><code>(params) =&gt; AsyncGenerator&lt;ContentPart&gt;</code></td><td>发起一轮对话，逐个 <code>yield</code> 片段。返回 <code>void/null</code> 或非生成器时，core 以 <code>"ChatTransport.run() 返回空值"</code> reject 本轮，不是静默结束。</td></tr><tr><td><code>params.messages</code></td><td><code>ChatContentMessage[]</code></td><td>本轮新发送的消息（<code>role</code> + <code>content</code> 片段数组）。当前实现每轮一条，但保留数组形态。</td></tr><tr><td><code>params.context.history</code></td><td><code>HistoryMessageGroup[]</code></td><td>当前会话已入库的历史消息组，可预处理后再喂模型。</td></tr><tr><td><code>params.context.tools</code></td><td><code>{ description }[]</code></td><td>页面注册的工具描述，可直接序列化随请求发给模型。</td></tr><tr><td><code>params.context.signal</code> <span class="badge hi">0.2.0 新增</span></td><td><code>AbortSignal | undefined</code></td><td>取消信号。接到 <code>stop()</code> / <code>cancel()</code> 时由 core abort；透传到底层 fetch 才能真正中断请求。</td></tr><tr><td><code>response</code></td><td><code>(name, data) =&gt; unknown</code></td><td>反向通道。目前只用于前端工具结果回传：<code>response("tool-result", { id, status, result })</code>。</td></tr></tbody>
 </table></div>
   <p style="margin-top:16px"><b>把回调式流读转成 AsyncGenerator</b>，用 <code>generator</code> 包一层即可：</p>
   <div class="code">
@@ -130,7 +133,7 @@ new ChatTransportAdapter({
 </div>
 </section>
 
-<section class="block" id="s-03">
+<section class="block" id="message-history">
   <div class="block-head"><span class="idx">03</span><h2>MessageHistory：历史读写</h2></div>
   <div class="prose">
   <div class="code">
@@ -148,7 +151,7 @@ new ChatTransportAdapter({
 </div>
 </section>
 
-<section class="block" id="s-04">
+<section class="block" id="thread-list">
   <div class="block-head"><span class="idx">04</span><h2>ThreadList：会话管理</h2></div>
   <div class="prose">
   <div class="code">
@@ -163,7 +166,7 @@ new ChatTransportAdapter({
 </div>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>方法</th><th>入参</th><th>返回</th><th>行为</th></tr></thead>
-  <tbody><tr><td><code>list</code></td><td>无</td><td><code>Thread[]</code></td><td>Provider 挂载时立即调用一次。</td></tr><tr><td><code>new</code></td><td><code>HistoryMessageGroup</code></td><td><code>Thread | void</code></td><td>用首轮消息建会话；返回假值会中止本轮后续流程。</td></tr><tr><td><code>archive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>归档；归档的是当前会话时自动切到新建态。</td></tr><tr><td><code>unarchive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>取消归档，不自动切换会话。</td></tr><tr><td><code>delete</code></td><td><code>threadId</code></td><td><code>void</code></td><td>删除；删当前会话时自动切到新建态。</td></tr></tbody>
+  <tbody><tr><td><code>list</code></td><td>无</td><td><code>Thread[]</code></td><td>Provider 挂载时立即调用一次。</td></tr><tr><td><code>new</code></td><td><code>HistoryMessageGroup</code></td><td><code>Thread | void</code></td><td>用首轮消息建会话；返回 <code>null/undefined</code> 会抛 <code>"新建会话失败"</code>，本轮以 <code>error</code> reject，历史不写入。</td></tr><tr><td><code>archive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>归档；归档的是当前会话时自动切到新建态。</td></tr><tr><td><code>unarchive</code></td><td><code>threadId</code></td><td><code>void</code></td><td>取消归档，不自动切换会话。</td></tr><tr><td><code>delete</code></td><td><code>threadId</code></td><td><code>void</code></td><td>删除；删当前会话时自动切到新建态。</td></tr></tbody>
 </table></div>
   <p style="margin-top:16px">会话对象的最小约定（core 0.2.0 的 <code>Thread</code>）：</p>
   <div class="code">
@@ -185,7 +188,7 @@ new ChatTransportAdapter({
 <section class="block" id="s-05">
   <div class="block-head"><span class="idx">05</span><h2>片段数据形态</h2></div>
   <div class="prose">
-  <p><code>run</code> 里 <code>yield</code> 的就是 <code>ContentPart</code>：</p>
+  <p><code>run</code> 里 <code>yield</code> 的就是 <a class="term" href="https://handless-ui.github.io/auipage/guide/protocol.html#content-part"><code>ContentPart</code></a>：</p>
   <div class="code">
   <div class="code-head"><span class="file">part</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>{ type: "text",     text: "正文增量" }
@@ -213,13 +216,13 @@ new ChatTransportAdapter({
 </section>
 
 <nav class="pager">
-<a href="../guide/installation.html"><span class="dir">← 上一页</span><span class="name">安装与接入</span></a>
-<a class="next" href="../guide/components.html"><span class="dir">下一页 →</span><span class="name">组件 API</span></a>
+<a href="../guide/quickstart.html"><span class="dir">← 上一页</span><span class="name">快速开始</span></a>
+<a class="next" href="../guide/runtime.html"><span class="dir">下一页 →</span><span class="name">数据流与状态</span></a>
   </nav>
 </main>
 <nav class="toc-rail" aria-label="本页目录">
 <div class="toc-rail-head"><span>本页目录</span><em>5 节</em></div>
-<ol><li><a class="toc-item" href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a></li><li><a class="toc-item" href="#s-02" data-toc="s-02"><i>02</i><span>ChatTransport：对话接口</span></a></li><li><a class="toc-item" href="#s-03" data-toc="s-03"><i>03</i><span>MessageHistory：历史读写</span></a></li><li><a class="toc-item" href="#s-04" data-toc="s-04"><i>04</i><span>ThreadList：会话管理</span></a></li><li><a class="toc-item" href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></li></ol>
+<ol><li><a class="toc-item" href="#s-01" data-toc="s-01"><i>01</i><span>装配方式</span></a></li><li><a class="toc-item" href="#chat-transport" data-toc="chat-transport"><i>02</i><span>ChatTransport：对话接口</span></a></li><li><a class="toc-item" href="#message-history" data-toc="message-history"><i>03</i><span>MessageHistory：历史读写</span></a></li><li><a class="toc-item" href="#thread-list" data-toc="thread-list"><i>04</i><span>ThreadList：会话管理</span></a></li><li><a class="toc-item" href="#s-05" data-toc="s-05"><i>05</i><span>片段数据形态</span></a></li></ol>
 <a class="toc-top" href="#main">↑ 回到顶部</a>
 </nav>
 
@@ -231,13 +234,20 @@ new ChatTransportAdapter({
         <h4>开始</h4>
         <a href="../index.html">概览</a>
         <a href="../guide/installation.html">安装与接入</a>
-        <a href="../guide/app.html">做一个应用</a>
+        <a href="../guide/quickstart.html">快速开始</a>
+        <a href="../guide/app.html">页面组装与样式</a>
+        <a href="../guide/backend.html">后端主体设计</a>
         <a href="../guide/changelog.html">更新日志</a>
       </div>
       <div class="col">
-        <h4>概念</h4>
+        <h4>指南与 API</h4>
         <a href="../guide/adapter.html">适配器</a>
-        <a href="../guide/components.html">组件 API</a>
+        <a href="../guide/api-provider.html">AuiRuntimeProvider</a>
+        <a href="../guide/api-chat-content.html">ChatContent</a>
+        <a href="../guide/api-thread-list.html">ThreadList</a>
+        <a href="../guide/api-hooks.html">Hooks 与上下文</a>
+        <a href="../guide/api-tool.html">defineTool</a>
+        <a href="../guide/api-style.html">样式钩子</a>
         <a href="../guide/tools.html">前端工具</a>
         <a href="../guide/runtime.html">数据流与状态</a>
       </div>
@@ -245,18 +255,32 @@ new ChatTransportAdapter({
         <h4>资源</h4>
         <a href="https://github.com/handless-ui/auipage-react" target="_blank" rel="noopener">GitHub 仓库</a>
         <a href="https://www.npmjs.com/package/@auipage/react" target="_blank" rel="noopener">npm 包</a>
-        <a href="https://zxl20070701.github.io/toolbox/#/npm-download?packages=@auipage/react&interval=7" target="_blank" rel="noopener">下载统计</a>
-        <a href="https://github.com/handless-ui/auipage" target="_blank" rel="noopener">auipage 框架</a>
+        <a href="https://handless-ui.github.io/auipage" target="_blank" rel="noopener">auipage 框架</a>
       </div>
       <div class="sign">
-        <b>@auipage/react</b> — 智能体的 React 无头组件库<br>
+        <b><a href="https://www.npmjs.com/package/@auipage/react" target="_blank" rel="noopener">@auipage/react</a></b> — 基于 <a href="https://handless-ui.github.io/auipage" target="_blank" rel="noopener">auipage</a> 的 React 无头组件库<br>
         v0.2.0 · MIT License · Copyright (c) <a href="https://zxl20070701.github.io/notebook/home.html" target="_blank" rel="noopener">zxl20070701</a>
       </div>
     </div>
   </footer>
 
-<script src="../assets/vendor/shader.min.js?v=cbc630cb"></script>
-<script src="../assets/js/docs.js?v=cbc630cb"></script>
+<div class="doc-search" data-search data-index="../assets/agent/index.json" data-base="../" hidden aria-hidden="true">
+  <div class="doc-search-backdrop" data-search-close></div>
+  <div class="doc-search-panel" role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="doc-search-head">
+      <svg class="doc-search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m12.6 12.6 4 4"></path></svg>
+      <input class="doc-search-input" data-search-input type="search" placeholder="搜索文档，比如 ContentPart" autocomplete="off" spellcheck="false">
+      <button class="doc-search-close" type="button" data-search-close aria-label="关闭搜索">×</button>
+    </div>
+    <div class="doc-search-meta" data-search-meta>输入关键词，搜索标题、正文和代码</div>
+    <div class="doc-search-results" data-search-results></div>
+    <div class="doc-search-foot"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>⌘ / Ctrl + K 唤起</span></div>
+  </div>
+</div>
+
+<script src="../assets/vendor/shader.min.js?v=682eeeb7"></script>
+<script src="../assets/js/docs.js?v=682eeeb7"></script>
+<script src="../assets/js/search.js?v=682eeeb7"></script>
 
 
 </body>

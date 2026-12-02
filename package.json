@@ -1,7 +1,7 @@
 {
   "name": "@auipage/react",
   "version": "0.2.0",
-  "description": "React版本的智能体UI组件库",
+  "description": "基于 auipage 的 React 无头组件库",
   "typings": "./types/index.d.ts",
   "main": "./dist/auipage-react.umd.cjs",
   "module": "./dist/auipage-react.js",
@@ -9,7 +9,8 @@
   "jsdelivr": "./dist/auipage-react.iife.js",
   "sideEffects": false,
   "scripts": {
-    "docs:build": "node apis/build.mjs",
+    "docs:build": "node apis/build.mjs && node apis/search-index.mjs",
+    "docs:index": "node apis/search-index.mjs",
     "docs:dev": "node apis/build.mjs --serve",
     "dev": "oipage-cli run \"node ./server/index.js\" \"vite\"",
     "build": "vite build",
@@ -33,8 +34,8 @@
   },
   "homepage": "https://github.com/handless-ui/auipage-react#readme",
   "devDependencies": {
-    "@auipage/agent": "^0.2.0",
-    "@auipage/fetch": "^0.2.0",
+    "@auipage/agent": "^0.2.1",
+    "@auipage/fetch": "^0.2.1",
     "@oipage/cli": "^0.2.1",
     "@oipage/shader": "^0.2.0",
     "@testing-library/react": "^16.3.3",
@@ -51,6 +52,6 @@
     "zustand": "^5.0.14"
   },
   "dependencies": {
-    "@auipage/core": "^0.2.0"
+    "@auipage/core": "^0.2.1"
   }
 }

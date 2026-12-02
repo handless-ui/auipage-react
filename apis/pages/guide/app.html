@@ -1,27 +1,27 @@
-<!--meta {"title": "做一个智能体应用 · @auipage/react 文档", "desc": "从空目录到可运行的 React 智能体应用：五层架构、六步接入、真实后端与验收清单。", "section": "guide", "demos": false}-->
+<!--meta {"title": "页面组装与样式 · @auipage/react 文档", "desc": "从空目录到可运行的 React 智能体应用：五层架构、六步接入、真实后端与验收清单。", "section": "guide", "demos": false}-->
 <div class="pagehead"><span class="ph-deco" aria-hidden="true"></span><div class="crumbs"><a href="{{base}}index.html">文档</a><span class="sep">/</span><span>实战</span><span class="sep">/</span><span>做一个应用</span></div>
-<h1><em>Build 06</em>做一个智能体应用</h1>
+<h1><em>Guide 06</em>页面组装与样式</h1>
 <p class="lede">不是再看一个 API，而是从空目录开始：装包、接三条缝、挂组件树、写布局、换成真后端，最后跑起来。</p>
 <div class="badges"><span class="badge hi">5 层架构</span><span class="badge">6 步</span><span class="badge">React 18</span><span class="badge">可运行</span></div></div>
 
 <section class="block" id="blueprint">
   <div class="block-head"><span class="idx">01</span><h2>先看清五层，再动手</h2></div>
   <div class="prose">
-  <p>智能体应用不是“一个聊天框”。从页面到模型，中间隔着装配、接缝和状态三层。这个库只接管中间三层，两端仍然是你的业务代码。</p>
+  <p>智能体应用不是“一个聊天框”。从页面到模型，中间隔着装配、接缝和状态三层。<code>@auipage/core</code> 管状态机，<code>@auipage/react</code> 只接管装配与 React runtime；接缝由你实现，两端仍然是你的业务代码。</p>
   <figure class="bp-figure">
     <picture>
       <source media="(max-width: 640px)" srcset="{{base}}assets/img/app-architecture-mobile.svg">
       <img src="{{base}}assets/img/app-architecture.svg" alt="智能体应用五层架构：界面层、装配层、接缝层、状态层、模型层">
     </picture>
-    <figcaption class="bp-caption"><b>五层，只有两层是你的业务。</b>01 界面层写样式，05 模型层写后端；02–04 由库装配、对接与流转。</figcaption>
+    <figcaption class="bp-caption"><b>五层，只有两端是你的业务。</b>01 写页面，05 写后端；02 由 <code>@auipage/react</code> 装配，04 的状态机在 <code>@auipage/core</code>，03 的接缝由你实现。</figcaption>
   </figure>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>层</th><th>谁负责</th><th>你实际要做的事</th></tr></thead>
   <tbody>
   <tr><td><code>01</code> 界面层</td><td>你</td><td>用组件树搭出会话列表、消息流、输入区，再写自己的 CSS。</td></tr>
-  <tr><td><code>02</code> 装配层</td><td>库</td><td>挂一次 <code>AuiRuntimeProvider</code>，把适配器和工具交进去。</td></tr>
-  <tr><td><code>03</code> 接缝层</td><td>你 + 库</td><td>写三套 adapter：对话流、历史读写、会话列表。</td></tr>
-  <tr><td><code>04</code> 状态层</td><td>库</td><td>不用管：流式拼接、当前会话、工具生命周期都在 <code>AuiPage</code> 里。</td></tr>
+  <tr><td><code>02</code> 装配层</td><td><code>@auipage/react</code></td><td>挂一次 <code>AuiRuntimeProvider</code>，把适配器和工具交进去。</td></tr>
+  <tr><td><code>03</code> 接缝层</td><td>你</td><td>写三套 adapter：对话流、历史读写、会话列表。</td></tr>
+  <tr><td><code>04</code> 状态层</td><td><code>@auipage/core</code> + 组件库</td><td><code>AuiPage</code> 管状态机；React runtime / store 把回调变成可订阅状态。</td></tr>
   <tr><td><code>05</code> 模型层</td><td>你</td><td>让后端按 <code>ContentPart</code> 一段段返回；模型、框架、协议都由你选。</td></tr>
   </tbody>
 </table></div>
@@ -159,17 +159,17 @@ export default function App() {
 </div>
   <div class="note" style="margin-top:16px">
     <b>只挂一次。</b>Provider 不要在渲染函数或循环里重建；一个 Provider 对应一份独立的会话与状态。
-    React 侧状态源是 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组；需要调整 stop / cancel 的等待上限时传 <code>stopTimeout</code>。
+    React 侧状态镜像在 zustand，组件用 selector 订阅；<code>tools</code> 传工具数组；需要调整 stop / cancel 的等待上限时传 <code>stopTimeout</code>。
   </div>
-  <p style="margin-top:14px">两棵树的完整节点、render-prop / 插槽参数与 class 钩子，见
-  <a href="{{base}}guide/components.html">组件 API</a>。</p>
+  <p style="margin-top:14px">两棵树的完整节点、render-prop 参数与 class 钩子，见
+  <a href="{{base}}guide/api-chat-content.html">ChatContent</a>、<a href="{{base}}guide/api-thread-list.html">ThreadList</a> 与 <a href="{{base}}guide/api-style.html">样式钩子</a>。</p>
 </div>
 </section>
 
 <section class="block" id="layout">
   <div class="block-head"><span class="idx">05</span><h2>写布局：headless 不等于没有界面</h2></div>
   <div class="prose">
-  <p>库只负责状态和 DOM 结构，不管长什么样。下面这份 CSS 是能跑的最小布局：左侧会话、右侧消息流、底部输入区。</p>
+  <p>组件库只负责结构、状态钩子与渲染出口，不管长什么样。下面这份 CSS 是能跑的最小布局：左侧会话、右侧消息流、底部输入区。</p>
   <div class="code">
   <div class="code-head"><span class="file">app.css</span><button data-copy="">复制</button></div>
   <div class="code-body"><pre>/* 一份普通 CSS，不是库的配置 */
@@ -188,7 +188,7 @@ html, body { height: 100%; margin: 0; }
   <code>Item.Root[data-active]</code> 表示当前会话，<code>Composer.Send[data-disabled]</code> 表示执行中，<code>Composer.Stop</code> / <code>Composer.Cancel</code> 仅在执行中可用（0.2.0 新增）。
   你可以直接用这些钩子接自己的设计系统。</p>
   <div class="note"><b>默认片段够用吗？</b>够。默认的 <code>Parts</code> 会渲染 text / thinking；要接管气泡、工具卡片，
-  就给 <code>Parts</code> 传 render-prop（React）或作用域插槽（Vue），按 <code>part.type</code> 自己判类型。</div>
+  就给 <code>Parts</code> 传 render-prop，按 <code>part.type</code> 自己判类型。</div>
 </div>
 </section>
 
@@ -247,7 +247,7 @@ export const getBrowserTime = defineTool({
 });</pre></div>
 </div>
   <p style="margin-top:14px">把它放进 Provider 的 <code>tools</code>：<code>tools={[getBrowserTime]}</code>。后端发起同名 <code>tool-call</code> 时，
-  core 会执行 <code>execute</code>，把结果写回消息流；需要交互的工具再传一个 <code>render</code>（React 组件 / Vue 组件），
+  core 会执行 <code>execute</code>，把结果写回消息流；需要交互的工具再传一个 <code>render</code>（React 组件），
   组件能拿到 <code>args</code>、<code>result</code>、<code>status</code>、<code>call</code>、<code>uiResult</code>、<code>uiStatus</code>，以及任务句柄 <code>taskId</code>、<code>stop</code>、<code>cancel</code>。
   完整生命周期见 <a href="{{base}}guide/tools.html">前端工具</a>。</p>
 </div>
@@ -279,6 +279,6 @@ export const getBrowserTime = defineTool({
 </section>
 
 <nav class="pager">
-<a href="{{base}}guide/runtime.html"><span class="dir">← 上一页</span><span class="name">数据流与状态</span></a>
-<a class="next" href="{{base}}guide/changelog.html"><span class="dir">下一页 →</span><span class="name">更新日志</span></a>
+<a href="{{base}}guide/tools.html"><span class="dir">← 上一页</span><span class="name">前端工具</span></a>
+<a class="next" href="{{base}}guide/backend.html"><span class="dir">下一页 →</span><span class="name">后端主体设计</span></a>
   </nav>

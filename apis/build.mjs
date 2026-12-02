@@ -341,6 +341,39 @@ function collectLinks(html) {
   return links;
 }
 
+/** 术语 -> 定义页。只处理独立的 <code>Term</code>，代码块里的不碰。 */
+const TERM_LINKS = {
+  ContentPart: 'https://handless-ui.github.io/auipage/guide/protocol.html#content-part',
+  ChatContentPart: 'guide/api-chat-content.html#chat-content-part',
+  ToolCallPart: 'guide/api-chat-content.html#chat-content-part',
+  ChatTransportAdapter: 'guide/adapter.html#chat-transport',
+  ChatTransport: 'guide/adapter.html#chat-transport',
+  MessageHistoryAdapter: 'guide/adapter.html#message-history',
+  MessageHistory: 'guide/adapter.html#message-history',
+  ThreadListAdapter: 'guide/adapter.html#thread-list',
+  ThreadList: 'guide/adapter.html#thread-list',
+  ChatContentRuntime: 'guide/runtime.html#runtime',
+  ThreadListRuntime: 'guide/runtime.html#runtime',
+  AuiPage: 'https://handless-ui.github.io/auipage/packages/core-auipage.html#aui-page',
+  AuiRuntimeProvider: 'guide/api-provider.html',
+  defineTool: 'guide/api-tool.html#define-tool',
+  toModelMessages: 'guide/backend.html#to-model-messages',
+};
+
+function linkTerms(html, base, rel) {
+  return html.split(/(<pre[\s\S]*?<\/pre>)/g).map((chunk, i) => {
+    if (i % 2) return chunk;
+    return chunk.replace(/<code>([^<]+)<\/code>/g, (all, text) => {
+      const href = TERM_LINKS[text.trim()];
+      if (!href) return all;
+      const hash = href.indexOf('#') >= 0 ? href.slice(href.indexOf('#')) : '';
+      const page = href.split('#')[0];
+      const target = /^https?:/i.test(href) ? href : (page === rel && hash ? hash : base + href);
+      return `<a class="term" href="${target}"><code>${text}</code></a>`;
+    });
+  }).join('');
+}
+
 /* ---------------------------------------------------------------- 生成 / 检查 */
 
 function build() {
@@ -408,6 +441,9 @@ function build() {
         return all.replace(inner, inner.replace(hit, `$1${generatedToc.sub}`));
       });
     }
+    // 把正文里独立的类型名接到定义页；代码块由 linkTerms 自己跳过
+    html = linkTerms(html, ctx.base, rel);
+
     html = html.replace(/^(<!DOCTYPE html>\s*\n)/i, `$1${BANNER}\n`);
     if (!html.endsWith('\n')) html += '\n';
 

@@ -1,92 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="1040" viewBox="0 0 380 1040" role="img" aria-label="智能体应用五层架构（移动版）">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faff"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e6eef8" stroke-width="1" opacity=".55"/></pattern></defs>
-<rect width="380" height="1040" fill="url(#bg)"/><rect width="380" height="1040" fill="url(#grid)"/>
-<ellipse cx="190" cy="90" rx="210" ry="86" fill="#0284c7" opacity=".05"/>
-<text x="20" y="36" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing="2">AGENT APP BLUEPRINT / 05 LAYERS</text>
-<text x="20" y="72" font-size="25" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">五层，拼出一个智能体应用</text>
-<text x="20" y="96" font-size="11" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">从 UI 到模型，中间三层交给库，两端留给你。</text>
-<text x="360" y="36" text-anchor="end" font-size="8" fill="#64748b" font-family="monospace">REACT · HEADLESS</text>
-<rect x="20" y="140" width="340" height="126" rx="12" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
-<rect x="20" y="140" width="4" height="126" rx="2" fill="#0284c7"/>
-<text x="38" y="162" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing="1">01 / 界面层</text>
-<rect x="311.44" y="151" width="32.56" height="17" rx="8.5" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="338" y="163" text-anchor="end" font-size="8" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你写样式</text>
-<text x="38" y="192" font-size="19" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你的 React 页面</text>
-<rect x="38" y="208" width="59.7" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="44" y="223" font-size="9" fill="#28415b" font-family="monospace">ThreadList</text>
-<rect x="101.7" y="208" width="64.47" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="107.7" y="223" font-size="9" fill="#28415b" font-family="monospace">ChatContent</text>
-<rect x="170.17000000000002" y="208" width="50.160000000000004" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="176.17000000000002" y="223" font-size="9" fill="#28415b" font-family="monospace">Composer</text>
-<text x="38" y="252" font-size="9" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">界面 + 样式</text>
-<rect x="20" y="296" width="340" height="126" rx="12" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
-<rect x="20" y="296" width="4" height="126" rx="2" fill="#0284c7"/>
-<text x="38" y="318" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing="1">02 / 装配层</text>
-<rect x="316.08" y="307" width="27.919999999999998" height="17" rx="8.5" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="338" y="319" text-anchor="end" font-size="8" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">挂一次</text>
-<text x="38" y="348" font-size="16" font-weight="700" fill="#0f2238" font-family="monospace">AuiRuntimeProvider</text>
-<rect x="38" y="364" width="45.39" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="44" y="379" font-size="9" fill="#28415b" font-family="monospace">AuiPage</text>
-<rect x="87.39" y="364" width="35.85" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="93.39" y="379" font-size="9" fill="#28415b" font-family="monospace">store</text>
-<rect x="127.24000000000001" y="364" width="35.85" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="133.24" y="379" font-size="9" fill="#28415b" font-family="monospace">tools</text>
-<text x="38" y="408" font-size="9" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">装配运行时</text>
-<rect x="20" y="452" width="340" height="126" rx="12" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
-<rect x="20" y="452" width="4" height="126" rx="2" fill="#0284c7"/>
-<text x="38" y="474" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing="1">03 / 接缝层</text>
-<rect x="316.08" y="463" width="27.919999999999998" height="17" rx="8.5" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="338" y="475" text-anchor="end" font-size="8" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">接后端</text>
-<text x="38" y="504" font-size="19" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">三套 Adapter</text>
-<rect x="38" y="520" width="74.01" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="44" y="535" font-size="9" fill="#28415b" font-family="monospace">ChatTransport</text>
-<rect x="116.01" y="520" width="78.78" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="122.01" y="535" font-size="9" fill="#28415b" font-family="monospace">MessageHistory</text>
-<rect x="198.79000000000002" y="520" width="59.7" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="204.79000000000002" y="535" font-size="9" fill="#28415b" font-family="monospace">ThreadList</text>
-<text x="38" y="564" font-size="9" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">三套接口</text>
-<rect x="20" y="608" width="340" height="126" rx="12" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
-<rect x="20" y="608" width="4" height="126" rx="2" fill="#0284c7"/>
-<text x="38" y="630" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing="1">04 / 状态层</text>
-<rect x="316.08" y="619" width="27.919999999999998" height="17" rx="8.5" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="338" y="631" text-anchor="end" font-size="8" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">库接管</text>
-<text x="38" y="660" font-size="19" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">AuiPage 状态机</text>
-<rect x="38" y="676" width="22.439999999999998" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="44" y="691" font-size="9" fill="#28415b" font-family="monospace">会话</text>
-<rect x="64.44" y="676" width="22.439999999999998" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="70.44" y="691" font-size="9" fill="#28415b" font-family="monospace">历史</text>
-<rect x="90.88" y="676" width="22.439999999999998" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="96.88" y="691" font-size="9" fill="#28415b" font-family="monospace">流式</text>
-<rect x="117.32" y="676" width="22.439999999999998" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="123.32" y="691" font-size="9" fill="#28415b" font-family="monospace">工具</text>
-<text x="38" y="720" font-size="9" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">状态机</text>
-<rect x="20" y="764" width="340" height="126" rx="12" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
-<rect x="20" y="764" width="4" height="126" rx="2" fill="#0284c7"/>
-<text x="38" y="786" font-size="8.5" fill="#0369a1" font-family="monospace" letter-spacing="1">05 / 模型层</text>
-<rect x="316.08" y="775" width="27.919999999999998" height="17" rx="8.5" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="338" y="787" text-anchor="end" font-size="8" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">接模型</text>
-<text x="38" y="816" font-size="19" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你的智能体后端</text>
-<rect x="38" y="832" width="78.78" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="44" y="847" font-size="9" fill="#28415b" font-family="monospace">@auipage/agent</text>
-<rect x="120.78" y="832" width="78.78" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="126.78" y="847" font-size="9" fill="#28415b" font-family="monospace">@auipage/model</text>
-<rect x="203.56" y="832" width="26.310000000000002" height="22" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
-<text x="209.56" y="847" font-size="9" fill="#28415b" font-family="monospace">SSE</text>
-<text x="38" y="876" font-size="9" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">生成循环</text>
-<line x1="190" y1="270" x2="190" y2="290" stroke="#0284c7" stroke-width="1.2" opacity=".8"/>
-<path d="M184.5 290 L195.5 290 L190 296 Z" fill="#0284c7" opacity=".8"/>
-<text x="204" y="284.0" font-size="8" fill="#64748b" font-family="monospace">事件 / 状态</text>
-<line x1="190" y1="426" x2="190" y2="446" stroke="#0284c7" stroke-width="1.2" opacity=".8"/>
-<path d="M184.5 446 L195.5 446 L190 452 Z" fill="#0284c7" opacity=".8"/>
-<text x="204" y="440.0" font-size="8" fill="#64748b" font-family="monospace">adapter / parts</text>
-<line x1="190" y1="582" x2="190" y2="602" stroke="#0284c7" stroke-width="1.2" opacity=".8"/>
-<path d="M184.5 602 L195.5 602 L190 608 Z" fill="#0284c7" opacity=".8"/>
-<text x="204" y="596.0" font-size="8" fill="#64748b" font-family="monospace">流 / 历史 / 状态</text>
-<line x1="190" y1="738" x2="190" y2="758" stroke="#0284c7" stroke-width="1.2" opacity=".8"/>
-<path d="M184.5 758 L195.5 758 L190 764 Z" fill="#0284c7" opacity=".8"/>
-<text x="204" y="752.0" font-size="8" fill="#64748b" font-family="monospace">generate() / SSE</text>
-<line x1="20" y1="922" x2="360" y2="922" stroke="#dce7f2" stroke-width="1"/>
-<circle cx="25" cy="948" r="3" fill="#4d7c0f"/>
-<text x="36" y="952" font-size="11" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你只写 01 的界面和 05 的后端；</text>
-<text x="36" y="970" font-size="11" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">02–04 是库的装配、接缝与状态。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="620" viewBox="0 0 380 620" role="img" aria-label="智能体应用五层架构（移动版）：界面层、装配层、接缝层、状态层、模型层">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf7"/><stop offset="1" stop-color="#ffffff"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#f1ebe6" stroke-width="1" opacity=".55"/></pattern></defs>
+<rect width="380" height="620" fill="url(#bg)"/><rect width="380" height="620" fill="url(#grid)"/>
+<ellipse cx="190" cy="74" rx="210" ry="60" fill="#0a7ea8" opacity=".04"/>
+<text x="24" y="26" font-size="8" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1.6">AGENT APP BLUEPRINT / 05 LAYERS</text>
+<text x="24" y="54" font-size="20" font-weight="700" fill="#14161a" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">五层，拼出一个智能体应用</text>
+<text x="24" y="76" font-size="10" fill="#7a8189" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">01/05 你写，02 组件库，04 core + 组件库。</text>
+<rect x="24" y="92" width="332" height="66" rx="8" fill="#fff7f3" stroke="#f0cdbf"/>
+<rect x="24" y="92" width="3" height="66" rx="1.5" fill="#0a7ea8"/>
+<text x="36" y="107" font-size="8.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">01 / 界面层</text>
+<text x="356" y="107" text-anchor="end" font-size="8" fill="#075f80" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你写</text>
+<text x="36" y="127" font-size="13" font-weight="700" fill="#14161a" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你的 React 页面</text>
+<rect x="36" y="135" width="60" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="41" y="144.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ThreadList</text>
+<rect x="100" y="135" width="65" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="105" y="144.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ChatContent</text>
+<rect x="169" y="135" width="50" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="174" y="144.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Composer</text>
+<rect x="24" y="168" width="332" height="66" rx="8" fill="#ffffff" stroke="#e8e2dc"/>
+<rect x="24" y="168" width="3" height="66" rx="1.5" fill="#b9c0c8"/>
+<text x="36" y="183" font-size="8.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">02 / 装配层</text>
+<text x="356" y="183" text-anchor="end" font-size="8" fill="#075f80" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">组件库装配</text>
+<text x="36" y="203" font-size="13" font-weight="700" fill="#14161a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AuiRuntimeProvider</text>
+<rect x="36" y="211" width="45" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="41" y="220.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AuiPage</text>
+<rect x="85" y="211" width="35" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="90" y="220.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">store</text>
+<rect x="124" y="211" width="45" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="129" y="220.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">context</text>
+<rect x="173" y="211" width="35" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="178" y="220.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tools</text>
+<rect x="24" y="244" width="332" height="66" rx="8" fill="#fffdfb" stroke="#0a7ea8" stroke-dasharray="4 3"/>
+<rect x="24" y="244" width="3" height="66" rx="1.5" fill="#0a7ea8"/>
+<text x="36" y="259" font-size="8.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">03 / 接缝层</text>
+<text x="356" y="259" text-anchor="end" font-size="8" fill="#075f80" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你实现</text>
+<text x="36" y="279" font-size="13" font-weight="700" fill="#14161a" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">三套 Adapter</text>
+<rect x="36" y="287" width="75" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="41" y="296.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ChatTransport</text>
+<rect x="115" y="287" width="80" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="120" y="296.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">MessageHistory</text>
+<rect x="199" y="287" width="60" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="204" y="296.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ThreadList</text>
+<rect x="24" y="320" width="332" height="66" rx="8" fill="#ffffff" stroke="#e8e2dc"/>
+<rect x="24" y="320" width="3" height="66" rx="1.5" fill="#b9c0c8"/>
+<text x="36" y="335" font-size="8.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">04 / 状态层</text>
+<text x="356" y="335" text-anchor="end" font-size="8" fill="#075f80" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">core + 组件库</text>
+<text x="36" y="355" font-size="13" font-weight="700" fill="#14161a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">@auipage/core · AuiPage</text>
+<rect x="36" y="363" width="30" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="41" y="372.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">task</text>
+<rect x="70" y="363" width="50" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="75" y="372.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">messages</text>
+<rect x="124" y="363" width="45" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="129" y="372.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">threads</text>
+<rect x="173" y="363" width="60" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="178" y="372.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tool state</text>
+<rect x="24" y="396" width="332" height="66" rx="8" fill="#fff7f3" stroke="#f0cdbf"/>
+<rect x="24" y="396" width="3" height="66" rx="1.5" fill="#0a7ea8"/>
+<text x="36" y="411" font-size="8.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">05 / 模型层</text>
+<text x="356" y="411" text-anchor="end" font-size="8" fill="#075f80" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你写</text>
+<text x="36" y="431" font-size="13" font-weight="700" fill="#14161a" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你的智能体后端</text>
+<rect x="36" y="439" width="80" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="41" y="448.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">@auipage/agent</text>
+<rect x="120" y="439" width="80" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="125" y="448.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">@auipage/model</text>
+<rect x="204" y="439" width="55" height="14" rx="4" fill="#fbf7f4" stroke="#ece5df"/>
+<text x="209" y="448.8" font-size="7.6" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">LLM / SSE</text>
+<rect x="24" y="448" width="332" height="150" rx="8" fill="#ffffff" stroke="#e8e2dc"/>
+<text x="36" y="466" font-size="8.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1">ONE MESSAGE / CALL PATH</text>
+<rect x="36" y="475" width="154" height="30" rx="5" fill="#fff7f3" stroke="#ece5df"/>
+<text x="42" y="486" font-size="7.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">01</text>
+<text x="42" y="497" font-size="8" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">sendMessage()</text>
+<rect x="198" y="475" width="154" height="30" rx="5" fill="#fcfcfb" stroke="#ece5df"/>
+<text x="204" y="486" font-size="7.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">02</text>
+<text x="204" y="497" font-size="8" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">AuiPage 接单</text>
+<rect x="36" y="513" width="154" height="30" rx="5" fill="#fcfcfb" stroke="#ece5df"/>
+<text x="42" y="524" font-size="7.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">03</text>
+<text x="42" y="535" font-size="8" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ChatTransport.run</text>
+<rect x="198" y="513" width="154" height="30" rx="5" fill="#fcfcfb" stroke="#ece5df"/>
+<text x="204" y="524" font-size="7.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">04</text>
+<text x="204" y="535" font-size="8" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">HTTP / SSE</text>
+<rect x="36" y="551" width="154" height="30" rx="5" fill="#fcfcfb" stroke="#ece5df"/>
+<text x="42" y="562" font-size="7.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">05</text>
+<text x="42" y="573" font-size="8" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">append + store</text>
+<rect x="198" y="551" width="154" height="30" rx="5" fill="#fff7f3" stroke="#ece5df"/>
+<text x="204" y="562" font-size="7.5" fill="#075f80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">06</text>
+<text x="204" y="573" font-size="8" fill="#3f444b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">render-prop 渲染</text>
 </svg>

@@ -17,14 +17,23 @@ apis/
 │   └── scripts.html       页面底部脚本
 └── pages/               每个页面只有自己的正文
     guide/adapter.html                      → docs/guide/adapter.html
+    guide/api-chat-content.html             → docs/guide/api-chat-content.html
+    guide/api-hooks.html                    → docs/guide/api-hooks.html
+    guide/api-provider.html                 → docs/guide/api-provider.html
+    guide/api-style.html                    → docs/guide/api-style.html
+    guide/api-thread-list.html              → docs/guide/api-thread-list.html
+    guide/api-tool.html                     → docs/guide/api-tool.html
     guide/app.html                          → docs/guide/app.html
+    guide/backend.html                      → docs/guide/backend.html
     guide/changelog.html                    → docs/guide/changelog.html
-    guide/components.html                   → docs/guide/components.html
     guide/installation.html                 → docs/guide/installation.html
+    guide/quickstart.html                   → docs/guide/quickstart.html
     guide/runtime.html                      → docs/guide/runtime.html
     guide/tools.html                        → docs/guide/tools.html
     index.html                              → docs/index.html
 ```
+
+`docs/agent-frame.html` 是首页“在线体验”用的助手 iframe 外壳（手写文件，生成器不覆盖）；它引用 `docs/assets/agent/`，不要当旧产物删除。
 
 ## 改东西时去哪儿
 
@@ -37,14 +46,16 @@ apis/
 | 版本号、协议、GitHub 仓库、npm 地址、站点名、高亮 class 名 | `site.json` |
 | 页面样式 | `docs/assets/css/docs.css`（`assets/` 是手写的，不参与生成） |
 | 代码着色语言映射、调色板 | `docs/assets/js/docs.js` |
+| 站内助手的检索索引 | `apis/search-index.mjs`（`docs:build` 会自动重建）；分词规则在 `apis/search-tokenize.mjs` |
 
 新增页面：在 `pages/` 下按输出路径建文件，再把链接加进 `partials/sidebar.html`。
 
 ## 命令
 
 ```bash
-npm run docs:build                # 生成 docs/
-npm run docs:dev                  # 生成 + 本地预览：http://localhost:20001/docs/ （改 apis 自动重建）
+npm run docs:build                # 生成 docs/，并重建助手检索索引
+npm run docs:index                # 只重建 docs/assets/agent/index.json
+npm run docs:dev                  # 生成 + 本地预览：http://localhost:20001/docs/ （改 apis 自动重建页面；助手索引需另跑 `docs:index`）
 node apis/build.mjs --check       # 只检查站内死链，不动文件
 ```
 

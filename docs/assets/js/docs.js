@@ -218,10 +218,10 @@
     }
 
     document.addEventListener("click", function (e) {
-        var link = e.target.closest ? e.target.closest("a[data-toc], .toc-top") : null;
+        var link = e.target.closest ? e.target.closest("a[href^='#']") : null;
         if (!link) return;
         var href = link.getAttribute("href") || "";
-        if (href.charAt(0) !== "#") return;
+        if (href.charAt(0) !== "#" || href.length < 2) return;
         var target = document.getElementById(href.slice(1));
         if (!target) return;
         e.preventDefault();
@@ -235,6 +235,14 @@
         if (close && document.body.classList.contains("drawer-open")) close.click();
         sync(href.slice(1));
     });
+
+    function jumpToHash() {
+        var href = location.hash || "";
+        if (href.length < 2) return;
+        var target = document.getElementById(href.slice(1));
+        if (target) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    window.addEventListener("load", function () { setTimeout(jumpToHash, 420); });
 
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);

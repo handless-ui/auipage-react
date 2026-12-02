@@ -10,7 +10,7 @@
   <p>组件基于 React 与 zustand，运行时由 <code>@auipage/core</code> 提供。装 <code>@auipage/react</code> 时会自动带上它们。</p>
   <div class="table-wrap"><table class="spec">
   <thead><tr><th>依赖</th><th>版本</th><th>作用</th></tr></thead>
-  <tbody><tr><td><code>react</code> / <code>react-dom</code></td><td><code>^18.3.1</code></td><td>组件的宿主框架。React 19 目前没有 UMD 构建，用 CDN 直接引入时请锁 18。</td></tr><tr><td><code>@auipage/core</code></td><td><code>^0.2.0</code></td><td>编排器 <code>AuiPage</code> 与适配器基类、<code>generator</code> 都在这里。</td></tr><tr><td><code>zustand</code></td><td><code>^5.0.14</code></td><td>唯一的 React 侧状态源，已打进产物，不需要单独安装。</td></tr><tr><td>TypeScript</td><td>可选</td><td>包里带 <code>types/index.d.ts</code>，无需额外装类型。</td></tr></tbody>
+  <tbody><tr><td><code>react</code> / <code>react-dom</code></td><td><code>^18.3.1</code></td><td>组件的宿主框架。React 19 目前没有 UMD 构建，用 CDN 直接引入时请锁 18。</td></tr><tr><td><code>@auipage/core</code></td><td><code>^0.2.0</code></td><td>编排器 <code>AuiPage</code> 与适配器基类、<code>generator</code> 都在这里。</td></tr><tr><td><code>zustand</code></td><td><code>^5.0.14</code></td><td>React 侧状态镜像，已打进产物，不需要单独安装。</td></tr><tr><td>TypeScript</td><td>可选</td><td>包里带 <code>types/index.d.ts</code>，无需额外装类型。</td></tr></tbody>
 </table></div>
 </div>
 </section>
@@ -56,7 +56,7 @@ const adapter = {
 </div>
   <p style="margin-top:16px"><b>第三步：搭界面。</b>组件树是命名空间结构，按层级组合即可，
   样式通过 class 钩子接管。</p>
-  <p>每一步的细节分别见 <a href="./adapter.html">适配器</a>、<a href="./components.html">组件 API</a>、
+  <p>每一步的细节分别见 <a href="./adapter.html">适配器</a>、<a href="./api-chat-content.html">ChatContent API</a>、
   <a href="./tools.html">前端工具</a>、<a href="./runtime.html">数据流与状态</a>。</p>
 </div>
 </section>
@@ -101,5 +101,5 @@ const adapter = {
 
 <nav class="pager">
 <a href="{{base}}index.html"><span class="dir">← 上一页</span><span class="name">概览</span></a>
-<a class="next" href="{{base}}guide/adapter.html"><span class="dir">下一页 →</span><span class="name">适配器</span></a>
+<a class="next" href="{{base}}guide/quickstart.html"><span class="dir">下一页 →</span><span class="name">快速开始</span></a>
   </nav>

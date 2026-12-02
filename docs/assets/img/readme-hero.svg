@@ -4,7 +4,7 @@
 <ellipse cx="600" cy="120" rx="480" ry="100" fill="#0284c7" opacity=".045"/>
 <text x="40" y="42" font-size="10" fill="#0369a1" font-family="monospace" letter-spacing="2.4">AGENT APP BLUEPRINT / 05 LAYERS</text>
 <text x="40" y="88" font-size="36" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">五层，拼出一个智能体应用</text>
-<text x="40" y="117" font-size="13.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">从 UI 到模型，中间三层交给库，两端留给你。</text>
+<text x="40" y="117" font-size="13.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">从 UI 到模型，core 管状态，组件库管这一层，接缝与两端留给你。</text>
 <text x="1160" y="42" text-anchor="end" font-size="10" fill="#64748b" font-family="monospace">React 18 · HEADLESS</text>
 <rect x="40" y="170" width="200" height="134" rx="13" fill="#ffffff" stroke="#dce7f2" stroke-width="1"/>
 <rect x="40" y="170" width="4" height="134" rx="2" fill="#0284c7"/>
@@ -23,7 +23,7 @@
 <rect x="268" y="170" width="4" height="134" rx="2" fill="#0284c7"/>
 <text x="286" y="194" font-size="9.5" fill="#0369a1" font-family="monospace" letter-spacing="1">02 / 装配层</text>
 <rect x="422.88" y="182" width="29.120000000000005" height="18" rx="9" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="446" y="194.5" text-anchor="end" font-size="9" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">挂一次</text>
+<text x="446" y="194.5" text-anchor="end" font-size="9" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">组件库装配</text>
 <text x="286" y="226" font-size="14" font-weight="700" fill="#0f2238" font-family="monospace">AuiRuntimeProvider</text>
 <rect x="284" y="246" width="36.936" height="20" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
 <text x="289" y="260" font-size="7.4" fill="#28415b" font-family="monospace">AuiPage</text>
@@ -49,7 +49,7 @@
 <rect x="724" y="170" width="4" height="134" rx="2" fill="#0284c7"/>
 <text x="742" y="194" font-size="9.5" fill="#0369a1" font-family="monospace" letter-spacing="1">04 / 状态层</text>
 <rect x="878.88" y="182" width="29.120000000000005" height="18" rx="9" fill="#eaf6ff" stroke="#0284c7" stroke-opacity=".25"/>
-<text x="902" y="194.5" text-anchor="end" font-size="9" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">库接管</text>
+<text x="902" y="194.5" text-anchor="end" font-size="9" fill="#0369a1" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">core + 组件库</text>
 <text x="742" y="226" font-size="16" font-weight="700" fill="#0f2238" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">AuiPage 状态机</text>
 <rect x="740" y="246" width="18.288000000000004" height="20" rx="5" fill="#f4f8fd" stroke="#d7e3f0"/>
 <text x="745" y="260" font-size="7.4" fill="#28415b" font-family="monospace">会话</text>
@@ -83,6 +83,6 @@
 <path d="M945 232.5 L945 241.5 L951 237 Z" fill="#0284c7" opacity=".8"/>
 <line x1="40" y1="378" x2="1160" y2="378" stroke="#dce7f2" stroke-width="1"/>
 <circle cx="46" cy="402" r="3" fill="#4d7c0f"/>
-<text x="58" y="406" font-size="11.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">你只写 01 的界面和 05 的后端；02–04 是库的装配、接缝与状态。</text>
+<text x="58" y="406" font-size="11.5" fill="#64748b" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif">01/05 你的业务；04 core + runtime；02 组件库装配；03 接缝你接。</text>
 <text x="1160" y="406" text-anchor="end" font-size="9.5" fill="#64748b" font-family="monospace">HEADLESS · ADAPTER · CORE</text>
 </svg>

@@ -52,6 +52,9 @@ export default function UIToolCallPart(props: { part: ToolCallPart }) {
                         args={part.args}
                         result={part.result}
                         status={part.status}
+                        taskId={part.taskId}
+                        stop={part.stop}
+                        cancel={part.cancel}
                         uiResult={part.uiResult}
                         uiStatus={part.uiStatus}
                         call={part.call}
